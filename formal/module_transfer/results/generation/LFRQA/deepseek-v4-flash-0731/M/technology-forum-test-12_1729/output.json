@@ -1,0 +1,51 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-12",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "`&` runs a command in the background but keeps it attached to the shell’s job table, so it may receive SIGHUP when the shell exits. `nohup` ignores SIGHUP for the command and redirects output to `nohup.out` if not specified, allowing it to survive shell logout. `disown` removes a background job from the shell’s job table, preventing it from receiving SIGHUP on shell exit, but it does not redirect output. In short: `&` backgrounds, `nohup` protects against hangup, and `disown` detaches from shell job control.",
+  "text_sha256": "06860b33e0256aef73d3a7ceca5fabedb9d6a29024ca2b32d925741c6342ecde",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 0,
+    "length_report": {
+      "word_count": 84,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "54dbd896483ba3a938c456c666ef93ac885d420a73834d883be5a42d1d5ad934",
+    "b24df541f4dbdc3243a3825904c003e696368bf39c9c4da175a937520967829e"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 396,
+      "completion_tokens": 5,
+      "total_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 389,
+      "completion_tokens": 131,
+      "total_tokens": 520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "0b4bea835ca4066e8313e1a92e758b24873b6e476134576cbbaa738cd6a3afc9"
+}

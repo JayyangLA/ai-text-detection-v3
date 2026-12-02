@@ -1,0 +1,37 @@
+{
+  "signature": "398825d6819eb743d49e7ab504000b6ce86a5f6628346798bc74846549c18e6c",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-search-test-302",
+      "question": "xfce how to change resolution?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-314646-1",
+        "title": "",
+        "text": "isn't smart enough you can change it to e.g. xrandr --display :0 --output VGA1 --mode 1366 x 768 , which will change the resolution to 1366 x 768 (again, type xrandr --display:0 to see the possible resolution modes). or Check for the config file which should be this: ~/.config/xfce4/xfconf/xfce-perchannel-xml/displays.xml Changed the Resolution line back to 1366 x 768 and i was good: <property name=\"Resolution\" type=\"string\" value=\"1366x768\"/>"
+      },
+      {
+        "id": "lotte-tech-test-156312-0",
+        "title": "",
+        "text": "To change the Resolution of BlueStack: Open ‘regedit': Start->Run->regedit Navigate to: 'HKEY_LOCAL_MACHINE/SOFTWARE/BlueStacks/Guests/Android/FrameBuffer/0/’ Double click the value ‘GuestHeight’ Change Base to Decimal Input your desired Height resolution Double click the value ‘GuestWidth’ Change Base to Decimal Input your desired Height resolution Restart your PC, Open BlueStack [It will open up with New Resolution.] Check this Link to work Around : http://www.techcrises.com/how-to/how-to-change-bluestacks-resolution-in-windows-fixed/"
+      },
+      {
+        "id": "lotte-tech-test-188231-0",
+        "title": "",
+        "text": "The right way to do this would be to find the config file that is changed, and edit it to the correct resolution. But I'm not an XFCE user so you'll have to look for this yourself :) Another, desktop-agnostic way is to change the resolution using xrandr. Assuming you can still boot up your computer and use Ctrl+Alt+F1 to access a command prompt, you can type this to change to automatic resolution: xrandr --display :0 --output VGA1 --auto After the command has finished without any error you can use Ctrl+Alt+F7 to go back to the GUI and it should"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

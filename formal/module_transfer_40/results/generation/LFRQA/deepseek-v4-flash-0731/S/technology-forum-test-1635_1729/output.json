@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1635",
+  "seed": 1729,
+  "condition": "S",
+  "final_text": "To roll back from Python 3.7 to 3.6.5.x in Homebrew, first run `brew unlink python` to remove the current symlink. Then check availability with `brew search python@3.6`; if present, install via `brew install python@3.6`. If not in core, try `brew install homebrew/cask-versions/python@3.6` or use a third-party tap. After installation, link it with `brew link --force python@3.6` and ensure your shell’s PATH prioritizes the new version. However, Homebrew may have dropped older Python versions, so consider using `pyenv` for more reliable version management.",
+  "text_sha256": "6e73009784e04c86af5b584549755dd83bfe255e029c12f5ee67e6c7507e81e3",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 117,
+    "within_target_words": false,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "5f2cbc037c755a8cc7ce109b3b87edd6162cd0f89d99022012cf4f307c74850c",
+    "a85d9c97ffe9a51d3c1171b0b93a8454baa4fe4b37a5942ac7f2643fa49ba198"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 312,
+      "completion_tokens": 306,
+      "total_tokens": 618,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 532,
+      "completion_tokens": 146,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

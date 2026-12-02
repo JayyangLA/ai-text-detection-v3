@@ -1,0 +1,60 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1695",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "If you lack an administrator account on your Mac, you cannot install software or change system settings without admin credentials. Ask the account owner to grant you admin rights via System Settings (or System Preferences on older macOS) under Users & Groups, or have them create a new admin account for you. If you’ve lost access entirely, recovery options depend on your Mac’s chip: on Intel models, restart holding Command-R; on Apple Silicon, press and hold the power button. However, without the firmware password or owner’s help, your options remain limited.",
+  "text_sha256": "2f5090d5dc28e9289989d7a723c291f6293543c97eac728bd70020c0fdf49e18",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "System Settings > Users & Groups",
+        "suggestion": "On older macOS versions this is System Preferences > Users & Groups; specify version."
+      },
+      {
+        "quote": "restart in Recovery Mode (hold Command-R)",
+        "suggestion": "On Apple Silicon Macs, hold the power button instead; Command-R is Intel-only."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 38,
+    "length_report": {
+      "word_count": 100,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "6c46f2d80acc879c0459ed02668fdaed7841fba997807be7e745add3442553c2",
+    "ea556d585abd1a8459bead0dc1872f815a117061c0f465af91b497b442f646db"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 392,
+      "completion_tokens": 76,
+      "total_tokens": 468,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 457,
+      "completion_tokens": 113,
+      "total_tokens": 570,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "91df53b1b3306234cd431ea98835f91a7017bc2d9a095d1e3aa3e2eb4392f2a7"
+}

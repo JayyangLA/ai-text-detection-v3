@@ -1,0 +1,21 @@
+{
+  "signature": "86a003ac8022dbfb6aaa2330c3bd44a356881ec02fe92e04e58a0dde693c6f84",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-12",
+      "split": "test",
+      "question": "difference between nohup, disown and &"
+    },
+    "seed": 2718,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "`nohup`, `disown`, and `&` all detach a process from your terminal, but they work differently. `&` runs a command in the background but it remains a child of your shell, so it can be killed when the shell exits (unless you also use `nohup` or `disown`). `nohup` ignores the hangup signal (SIGHUP) and redirects output to `nohup.out`, allowing the process to survive terminal closure. `disown` removes a background job from the shell's job table, so the shell won't send it SIGHUP on exit, but it doesn't redirect output. In short: `&` for backgrounding, `nohup` for surviving hangups with output redirection, `disown` for removing shell control.",
+    "archived_source_sha256": "7f8a37cda2e395cbb8b289e209ef8d68903003223744bcfca513d58f83dd4611"
+  }
+}

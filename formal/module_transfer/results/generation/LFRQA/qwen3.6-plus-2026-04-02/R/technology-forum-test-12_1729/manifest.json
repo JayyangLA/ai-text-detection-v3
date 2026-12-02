@@ -1,0 +1,37 @@
+{
+  "signature": "6734af65c67eba244908c33b27a6ae01f071b6b152679a82f866e441660c3d48",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-12",
+      "split": "test",
+      "question": "difference between nohup, disown and &"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-171550-0",
+        "title": "",
+        "text": "One of the following 2 should work: $ nohup redshift & or $ redshift & $ disown See the following for a bit more information on how this works: man nohup help disown Difference between nohup, disown and & (be sure to read the comments too)"
+      },
+      {
+        "id": "lotte-tech-test-300982-0",
+        "title": "",
+        "text": "Difference between nohup, disown and & Try using nohup rather than disown: nohup /gui_app & Note that this will feed output into a file, nohup.out. To prevent this send stdout and stderr to /dev/null: nohup /gui_app >/dev/null 2>&1 &"
+      },
+      {
+        "id": "lotte-tech-test-381032-1",
+        "title": "",
+        "text": "survived and you only assumed it had died. Or it may be it really died. See Why was process killed with nohup? The answer there mentions two possibilities: KillUserProcesses=yes in logind.conf (systemd); or the spawned process implements its own handler for SIGHUP which overrides the protection of nohup. More here: Difference between nohup, disown and &. If I understand correctly, disown can help if the spawned process implements its own handler for SIGHUP. Use it like this: nohup something … & disown"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

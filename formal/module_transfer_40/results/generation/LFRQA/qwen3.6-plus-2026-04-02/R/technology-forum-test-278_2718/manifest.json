@@ -1,0 +1,37 @@
+{
+  "signature": "a597d881af2e4110cca4ec861cfa4c8beb0b0a44d9887ebf415dbf78c43bf271",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-278",
+      "question": "how to remove all empty directories in a subtree?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-173892-0",
+        "title": "",
+        "text": "IIUYC, you can simply first remove all unwanted files using find . ! -type f -name '*.foo' -delete which may empty some directories. Then you can remove the empty directories (and directories containing only empty directories, etc.) like in my question find . -depth -mindepth 1 -empty -type d -exec rmdir -p -- {} +"
+      },
+      {
+        "id": "lotte-tech-test-316370-0",
+        "title": "",
+        "text": "See if this does what you want: find mainFolder -depth -empty -type d -exec rmdir {} \\; That should find directories in mainFolder using a depth-first traversal that are empty, and remove those directories. Since it does a depth-first traversal, as it remove subdirectories, if the parent directory becomes empty, find will identify it as empty and remove it as well."
+      },
+      {
+        "id": "lotte-tech-test-301661-1",
+        "title": "",
+        "text": "of those directories if they don't have any of those files to delete and become empty as a result of the directories being removed. If you want to remove those as well, with GNU rmdir, you can add the -p/--parents option to rmdir. If you wanted to remove all empty directories regardless of whether files or directories have been removed from them or not, still with GNU find, you could do: find /home/ \\( -mtime +10 -type f -size +100M -o -type d -empty \\) -delete"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

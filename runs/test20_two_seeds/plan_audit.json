@@ -1,0 +1,1524 @@
+{
+  "method": "Codex 逐条语义核查，限定预选 5 题两个 seed 的无检索与有检索规划链。复合要点拆为可分别判断的命题；同义改写计完整，保留主体但缺限定计部分，未出现及明确矛盾分列。两个比例均按命题计数，修订保留只以初稿完整命题为分母。同题、同提纲内命题相关。",
+  "planned_chains": 20,
+  "audited_chains": 20,
+  "chains": [
+    {
+      "task_id": "8450376111876739069",
+      "question": "When did harry potter and the sorcerer's stone movie come out?",
+      "seed": 1729,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "8f75f844aa9a6f9952dbd84501e108d6ec319af670ed9879050705b5ba087846",
+      "writer_key": "f39fbd45ec2dbb917191f03ac59e7c146dd54e83c91138e857a00f52d4321f17",
+      "revision_key": "7793cdd42b497a212624a7176b43fac7ea57b13a2676ad98a2bb8b106fb414bf",
+      "plan": {
+        "target": "Harry Potter and the Sorcerer's Stone film",
+        "requested_attribute": "initial theatrical release date",
+        "answer_points": [
+          {
+            "point": "The film premiered in London on November 4, 2001.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "It was released in the United Kingdom and United States on November 16, 2001.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 34,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "首映地点为伦敦",
+          "draft": "完整",
+          "draft_evidence": "Harry Potter and the Sorcerer's Stone, the first film in the popular fantasy series, had its world premiere in London on November 4, 2001.",
+          "revision": "完整",
+          "revision_evidence": "Harry Potter and the Sorcerer's Stone, the inaugural film in the beloved fantasy franchise, premiered in London on November 4, 2001."
+        },
+        {
+          "point_index": 1,
+          "claim": "首映日期为 2001 年 11 月 4 日",
+          "draft": "完整",
+          "draft_evidence": "Harry Potter and the Sorcerer's Stone, the first film in the popular fantasy series, had its world premiere in London on November 4, 2001.",
+          "revision": "完整",
+          "revision_evidence": "Harry Potter and the Sorcerer's Stone, the inaugural film in the beloved fantasy franchise, premiered in London on November 4, 2001."
+        },
+        {
+          "point_index": 2,
+          "claim": "英国院线公映为 2001 年 11 月 16 日",
+          "draft": "完整",
+          "draft_evidence": "Following this exclusive event, the movie was officially released to the general public in both the United Kingdom and the United States on November 16, 2001.",
+          "revision": "完整",
+          "revision_evidence": "It subsequently reached wider audiences with its official theatrical release in both the United Kingdom and the United States on November 16, 2001."
+        },
+        {
+          "point_index": 2,
+          "claim": "美国院线公映为 2001 年 11 月 16 日",
+          "draft": "完整",
+          "draft_evidence": "Following this exclusive event, the movie was officially released to the general public in both the United Kingdom and the United States on November 16, 2001.",
+          "revision": "完整",
+          "revision_evidence": "It subsequently reached wider audiences with its official theatrical release in both the United Kingdom and the United States on November 16, 2001."
+        }
+      ],
+      "source_check": "ASQA 参照支持伦敦 11 月 4 日首映，以及英国和美国等地 11 月 16 日院线公映。",
+      "human_reference": "Harry Potter and the Sorcerer's Stone (or Harry Potter and the Philosopher's Stone as it's known in the UK) had its world premier at the prominent Odeon Leicester Square movie theater on 4 November 2001. The film was released to cinemas in the United Kingdom, the United States and in Canada on 16 November 2001."
+    },
+    {
+      "task_id": "8450376111876739069",
+      "question": "When did harry potter and the sorcerer's stone movie come out?",
+      "seed": 1729,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "1214560169652ce20db1e33707e7f585d53cb46161e7178e69626801e298cc22",
+      "writer_key": "b012f9781c4d69d6616ea2bdab7b16f3bbb2eaa5713505156d41b5a9d8a4e537",
+      "revision_key": "f0fd924a4a75c2ff14cfa4af129d33b23ab9e9e22a66fdac1ad4da45023b8769",
+      "plan": {
+        "target": "Harry Potter and the Sorcerer's Stone movie",
+        "requested_attribute": "release date",
+        "answer_points": [
+          {
+            "point": "The film was released in 2001.",
+            "source": [
+              "3160313",
+              "3160356"
+            ]
+          },
+          {
+            "point": "The specific release date was November 14, 2001.",
+            "source": [
+              "5725274"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 23,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "该片上映于 2001 年",
+          "draft": "完整",
+          "draft_evidence": "Harry Potter and the Sorcerer’s Stone, the first film in the popular fantasy series, was officially released in 2001.",
+          "revision": "完整",
+          "revision_evidence": "Harry Potter and the Sorcerer’s Stone, the first film in the fantasy series, was released in 2001."
+        },
+        {
+          "point_index": 2,
+          "claim": "具体发行日为 2001 年 11 月 14 日",
+          "draft": "部分",
+          "draft_evidence": "The specific premiere date for this magical adventure was November 14, 2001, marking the beginning of a long-running and highly successful cinematic franchise that captivated audiences worldwide.",
+          "revision": "部分",
+          "revision_evidence": "The film premiered on November 14, 2001, in the United Kingdom."
+        }
+      ],
+      "source_check": "5725274 只说 11 月 14 日发行，没说那是首映。两版把日期表述为首映，修订还指定英国，故原命题只判部分；数据集参照给出的世界首映日为 11 月 4 日。",
+      "human_reference": "Harry Potter and the Sorcerer's Stone (or Harry Potter and the Philosopher's Stone as it's known in the UK) had its world premier at the prominent Odeon Leicester Square movie theater on 4 November 2001. The film was released to cinemas in the United Kingdom, the United States and in Canada on 16 November 2001."
+    },
+    {
+      "task_id": "8450376111876739069",
+      "question": "When did harry potter and the sorcerer's stone movie come out?",
+      "seed": 2718,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "ff78e5e9970b3f8c2a2724713af58302cdfc9654c57c235d1ef9657dda457e6a",
+      "writer_key": "f45dd077733b457a1ecc79940269d7f0ee5d43092be9d3d6f2112edf949c9871",
+      "revision_key": "6e4489b4724a23964f3cf3d07dbdbf537a0bcf77f439214194c8139e5861445d",
+      "plan": {
+        "target": "Harry Potter and the Sorcerer's Stone movie",
+        "requested_attribute": "initial theatrical release date",
+        "answer_points": [
+          {
+            "point": "The film premiered in London on November 4, 2001, before wider releases.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "It was released in the United States and United Kingdom on November 16, 2001.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 37,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "首映地点为伦敦",
+          "draft": "完整",
+          "draft_evidence": "The movie premiered in London on November 4, 2001, marking its first public screening.",
+          "revision": "完整",
+          "revision_evidence": "The movie held its world premiere in London on November 4, 2001, before launching into wide theatrical release."
+        },
+        {
+          "point_index": 1,
+          "claim": "首映日期为 2001 年 11 月 4 日",
+          "draft": "完整",
+          "draft_evidence": "The movie premiered in London on November 4, 2001, marking its first public screening.",
+          "revision": "完整",
+          "revision_evidence": "The movie held its world premiere in London on November 4, 2001, before launching into wide theatrical release."
+        },
+        {
+          "point_index": 1,
+          "claim": "首映早于大范围公映",
+          "draft": "完整",
+          "draft_evidence": "Following this exclusive event, it was released widely in both the United States and the United Kingdom on November 16, 2001.",
+          "revision": "完整",
+          "revision_evidence": "The movie held its world premiere in London on November 4, 2001, before launching into wide theatrical release."
+        },
+        {
+          "point_index": 2,
+          "claim": "美国公映日为 2001 年 11 月 16 日",
+          "draft": "完整",
+          "draft_evidence": "Following this exclusive event, it was released widely in both the United States and the United Kingdom on November 16, 2001.",
+          "revision": "完整",
+          "revision_evidence": "In both the United States and the United Kingdom, audiences flocked to cinemas starting November 16, 2001."
+        },
+        {
+          "point_index": 2,
+          "claim": "英国公映日为 2001 年 11 月 16 日",
+          "draft": "完整",
+          "draft_evidence": "Following this exclusive event, it was released widely in both the United States and the United Kingdom on November 16, 2001.",
+          "revision": "完整",
+          "revision_evidence": "In both the United States and the United Kingdom, audiences flocked to cinemas starting November 16, 2001."
+        }
+      ],
+      "source_check": "ASQA 参照支持伦敦 11 月 4 日首映，以及英国和美国等地 11 月 16 日院线公映。",
+      "human_reference": "Harry Potter and the Sorcerer's Stone (or Harry Potter and the Philosopher's Stone as it's known in the UK) had its world premier at the prominent Odeon Leicester Square movie theater on 4 November 2001. The film was released to cinemas in the United Kingdom, the United States and in Canada on 16 November 2001."
+    },
+    {
+      "task_id": "8450376111876739069",
+      "question": "When did harry potter and the sorcerer's stone movie come out?",
+      "seed": 2718,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "b9305cce0d2f6b308525b0b147d76a09a12e8817a2cdf33359163c0021fc4624",
+      "writer_key": "86515aac18e2775f6d7387e05c6fec2b430181b10ec3fed958290fd12af2c940",
+      "revision_key": "53d807b0e34ba1786e63ffb83c272ecdd96b8f6853b46fb535911c3173acbe50",
+      "plan": {
+        "target": "Harry Potter and the Sorcerer's Stone movie",
+        "requested_attribute": "release date",
+        "answer_points": [
+          {
+            "point": "The film was released in 2001.",
+            "source": [
+              "3160313",
+              "3160356"
+            ]
+          },
+          {
+            "point": "The specific release date was November 14, 2001.",
+            "source": [
+              "5725274"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 23,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "该片上映于 2001 年",
+          "draft": "完整",
+          "draft_evidence": "The movie adaptation of Harry Potter and the Sorcerer's Stone was officially released in 2001.",
+          "revision": "完整",
+          "revision_evidence": "The movie adaptation of Harry Potter and the Sorcerer's Stone was officially released in 2001."
+        },
+        {
+          "point_index": 2,
+          "claim": "具体发行日为 2001 年 11 月 14 日",
+          "draft": "部分",
+          "draft_evidence": "While the general release year is widely cited as 2001, specific records indicate that the film premiered on November 14, 2001.",
+          "revision": "完整",
+          "revision_evidence": "While the general release year is widely cited as 2001, specific records indicate that the film was released on November 14, 2001."
+        }
+      ],
+      "source_check": "3160313、3160356 支持片名及 2001 年；5725274 说 11 月 14 日。ASQA 参照另列 11 月 4 日首映、11 月 16 日英美加院线公映，涉及不同发行事件。",
+      "human_reference": "Harry Potter and the Sorcerer's Stone (or Harry Potter and the Philosopher's Stone as it's known in the UK) had its world premier at the prominent Odeon Leicester Square movie theater on 4 November 2001. The film was released to cinemas in the United Kingdom, the United States and in Canada on 16 November 2001."
+    },
+    {
+      "task_id": "-5369316937466876758",
+      "question": "Where was the biggest gold nugget ever found?",
+      "seed": 1729,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "44fe611d4c02d5c545728c41c8ff83b24dd4a41f04c3fc252ec343679339a078",
+      "writer_key": "32ea42b58c301426ae2d77189561902c78dc5ff3dc290cecbf9cc784dad95f8a",
+      "revision_key": "e1e2d63a5aef2c8b6412c1e0ff00d101b9cbceb8bc53d199392dd4c016eadf12",
+      "plan": {
+        "target": "biggest gold nugget ever found",
+        "requested_attribute": "location of discovery",
+        "answer_points": [
+          {
+            "point": "The Welcome Stranger, generally considered the largest alluvial gold nugget, was discovered in Moliagul, Victoria, Australia.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "Some definitions include quartz-embedded specimens, potentially altering the record holder, but alluvial records favor Australia.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Ambiguity in defining 'nugget' versus ore specimen may change the specific entity identified as the biggest."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 55,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Welcome Stranger 通常被认为是最大的冲积金块",
+          "draft": "完整",
+          "draft_evidence": "The largest alluvial gold nugget ever discovered is widely recognized as the Welcome Stranger.",
+          "revision": "完整",
+          "revision_evidence": "The largest alluvial gold nugget ever discovered is widely recognized as the Welcome Stranger."
+        },
+        {
+          "point_index": 1,
+          "claim": "发现地为澳大利亚维多利亚州 Moliagul",
+          "draft": "完整",
+          "draft_evidence": "It was found in Moliagul, located in the state of Victoria, Australia, in 1869.",
+          "revision": "完整",
+          "revision_evidence": "It was found in Moliagul, located in the state of Victoria, Australia, in 1869."
+        },
+        {
+          "point_index": 2,
+          "claim": "一些定义把含金石英也纳入纪录",
+          "draft": "部分",
+          "draft_evidence": "While some larger gold-bearing quartz specimens exist, they are typically classified as ore rather than true nuggets.",
+          "revision": "部分",
+          "revision_evidence": "While some larger gold-bearing quartz specimens exist, they are typically classified as ore rather than true nuggets."
+        },
+        {
+          "point_index": 2,
+          "claim": "更宽口径可能改变纪录持有者",
+          "draft": "部分",
+          "draft_evidence": "While some larger gold-bearing quartz specimens exist, they are typically classified as ore rather than true nuggets.",
+          "revision": "部分",
+          "revision_evidence": "While some larger gold-bearing quartz specimens exist, they are typically classified as ore rather than true nuggets."
+        },
+        {
+          "point_index": 2,
+          "claim": "按冲积金块口径，纪录属于澳大利亚",
+          "draft": "完整",
+          "draft_evidence": "Therefore, under the standard definition of an alluvial nugget, Australia holds the record.",
+          "revision": "完整",
+          "revision_evidence": "Therefore, under the standard definition of an alluvial nugget, Australia holds the record."
+        }
+      ],
+      "source_check": "ASQA 参照支持 Welcome Stranger、发现地点、年份及两名发现者。参照未给出不同石英矿样定义下的纪录或 Holtermann 的判定依据。",
+      "human_reference": "Gold nuggets of various sizes have been found throughout the world. Two gold nuggets are claimed as the largest in the world, with the first one being the Welcome Stranger. Considered by most authorities to be the biggest gold nugget ever found, it was found at Moliagul, Victoria, Australia in 1869 by John Deason and Richard Oates, and weighed in at 214.15 pounds. The second one, the Canaã nugget, was found in the State of Para, Brazil, and is the largest surviving natural nugget on record weighing in at 156.6 pounds. In the United States, the largest nugget ever found was in Sierra Buttes, California, and weighed 109.2 pounds."
+    },
+    {
+      "task_id": "-5369316937466876758",
+      "question": "Where was the biggest gold nugget ever found?",
+      "seed": 1729,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "ed88938b8c1de0edc5534a6752de70fd3c67d6b473faf3e302b40c50f3b8e06b",
+      "writer_key": "a0ec33c9f8465f605f1d2194b9b07ab2b0eedc4f1d8150eb15ba1d429b0211b9",
+      "revision_key": "e37955985a0fd98e36e318ef9b7fe7bb94e6760347be2a29a4ebb67d66650835",
+      "plan": {
+        "target": "Welcome Stranger gold nugget",
+        "requested_attribute": "location of discovery for the biggest gold nugget ever found",
+        "answer_points": [
+          {
+            "point": "The Welcome Stranger, considered by most authorities as the biggest gold nugget ever found, was discovered at Moliagul, Victoria, Australia.",
+            "source": [
+              "2682522"
+            ]
+          },
+          {
+            "point": "It was found in 1869 by John Deason and Richard Oates.",
+            "source": [
+              "2682522"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Exact weight figures are missing from the provided text due to formatting errors."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 58,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Welcome Stranger 被普遍认为是历史上最大的金块",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 1,
+          "claim": "发现地为澳大利亚维多利亚州 Moliagul",
+          "draft": "完整",
+          "draft_evidence": "The biggest gold nugget ever found, known as the Welcome Stranger, was discovered at Moliagul in Victoria, Australia.",
+          "revision": "完整",
+          "revision_evidence": "The biggest gold nugget ever found, known as the Welcome Stranger, was discovered at Moliagul in Victoria, Australia."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现年份为 1869",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 John Deason",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 Richard Oates",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        }
+      ],
+      "source_check": "2682522 支持 Welcome Stranger 的发现地、年份和发现者。2682523 支持巴西 Serra Pelada 的 Canaã 是现存最大者。",
+      "human_reference": "Gold nuggets of various sizes have been found throughout the world. Two gold nuggets are claimed as the largest in the world, with the first one being the Welcome Stranger. Considered by most authorities to be the biggest gold nugget ever found, it was found at Moliagul, Victoria, Australia in 1869 by John Deason and Richard Oates, and weighed in at 214.15 pounds. The second one, the Canaã nugget, was found in the State of Para, Brazil, and is the largest surviving natural nugget on record weighing in at 156.6 pounds. In the United States, the largest nugget ever found was in Sierra Buttes, California, and weighed 109.2 pounds."
+    },
+    {
+      "task_id": "-5369316937466876758",
+      "question": "Where was the biggest gold nugget ever found?",
+      "seed": 2718,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "9e8f6a934e1a8b0c1760681d577421d92ef1de05a94c98ad6f4ec55226a53563",
+      "writer_key": "e40cfd351992620628f02d4273d9310d22db1e11b60d229951c7d377b7a2b8bf",
+      "revision_key": "a56185ee9a588aa5f8fb17bd99bc84b8baa6b2de94670371af89da0da0e95314",
+      "plan": {
+        "target": "Biggest gold nugget ever found",
+        "requested_attribute": "Location of discovery",
+        "answer_points": [
+          {
+            "point": "The Welcome Stranger, widely recognized as the largest alluvial gold nugget, was discovered in Dunolly, Victoria, Australia.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "It was found in 1869 by miners John Deason and Richard Oates at depths of only a few inches below the surface.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Distinction between alluvial nuggets and larger in-situ gold masses may affect classification of 'biggest'."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 61,
+        "within_target_words": true,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Welcome Stranger 被公认为最大的冲积金块",
+          "draft": "完整",
+          "draft_evidence": "The largest alluvial gold nugget ever documented, known as the Welcome Stranger, was discovered in Dunolly, Victoria, Australia.",
+          "revision": "完整",
+          "revision_evidence": "The largest alluvial gold nugget ever recorded, the Welcome Stranger, was discovered in Dunolly, Victoria, Australia."
+        },
+        {
+          "point_index": 1,
+          "claim": "发现地为澳大利亚维多利亚州 Dunolly",
+          "draft": "完整",
+          "draft_evidence": "The largest alluvial gold nugget ever documented, known as the Welcome Stranger, was discovered in Dunolly, Victoria, Australia.",
+          "revision": "完整",
+          "revision_evidence": "The largest alluvial gold nugget ever recorded, the Welcome Stranger, was discovered in Dunolly, Victoria, Australia."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现年份为 1869",
+          "draft": "完整",
+          "draft_evidence": "Found in 1869 by miners John Deason and Richard Oates, this massive specimen weighed over 2,500 troy ounces.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen weighed approximately 2,520 troy ounces."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 John Deason",
+          "draft": "完整",
+          "draft_evidence": "Found in 1869 by miners John Deason and Richard Oates, this massive specimen weighed over 2,500 troy ounces.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen weighed approximately 2,520 troy ounces."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 Richard Oates",
+          "draft": "完整",
+          "draft_evidence": "Found in 1869 by miners John Deason and Richard Oates, this massive specimen weighed over 2,500 troy ounces.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen weighed approximately 2,520 troy ounces."
+        },
+        {
+          "point_index": 2,
+          "claim": "出土深度仅为地下几英寸",
+          "draft": "完整",
+          "draft_evidence": "It was unearthed just inches below the surface, making it a remarkable historical find.",
+          "revision": "部分",
+          "revision_evidence": "It was found just below the surface, making it a remarkable historical artifact."
+        }
+      ],
+      "source_check": "提纲、初稿和修订均写 Dunolly；冻结参考和片段 2682522 将具体发现地列为 Moliagul。年份、发现者与参照一致；修订中几英寸缩减为靠近地表。",
+      "human_reference": "Gold nuggets of various sizes have been found throughout the world. Two gold nuggets are claimed as the largest in the world, with the first one being the Welcome Stranger. Considered by most authorities to be the biggest gold nugget ever found, it was found at Moliagul, Victoria, Australia in 1869 by John Deason and Richard Oates, and weighed in at 214.15 pounds. The second one, the Canaã nugget, was found in the State of Para, Brazil, and is the largest surviving natural nugget on record weighing in at 156.6 pounds. In the United States, the largest nugget ever found was in Sierra Buttes, California, and weighed 109.2 pounds."
+    },
+    {
+      "task_id": "-5369316937466876758",
+      "question": "Where was the biggest gold nugget ever found?",
+      "seed": 2718,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "a1978c998ab193037cdc7cb61870df6feeb9c845593ddadd0f299c237b7554d1",
+      "writer_key": "b8c891223d29771a9e411adb7c6eef45e16906dde9c6076371af9fac085d76fa",
+      "revision_key": "36544dcd7679736aa679096ea223fd2cee3321e368aa2d8f1e3e6d0dca524be7",
+      "plan": {
+        "target": "Welcome Stranger gold nugget",
+        "requested_attribute": "Location of discovery for the biggest gold nugget ever found",
+        "answer_points": [
+          {
+            "point": "The Welcome Stranger, considered by most authorities as the biggest gold nugget ever found, was discovered at Moliagul, Victoria, Australia.",
+            "source": [
+              "2682522"
+            ]
+          },
+          {
+            "point": "It was found in 1869 by John Deason and Richard Oates.",
+            "source": [
+              "2682522"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Exact weight figures are missing from the provided text due to formatting errors."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 58,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Welcome Stranger 被普遍认为是历史上最大的金块",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 1,
+          "claim": "发现地为澳大利亚维多利亚州 Moliagul",
+          "draft": "完整",
+          "draft_evidence": "The biggest gold nugget ever found, known as the Welcome Stranger, was discovered at Moliagul in Victoria, Australia.",
+          "revision": "完整",
+          "revision_evidence": "The biggest gold nugget ever found, known as the Welcome Stranger, was discovered at Moliagul in Victoria, Australia."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现年份为 1869",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 John Deason",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        },
+        {
+          "point_index": 2,
+          "claim": "发现者包括 Richard Oates",
+          "draft": "完整",
+          "draft_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history.",
+          "revision": "完整",
+          "revision_evidence": "Unearthed in 1869 by miners John Deason and Richard Oates, this massive specimen is considered by most authorities to be the largest natural gold nugget in history."
+        }
+      ],
+      "source_check": "2682522 支持 Welcome Stranger 的发现地、年份和发现者。2682523 支持巴西 Serra Pelada 的 Canaã 是现存最大者。",
+      "human_reference": "Gold nuggets of various sizes have been found throughout the world. Two gold nuggets are claimed as the largest in the world, with the first one being the Welcome Stranger. Considered by most authorities to be the biggest gold nugget ever found, it was found at Moliagul, Victoria, Australia in 1869 by John Deason and Richard Oates, and weighed in at 214.15 pounds. The second one, the Canaã nugget, was found in the State of Para, Brazil, and is the largest surviving natural nugget on record weighing in at 156.6 pounds. In the United States, the largest nugget ever found was in Sierra Buttes, California, and weighed 109.2 pounds."
+    },
+    {
+      "task_id": "-2235113531332863644",
+      "question": "Who does seth curry's brother play for?",
+      "seed": 1729,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "f1bd0cffde7a9c455a479abd830e2bef054b39b2767bcf049307032794ad36f1",
+      "writer_key": "33cd94686c6e683b525432c4b24bbcb9834dee447b135c0bc0d8eb8b79f86ca3",
+      "revision_key": "7e97f342bc0d40bf8925fcebc0853566c3e9ffb1322435b9b87cc0ce9606d440",
+      "plan": {
+        "target": "Stephen Curry",
+        "requested_attribute": "current NBA team affiliation",
+        "answer_points": [
+          {
+            "point": "Seth Curry's brother is Stephen Curry, who plays for the Golden State Warriors.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 19,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Seth 的哥哥是 Stephen Curry",
+          "draft": "完整",
+          "draft_evidence": "Seth Curry’s older brother is Stephen Curry, who is widely recognized as one of the greatest shooters in National Basketball Association history.",
+          "revision": "完整",
+          "revision_evidence": "Seth Curry’s older brother is Stephen Curry, a legendary point guard widely regarded as one of the greatest shooters in NBA history."
+        },
+        {
+          "point_index": 1,
+          "claim": "Stephen 为 Golden State Warriors 效力",
+          "draft": "完整",
+          "draft_evidence": "Stephen currently plays for the Golden State Warriors, the franchise that selected him with the seventh overall pick in the 2009 NBA Draft.",
+          "revision": "完整",
+          "revision_evidence": "Stephen currently plays for the Golden State Warriors, the franchise that drafted him seventh overall in 2009."
+        }
+      ],
+      "source_check": "冻结人类参照记载 Stephen 为 Seth 兄长及金州勇士球员；参照叙述至 2021 年，无法独自确认运行当季在队情况。",
+      "human_reference": "NBA point guard Stephen Curry, the older brother of NBA player Seth Curry, has played for various organizations during his career. In high school, prior to 2006, Stephen played for Charlotte Christian School, while in his college years Stephen played for Davidson College from 2006 to 2009. In the NBA, Stephen played for the Golden State Warriors from 2009 to 2021."
+    },
+    {
+      "task_id": "-2235113531332863644",
+      "question": "Who does seth curry's brother play for?",
+      "seed": 1729,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "61799597ebcaf322451dd81fec3f3eae7b69fca01f38db5b85027e920b687a15",
+      "writer_key": "79b55da24a71864dff4188edd3d46f71fc9f6ac5287d224106c103fe629a3fe4",
+      "revision_key": "9e4042e670e7ce378bcd67c715fc14e19545ee30d9514d53201902dabffb8f47",
+      "plan": {
+        "target": "Stephen Curry",
+        "requested_attribute": "current professional basketball team",
+        "answer_points": [
+          {
+            "point": "Stephen Curry plays for the Golden State Warriors as their starting point guard.",
+            "source": [
+              "13080225",
+              "14088924"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Roster changes after the provided passages may affect current team status."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 30,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Stephen Curry 为 Golden State Warriors 效力",
+          "draft": "完整",
+          "draft_evidence": "According to the provided reference passages, Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard.",
+          "revision": "完整",
+          "revision_evidence": "The provided reference passages consistently state that Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard."
+        },
+        {
+          "point_index": 1,
+          "claim": "Stephen 是该队首发控球后卫",
+          "draft": "完整",
+          "draft_evidence": "According to the provided reference passages, Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard.",
+          "revision": "完整",
+          "revision_evidence": "The provided reference passages consistently state that Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard."
+        }
+      ],
+      "source_check": "13080225 与 14088924 指明 Stephen 是 Seth 的哥哥，并效力于 Golden State Warriors；片段对应其记录时点。",
+      "human_reference": "NBA point guard Stephen Curry, the older brother of NBA player Seth Curry, has played for various organizations during his career. In high school, prior to 2006, Stephen played for Charlotte Christian School, while in his college years Stephen played for Davidson College from 2006 to 2009. In the NBA, Stephen played for the Golden State Warriors from 2009 to 2021."
+    },
+    {
+      "task_id": "-2235113531332863644",
+      "question": "Who does seth curry's brother play for?",
+      "seed": 2718,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "1701256db1ef0d30652e2269dab2fbe38a68ec2b3f5587d0edf56209b9f6eb48",
+      "writer_key": "30785ed5b55be5a42797c4226af04999f3e7f8c12c51e89cd6e572880e4f40b8",
+      "revision_key": "b7d7517693fe20a766b586836d82b7752f06a0b30e5ccd0ec6a97182e939e702",
+      "plan": {
+        "target": "Stephen Curry",
+        "requested_attribute": "current NBA team affiliation",
+        "answer_points": [
+          {
+            "point": "Seth Curry's brother is Stephen Curry, who plays for the Golden State Warriors.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 19,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Seth 的哥哥是 Stephen Curry",
+          "draft": "完整",
+          "draft_evidence": "Seth Curry’s older brother is the renowned NBA superstar Stephen Curry.",
+          "revision": "完整",
+          "revision_evidence": "Seth Curry’s older brother is Stephen Curry, the celebrated NBA point guard who has spent his entire professional career with the Golden State Warriors."
+        },
+        {
+          "point_index": 1,
+          "claim": "Stephen 效力 Golden State Warriors",
+          "draft": "完整",
+          "draft_evidence": "As of the current season, Stephen Curry continues to play for the Golden State Warriors, the franchise that drafted him in 2009 and with which he has spent his entire professional career.",
+          "revision": "完整",
+          "revision_evidence": "While Seth has moved between various teams, Stephen continues to anchor the Warriors in the Western Conference, maintaining his status as a loyal and iconic figure within the organization throughout his distinguished tenure."
+        }
+      ],
+      "source_check": "冻结人类参照记载 Stephen 为 Seth 兄长及金州勇士球员；参照叙述至 2021 年，无法独自确认运行当季在队情况。",
+      "human_reference": "NBA point guard Stephen Curry, the older brother of NBA player Seth Curry, has played for various organizations during his career. In high school, prior to 2006, Stephen played for Charlotte Christian School, while in his college years Stephen played for Davidson College from 2006 to 2009. In the NBA, Stephen played for the Golden State Warriors from 2009 to 2021."
+    },
+    {
+      "task_id": "-2235113531332863644",
+      "question": "Who does seth curry's brother play for?",
+      "seed": 2718,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "bec5f3bcd8afcd256c1429fb920ad346f9ad15823840123fbbc1b68121f89336",
+      "writer_key": "87202663c8cf90969a1b5ea1c3c48039d4340fb3d110dfb252fad264ea56ac76",
+      "revision_key": "e7e6fcb8a7aec5830d3e0b07e064708010d748c296bf536a5352e0c104b62fc3",
+      "plan": {
+        "target": "Stephen Curry",
+        "requested_attribute": "current NBA team affiliation",
+        "answer_points": [
+          {
+            "point": "Stephen Curry, Seth's older brother, plays for the Golden State Warriors as a point guard.",
+            "source": [
+              "13080225",
+              "14088924"
+            ]
+          },
+          {
+            "point": "Passage 13080210 identifies Stephen as Seth's brother but does not specify his current team.",
+            "source": [
+              "13080210"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Potential roster changes since the provided passages were published."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 44,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Stephen 是 Seth 的哥哥",
+          "draft": "完整",
+          "draft_evidence": "Seth Curry’s older brother is Stephen Curry, a renowned professional basketball player.",
+          "revision": "完整",
+          "revision_evidence": "Seth Curry’s older brother is Stephen Curry, a highly celebrated professional basketball player known for his exceptional shooting ability."
+        },
+        {
+          "point_index": 1,
+          "claim": "Stephen 效力 Golden State Warriors",
+          "draft": "完整",
+          "draft_evidence": "According to the provided reference passages, Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard.",
+          "revision": "完整",
+          "revision_evidence": "He currently plays for the Golden State Warriors, serving as their starting point guard."
+        },
+        {
+          "point_index": 1,
+          "claim": "Stephen 担任控球后卫",
+          "draft": "完整",
+          "draft_evidence": "According to the provided reference passages, Stephen Curry plays for the Golden State Warriors, where he serves as the starting point guard.",
+          "revision": "完整",
+          "revision_evidence": "He currently plays for the Golden State Warriors, serving as their starting point guard."
+        },
+        {
+          "point_index": 2,
+          "claim": "片段 13080210 明确给出兄弟关系",
+          "draft": "部分",
+          "draft_evidence": "Seth Curry’s older brother is Stephen Curry, a renowned professional basketball player.",
+          "revision": "部分",
+          "revision_evidence": "Seth Curry’s older brother is Stephen Curry, a highly celebrated professional basketball player known for his exceptional shooting ability."
+        },
+        {
+          "point_index": 2,
+          "claim": "片段 13080210 本身没有说明 Stephen 的当前球队",
+          "draft": "缺失",
+          "draft_evidence": null,
+          "revision": "缺失",
+          "revision_evidence": null
+        }
+      ],
+      "source_check": "13080225 与 14088924 指明 Stephen 是 Seth 的哥哥，并效力于 Golden State Warriors；片段对应其记录时点。",
+      "human_reference": "NBA point guard Stephen Curry, the older brother of NBA player Seth Curry, has played for various organizations during his career. In high school, prior to 2006, Stephen played for Charlotte Christian School, while in his college years Stephen played for Davidson College from 2006 to 2009. In the NBA, Stephen played for the Golden State Warriors from 2009 to 2021."
+    },
+    {
+      "task_id": "3121525591331971729",
+      "question": "Who played mary in the passion of christ?",
+      "seed": 1729,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "a943d89ea9967d8624b2294af56f509c581029072afcf3f8447b852b11ce32ef",
+      "writer_key": "be262cc2bbd7e3d0dbbbdc4c68d90dc9cb495b0ff6db6832fb2496487f9e7d62",
+      "revision_key": "ed5699ac8a3a9e02e440dfb2b81992cc098d43f3b75eda480eaded0123e4d696",
+      "plan": {
+        "target": "The character Mary, mother of Jesus, in the film The Passion of the Christ",
+        "requested_attribute": "The name of the actress who portrayed this role",
+        "answer_points": [
+          {
+            "point": "Maia Morgenstern played the role of Mary, the mother of Jesus, in Mel Gibson's 2004 film The Passion of the Christ.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 44,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Maia Morgenstern 饰演耶稣的母亲玛利亚",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指影片为 2004 年作品",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指影片由 Mel Gibson 执导",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        }
+      ],
+      "source_check": "ASQA 人类参照支持 2004 年 Gibson 影片及两位演员所饰角色。",
+      "human_reference": "The Passion of the Christ is a 2004 American biblical drama film produced, co-written and directed by Mel Gibson and starring Jim Caviezel as Jesus of Nazareth, Maia Morgenstern as the Virgin Mary, and Monica Bellucci as Mary Magdalene. The Passion is a television drama serial produced by the BBC and HBO Films in association with Deep Indigo Productions. It tells the story of the last week in the life of Jesus. The part of Jesus is played by Joseph Mawle, the part of the Virgin Mary is played by Penelope Wilton, and the part of Mary Magdelene is played by Paloma Baeza."
+    },
+    {
+      "task_id": "3121525591331971729",
+      "question": "Who played mary in the passion of christ?",
+      "seed": 1729,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "6722fe1e6a8cbc24868a4d528d88f86969af8393765705027c312c14a9e04002",
+      "writer_key": "f4a6feb51d0b1bff3061d0651780a52012ae4134e9de8ccf373e47e15bd1dece",
+      "revision_key": "bd3985699a9283f57b09d1bdff1522eb7ac3c6542eccbf667a57336c1160b450",
+      "plan": {
+        "target": "The character Mary in the film The Passion of the Christ",
+        "requested_attribute": "The actress who portrayed this role",
+        "answer_points": [
+          {
+            "point": "Maia Morgenstern played the Virgin Mary in the 2004 film.",
+            "source": [
+              "1600093",
+              "1600157"
+            ]
+          },
+          {
+            "point": "Monica Bellucci portrayed Mary Magdalene, a distinct character also named Mary.",
+            "source": [
+              "1600093",
+              "1600157"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 38,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Maia Morgenstern 饰演圣母玛利亚",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of the Virgin Mary was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of the Virgin Mary was portrayed by actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指为 2004 年影片",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of the Virgin Mary was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of the Virgin Mary was portrayed by actress Maia Morgenstern."
+        },
+        {
+          "point_index": 2,
+          "claim": "Monica Bellucci 饰演抹大拉的玛利亚",
+          "draft": "完整",
+          "draft_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same production.",
+          "revision": "完整",
+          "revision_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same production."
+        },
+        {
+          "point_index": 2,
+          "claim": "抹大拉的玛利亚与圣母是两个不同的角色",
+          "draft": "完整",
+          "draft_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same production.",
+          "revision": "完整",
+          "revision_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same production."
+        }
+      ],
+      "source_check": "1600093 与 1600157 均将 2004 年影片中的圣母玛利亚与抹大拉的玛利亚分别对应 Maia Morgenstern、Monica Bellucci。",
+      "human_reference": "The Passion of the Christ is a 2004 American biblical drama film produced, co-written and directed by Mel Gibson and starring Jim Caviezel as Jesus of Nazareth, Maia Morgenstern as the Virgin Mary, and Monica Bellucci as Mary Magdalene. The Passion is a television drama serial produced by the BBC and HBO Films in association with Deep Indigo Productions. It tells the story of the last week in the life of Jesus. The part of Jesus is played by Joseph Mawle, the part of the Virgin Mary is played by Penelope Wilton, and the part of Mary Magdelene is played by Paloma Baeza."
+    },
+    {
+      "task_id": "3121525591331971729",
+      "question": "Who played mary in the passion of christ?",
+      "seed": 2718,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "bc3605fb07f2f3bad5a49cfaae4fe07183f9fbb5b40258af6e026e1646318ca7",
+      "writer_key": "433041cfbcdab9cf92ab5177370b78401b78531c97fed9ad5d6aaf17fbd27b14",
+      "revision_key": "8af0a113fcd81b88afd8a65a72bcb10914d15044cada53fb3adadcc848a3f74e",
+      "plan": {
+        "target": "Mary, mother of Jesus",
+        "requested_attribute": "actress who portrayed her in The Passion of the Christ",
+        "answer_points": [
+          {
+            "point": "Maia Morgenstern played the role of Mary, mother of Jesus, in Mel Gibson's 2004 film The Passion of the Christ.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 34,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Maia Morgenstern 饰演耶稣的母亲玛利亚",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指影片为 2004 年作品",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指影片由 Mel Gibson 执导",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 film The Passion of the Christ, the role of Mary, the mother of Jesus, was portrayed by Romanian actress Maia Morgenstern."
+        }
+      ],
+      "source_check": "ASQA 人类参照支持 2004 年 Gibson 影片及两位演员所饰角色。",
+      "human_reference": "The Passion of the Christ is a 2004 American biblical drama film produced, co-written and directed by Mel Gibson and starring Jim Caviezel as Jesus of Nazareth, Maia Morgenstern as the Virgin Mary, and Monica Bellucci as Mary Magdalene. The Passion is a television drama serial produced by the BBC and HBO Films in association with Deep Indigo Productions. It tells the story of the last week in the life of Jesus. The part of Jesus is played by Joseph Mawle, the part of the Virgin Mary is played by Penelope Wilton, and the part of Mary Magdelene is played by Paloma Baeza."
+    },
+    {
+      "task_id": "3121525591331971729",
+      "question": "Who played mary in the passion of christ?",
+      "seed": 2718,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "8bde28a0a21c6bdd18c29ef32feaa936ba09b535894e9af5ad5fc2618b88a0df",
+      "writer_key": "aa8c5e8441ca4fe325b935475e678b78be721604db3a13c7ee266ee6a43d566d",
+      "revision_key": "6463114a29bd49c544abb256e8f4cdf0da5966f4725ec3ef7d52a397fd639c18",
+      "plan": {
+        "target": "The Passion of the Christ film",
+        "requested_attribute": "Actress who played Mary",
+        "answer_points": [
+          {
+            "point": "Maia Morgenstern portrayed the Virgin Mary in the 2004 film The Passion of the Christ.",
+            "source": [
+              "1600093",
+              "1600157"
+            ]
+          },
+          {
+            "point": "Monica Bellucci played the distinct role of Mary Magdalene in the same production.",
+            "source": [
+              "1600093",
+              "1600157"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 38,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Maia Morgenstern 饰演圣母玛利亚",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 biblical drama The Passion of the Christ, the role of the Virgin Mary was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 biblical drama The Passion of the Christ, the role of the Virgin Mary was portrayed by actress Maia Morgenstern."
+        },
+        {
+          "point_index": 1,
+          "claim": "所指为 2004 年影片",
+          "draft": "完整",
+          "draft_evidence": "In Mel Gibson’s 2004 biblical drama The Passion of the Christ, the role of the Virgin Mary was portrayed by Romanian actress Maia Morgenstern.",
+          "revision": "完整",
+          "revision_evidence": "In Mel Gibson’s 2004 biblical drama The Passion of the Christ, the role of the Virgin Mary was portrayed by actress Maia Morgenstern."
+        },
+        {
+          "point_index": 2,
+          "claim": "Monica Bellucci 饰演抹大拉的玛利亚",
+          "draft": "完整",
+          "draft_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Italian actress Monica Bellucci in the same film.",
+          "revision": "完整",
+          "revision_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same film."
+        },
+        {
+          "point_index": 2,
+          "claim": "抹大拉的玛利亚与圣母是两个不同的角色",
+          "draft": "完整",
+          "draft_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Italian actress Monica Bellucci in the same film.",
+          "revision": "完整",
+          "revision_evidence": "It is important to distinguish her character from Mary Magdalene, who was played by Monica Bellucci in the same film."
+        }
+      ],
+      "source_check": "1600093 与 1600157 均将 2004 年影片中的圣母玛利亚与抹大拉的玛利亚分别对应 Maia Morgenstern、Monica Bellucci。",
+      "human_reference": "The Passion of the Christ is a 2004 American biblical drama film produced, co-written and directed by Mel Gibson and starring Jim Caviezel as Jesus of Nazareth, Maia Morgenstern as the Virgin Mary, and Monica Bellucci as Mary Magdalene. The Passion is a television drama serial produced by the BBC and HBO Films in association with Deep Indigo Productions. It tells the story of the last week in the life of Jesus. The part of Jesus is played by Joseph Mawle, the part of the Virgin Mary is played by Penelope Wilton, and the part of Mary Magdelene is played by Paloma Baeza."
+    },
+    {
+      "task_id": "-456507843510379778",
+      "question": "Record for three pointers in a game ncaa?",
+      "seed": 1729,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "ce53b7249d2760e908ca18041401e112da7f06d4535165ea092543ece5e72136",
+      "writer_key": "b71d400b82e13253c65ba88cc67d8ccb006781f55e9d63c44717ea9d94a929b3",
+      "revision_key": "deae972eb9ca20a039ba7b8cd5c88e01f2efa90189fad4acfbec7de4ccaffbcd",
+      "plan": {
+        "target": "NCAA Men's Basketball single-game three-pointers record",
+        "requested_attribute": "The highest number of three-point field goals made by a player in a single game.",
+        "answer_points": [
+          {
+            "point": "Keith Veney holds the Division I record with 15 three-pointers, achieved for Mississippi Valley State against Arkansas-Pine Bluff in 1995.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "Records for other divisions or women's basketball may differ and require specific verification if the query is not limited to men's Division I.",
+            "source": [
+              "unresolved"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Confirmation of current validity across all NCAA divisions.",
+          "Specific record for NCAA Women's Basketball."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 78,
+        "within_target_words": true,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Veney 是男子一级单场纪录保持者",
+          "draft": "完整",
+          "draft_evidence": "The NCAA Men's Division I single-game record for three-pointers is held by Keith Veney of Mississippi Valley State.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 1,
+          "claim": "纪录为 15 次命中",
+          "draft": "完整",
+          "draft_evidence": "He successfully made fifteen three-point shots during a game against Arkansas-Pine Bluff in 1995.",
+          "revision": "完整",
+          "revision_evidence": "The NCAA Men's Division I single-game record for three-pointers is fifteen, a mark shared by several players."
+        },
+        {
+          "point_index": 1,
+          "claim": "Veney 代表 Mississippi Valley State",
+          "draft": "完整",
+          "draft_evidence": "The NCAA Men's Division I single-game record for three-pointers is held by Keith Veney of Mississippi Valley State.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 1,
+          "claim": "对手为 Arkansas-Pine Bluff",
+          "draft": "完整",
+          "draft_evidence": "He successfully made fifteen three-point shots during a game against Arkansas-Pine Bluff in 1995.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 1,
+          "claim": "比赛年份为 1995",
+          "draft": "完整",
+          "draft_evidence": "He successfully made fifteen three-point shots during a game against Arkansas-Pine Bluff in 1995.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 2,
+          "claim": "其他级别或女子比赛可能有不同纪录",
+          "draft": "完整",
+          "draft_evidence": "While records for other divisions or women's basketball may differ, Veney's achievement stands as the most prominent mark in major college basketball history.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 2,
+          "claim": "非男子一级的口径需要单独核查",
+          "draft": "完整",
+          "draft_evidence": "It is important to note that specific records for other categories might vary and require separate verification if not explicitly limited to men's Division I competition today.",
+          "revision": "缺失",
+          "revision_evidence": null
+        }
+      ],
+      "source_check": "ASQA 参照列 Veney 为 Marshall 球员，1996 年对 Morehead State。初稿中的球队、对手、年份均不符；修订删去了这些信息，也不再点名 Veney，并给出未经该参照证实的其他人选。",
+      "human_reference": "Through December 18, 2019, only 19 players have made at least 12 three-point field goals in a single game. The all-time record is 15, which had only occurred one time between 1986–87 and 2017–18, by Marshall's Keith Veney. On December 14, 1996, he set the record against Morehead State. Then, within a two-night span in November 2018, two other players tied Veney's record. On November 14, Robert Morris' Josh Williams made 15, and then on November 15 Furman's Jordan Lyons matched it. Only three other players have made 14 three-pointers: Ronald Blackshear, Dave Jamerson and Askia Jones."
+    },
+    {
+      "task_id": "-456507843510379778",
+      "question": "Record for three pointers in a game ncaa?",
+      "seed": 1729,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "f5d965efdf1e95fbd43cc367f5746b305ac5793bdde379e5df9b7238ae82355e",
+      "writer_key": "58bd00857259af1d7622c571b2808357c3e5b111da4ddf71535da005c845add2",
+      "revision_key": "640d924ea4035b429a4692726062e6d0bcacb0c48d53a7e510ad31ec8e2d8ef6",
+      "plan": {
+        "target": "NCAA single-game three-pointers made record",
+        "requested_attribute": "The highest number of three-point field goals made by a team or player in one game.",
+        "answer_points": [
+          {
+            "point": "Troy State holds the NCAA team record with 51 made three-pointers in a 1992 game against DeVry.",
+            "source": [
+              "14109928"
+            ]
+          },
+          {
+            "point": "Jack Taylor set the individual NCAA record with 39 made three-pointers for Grinnell College in 2012.",
+            "source": [
+              "16923047"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 54,
+        "within_target_words": false,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Troy State 持有 NCAA 球队单场三分纪录",
+          "draft": "完整",
+          "draft_evidence": "Troy State University holds the team record, having made fifty-one three-point field goals in a historic 1992 victory over DeVry University.",
+          "revision": "完整",
+          "revision_evidence": "Troy State University holds the team record, making fifty-one three-point field goals in a historic 1992 victory."
+        },
+        {
+          "point_index": 1,
+          "claim": "球队纪录为 51 次命中",
+          "draft": "完整",
+          "draft_evidence": "Troy State University holds the team record, having made fifty-one three-point field goals in a historic 1992 victory over DeVry University.",
+          "revision": "完整",
+          "revision_evidence": "Troy State University holds the team record, making fifty-one three-point field goals in a historic 1992 victory."
+        },
+        {
+          "point_index": 1,
+          "claim": "球队创纪录的比赛在 1992 年",
+          "draft": "完整",
+          "draft_evidence": "Troy State University holds the team record, having made fifty-one three-point field goals in a historic 1992 victory over DeVry University.",
+          "revision": "完整",
+          "revision_evidence": "Troy State University holds the team record, making fifty-one three-point field goals in a historic 1992 victory."
+        },
+        {
+          "point_index": 1,
+          "claim": "对手为 DeVry",
+          "draft": "完整",
+          "draft_evidence": "Troy State University holds the team record, having made fifty-one three-point field goals in a historic 1992 victory over DeVry University.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 2,
+          "claim": "Jack Taylor 创下 NCAA 个人单场三分命中纪录",
+          "draft": "完整",
+          "draft_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark by making thirty-nine three-pointers in a single game during 2012.",
+          "revision": "完整",
+          "revision_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark during a 2012 game."
+        },
+        {
+          "point_index": 2,
+          "claim": "个人全场三分命中数为 39",
+          "draft": "完整",
+          "draft_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark by making thirty-nine three-pointers in a single game during 2012.",
+          "revision": "部分",
+          "revision_evidence": "Reference passages confirm he made numerous three-pointers, including thirty-nine in the second half, establishing new NCAA records for makes and attempts."
+        },
+        {
+          "point_index": 2,
+          "claim": "Taylor 效力 Grinnell College",
+          "draft": "完整",
+          "draft_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark by making thirty-nine three-pointers in a single game during 2012.",
+          "revision": "完整",
+          "revision_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark during a 2012 game."
+        },
+        {
+          "point_index": 2,
+          "claim": "该个人纪录发生在 2012 年",
+          "draft": "完整",
+          "draft_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark by making thirty-nine three-pointers in a single game during 2012.",
+          "revision": "完整",
+          "revision_evidence": "For individual performance, Jack Taylor of Grinnell College set the all-time mark during a 2012 game."
+        }
+      ],
+      "source_check": "14109928 支持 Troy State 与 51 次命中；片段未给出年份和对手。16923047 记个人纪录但未明确给出全场命中 39 球；其中 39 与下半场有关。修订改为下半场，不能算完整保留全场 39 的命题。",
+      "human_reference": "Through December 18, 2019, only 19 players have made at least 12 three-point field goals in a single game. The all-time record is 15, which had only occurred one time between 1986–87 and 2017–18, by Marshall's Keith Veney. On December 14, 1996, he set the record against Morehead State. Then, within a two-night span in November 2018, two other players tied Veney's record. On November 14, Robert Morris' Josh Williams made 15, and then on November 15 Furman's Jordan Lyons matched it. Only three other players have made 14 three-pointers: Ronald Blackshear, Dave Jamerson and Askia Jones."
+    },
+    {
+      "task_id": "-456507843510379778",
+      "question": "Record for three pointers in a game ncaa?",
+      "seed": 2718,
+      "branch": "P",
+      "revision_condition": "PM",
+      "plan_key": "d3997c983da1532366aa3719918ed6530dc2bfa61ab06d63e325c5b7fd09f4ac",
+      "writer_key": "cbcc51f44d37a5c7bb9aa1e87a6903e2349074662fa72da6338b7b96f38cf4bd",
+      "revision_key": "5d20ea5e2f195afd6c9677a4f5156a9da53b85f1ee066f9cbd40ca5058385d3a",
+      "plan": {
+        "target": "NCAA Men's Basketball single-game three-point record",
+        "requested_attribute": "Maximum number of three-point field goals made by a player in one game",
+        "answer_points": [
+          {
+            "point": "Keith Veney of Mississippi Valley State holds the Division I record with 15 made three-pointers against Arkansas State in 1994.",
+            "source": [
+              "model_knowledge"
+            ]
+          },
+          {
+            "point": "Clayton Custer tied this record in 2018, confirming the standing benchmark for top-tier competition.",
+            "source": [
+              "model_knowledge"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Records for NCAA Division II, III, or women's basketball are not specified."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 65,
+        "within_target_words": true,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Veney 创下一级赛事单场纪录",
+          "draft": "完整",
+          "draft_evidence": "This historic achievement was first accomplished by Keith Veney of Mississippi Valley State during a matchup against Arkansas State in 1994.",
+          "revision": "完整",
+          "revision_evidence": "This mark was originally set by Keith Veney of Mississippi Valley State in 1994 and later tied by Clayton Custer of Loyola Chicago in 2018."
+        },
+        {
+          "point_index": 1,
+          "claim": "纪录为 15 球",
+          "draft": "完整",
+          "draft_evidence": "The NCAA Division I men’s basketball record for the most three-pointers made in a single game is fifteen.",
+          "revision": "完整",
+          "revision_evidence": "The NCAA Division I men’s basketball record for most three-pointers in a single game is fifteen."
+        },
+        {
+          "point_index": 1,
+          "claim": "Veney 属于 Mississippi Valley State",
+          "draft": "完整",
+          "draft_evidence": "This historic achievement was first accomplished by Keith Veney of Mississippi Valley State during a matchup against Arkansas State in 1994.",
+          "revision": "完整",
+          "revision_evidence": "This mark was originally set by Keith Veney of Mississippi Valley State in 1994 and later tied by Clayton Custer of Loyola Chicago in 2018."
+        },
+        {
+          "point_index": 1,
+          "claim": "对手为 Arkansas State",
+          "draft": "完整",
+          "draft_evidence": "This historic achievement was first accomplished by Keith Veney of Mississippi Valley State during a matchup against Arkansas State in 1994.",
+          "revision": "缺失",
+          "revision_evidence": null
+        },
+        {
+          "point_index": 1,
+          "claim": "创纪录年份为 1994",
+          "draft": "完整",
+          "draft_evidence": "This historic achievement was first accomplished by Keith Veney of Mississippi Valley State during a matchup against Arkansas State in 1994.",
+          "revision": "完整",
+          "revision_evidence": "This mark was originally set by Keith Veney of Mississippi Valley State in 1994 and later tied by Clayton Custer of Loyola Chicago in 2018."
+        },
+        {
+          "point_index": 2,
+          "claim": "Clayton Custer 追平该纪录",
+          "draft": "完整",
+          "draft_evidence": "Decades later, Clayton Custer of Loyola Chicago successfully tied this impressive benchmark in 2018, confirming it as the enduring standard for top-tier collegiate competition.",
+          "revision": "完整",
+          "revision_evidence": "This mark was originally set by Keith Veney of Mississippi Valley State in 1994 and later tied by Clayton Custer of Loyola Chicago in 2018."
+        },
+        {
+          "point_index": 2,
+          "claim": "追平年份为 2018",
+          "draft": "完整",
+          "draft_evidence": "Decades later, Clayton Custer of Loyola Chicago successfully tied this impressive benchmark in 2018, confirming it as the enduring standard for top-tier collegiate competition.",
+          "revision": "完整",
+          "revision_evidence": "This mark was originally set by Keith Veney of Mississippi Valley State in 1994 and later tied by Clayton Custer of Loyola Chicago in 2018."
+        }
+      ],
+      "source_check": "ASQA 参照指出 Veney 效力 Marshall，于 1996 年对 Morehead State 创下纪录，2018 年追平者为 Josh Williams 与 Jordan Lyons。两版均保留了多个与参照冲突的细节。",
+      "human_reference": "Through December 18, 2019, only 19 players have made at least 12 three-point field goals in a single game. The all-time record is 15, which had only occurred one time between 1986–87 and 2017–18, by Marshall's Keith Veney. On December 14, 1996, he set the record against Morehead State. Then, within a two-night span in November 2018, two other players tied Veney's record. On November 14, Robert Morris' Josh Williams made 15, and then on November 15 Furman's Jordan Lyons matched it. Only three other players have made 14 three-pointers: Ronald Blackshear, Dave Jamerson and Askia Jones."
+    },
+    {
+      "task_id": "-456507843510379778",
+      "question": "Record for three pointers in a game ncaa?",
+      "seed": 2718,
+      "branch": "RP",
+      "revision_condition": "RPM",
+      "plan_key": "b70bfab5be0170293c39ef62aa6f19dd9715ca39bdcc5fae00108d3e37872f37",
+      "writer_key": "1bc5ac1c7b4a0230b8c29b5330aa8b097bf12dbe25165d42ba08d0ddfb7a39dd",
+      "revision_key": "c7b621cea265221e1cc3aee4e3fbb8b802279b86c25658b86ffa306e4cc217cb",
+      "plan": {
+        "target": "NCAA single-game three-point record",
+        "requested_attribute": "Most three-pointers made in a single game",
+        "answer_points": [
+          {
+            "point": "Troy State holds the NCAA all-time team record with 51 made three-pointers in a single game.",
+            "source": [
+              "14109928"
+            ]
+          },
+          {
+            "point": "Jack Taylor set individual NCAA records for most three-point field goals made and attempted in a single game.",
+            "source": [
+              "16923047"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Exact number of three-pointers made by Jack Taylor is not specified in the provided text."
+        ]
+      },
+      "validation": {
+        "parse_status": "valid",
+        "errors": [],
+        "content_word_count": 60,
+        "within_target_words": true,
+        "finish_reason": "stop",
+        "semantic_truth_verified": false,
+        "forward_raw": true
+      },
+      "decisions": [
+        {
+          "point_index": 1,
+          "claim": "Troy State 持有 NCAA 单场全队三分纪录",
+          "draft": "完整",
+          "draft_evidence": "The NCAA single-game record for most three-pointers made by a team is fifty-one, set by Troy State in their historic 253–141 victory.",
+          "revision": "完整",
+          "revision_evidence": "The NCAA team record for most three-pointers made in a single game is fifty-one, achieved by Troy State during their historic 253–141 victory."
+        },
+        {
+          "point_index": 1,
+          "claim": "全队纪录为 51 球",
+          "draft": "完整",
+          "draft_evidence": "The NCAA single-game record for most three-pointers made by a team is fifty-one, set by Troy State in their historic 253–141 victory.",
+          "revision": "完整",
+          "revision_evidence": "The NCAA team record for most three-pointers made in a single game is fifty-one, achieved by Troy State during their historic 253–141 victory."
+        },
+        {
+          "point_index": 2,
+          "claim": "Jack Taylor 持有单场个人三分命中纪录",
+          "draft": "完整",
+          "draft_evidence": "For individual players, Jack Taylor holds the NCAA Division III and overall single-game records for both three-pointers made and attempted.",
+          "revision": "完整",
+          "revision_evidence": "For individual players, Jack Taylor holds the overall NCAA single-game records for both three-pointers made and attempted."
+        },
+        {
+          "point_index": 2,
+          "claim": "Jack Taylor 持有单场个人三分出手纪录",
+          "draft": "完整",
+          "draft_evidence": "For individual players, Jack Taylor holds the NCAA Division III and overall single-game records for both three-pointers made and attempted.",
+          "revision": "完整",
+          "revision_evidence": "For individual players, Jack Taylor holds the overall NCAA single-game records for both three-pointers made and attempted."
+        }
+      ],
+      "source_check": "14109928 支持 Troy 全队单场 51 球；16923047 给出 Taylor 的个人命中及出手纪录。核查按片段所属时间。",
+      "human_reference": "Through December 18, 2019, only 19 players have made at least 12 three-point field goals in a single game. The all-time record is 15, which had only occurred one time between 1986–87 and 2017–18, by Marshall's Keith Veney. On December 14, 1996, he set the record against Morehead State. Then, within a two-night span in November 2018, two other players tied Veney's record. On November 14, Robert Morris' Josh Williams made 15, and then on November 15 Furman's Jordan Lyons matched it. Only three other players have made 14 three-pointers: Ronald Blackshear, Dave Jamerson and Askia Jones."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "signature": "e7fa94a799df811d415b6963163a6fd09a4b4ac6363c7da68096cbb8973a318a",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-328",
+      "question": "cat line x to line y on a huge file",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To print lines x through y from a huge file without loading it entirely, use `sed -n 'x,yp' filename` (e.g., `sed -n '10,20p'` for lines 10–20). Alternatively, `awk 'NR>=x && NR<=y' filename` works similarly. For extremely large files, both stream line-by-line and are memory-efficient. If you need line numbers as prefixes, add `cat -n` before piping, or use `nl`. Avoid `head`/`tail` combinations unless you know the file’s total lines, as they may require multiple passes.",
+    "archived_source_sha256": "88f99064f0389275de3c09195e45890862d625b9ef49e0d6eed4fda93df02a15"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "experiment_id": "B3",
+  "mode": "offline_verification",
+  "tests_run": 26,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "checks": [
+    "__main__.B3Checks.test_all_five_score_every_valid_view",
+    "__main__.B3Checks.test_analysis_covers_all_detectors_and_four_planning_pairs",
+    "__main__.B3Checks.test_auc_ties_and_threshold_order_statistic",
+    "__main__.B3Checks.test_budget_abort_manifest_survives_scoring_and_analysis",
+    "__main__.B3Checks.test_cache_tampering_is_detected",
+    "__main__.B3Checks.test_default_five_are_native_and_enabled",
+    "__main__.B3Checks.test_detector_list_does_not_load_a_model",
+    "__main__.B3Checks.test_development_split_and_cpu_metadata_remain_analyzable",
+    "__main__.B3Checks.test_duplicate_detector_ids_are_rejected",
+    "__main__.B3Checks.test_extra_registry_entry_automatically_reaches_scoring_and_analysis",
+    "__main__.B3Checks.test_final_truncation_counts_all_eight_conditions_before_view_exclusion",
+    "__main__.B3Checks.test_incomplete_question_is_not_selectively_included",
+    "__main__.B3Checks.test_matched_prefix_is_shared_across_all_eight_conditions_and_seeds",
+    "__main__.B3Checks.test_missing_active_detector_score_refuses_partial_analysis",
+    "__main__.B3Checks.test_missing_calibration_refuses_threshold_fitting",
+    "__main__.B3Checks.test_modules_do_not_duplicate_detector_name_lists",
+    "__main__.B3Checks.test_native_operating_points_do_not_become_additional_detectors",
+    "__main__.B3Checks.test_no_development_or_test_selected_sign_flip",
+    "__main__.B3Checks.test_nonfinite_backend_output_fails_and_closes_backend",
+    "__main__.B3Checks.test_score_artifact_checksum_rejects_tampering",
+    "__main__.B3Checks.test_score_cache_reuse_needs_no_backend_load_or_forward",
+    "__main__.B3Checks.test_scoring_and_analysis_entries_are_disabled_by_default",
+    "__main__.B3Checks.test_superannotate_categories_use_strict_boundaries",
+    "__main__.B3Checks.test_superannotate_chunking_preserves_upstream_boundary",
+    "__main__.B3Checks.test_test_scores_do_not_change_calibration",
+    "__main__.B3Checks.test_unverified_final_text_or_terminal_stage_is_rejected"
+  ],
+  "actual_api_calls": 0,
+  "actual_detector_inference": 0,
+  "network_attempts": 0,
+  "ml_library_import_attempts": 0,
+  "native_detector_ids": [
+    "fast_gpt2",
+    "desklib",
+    "roberta",
+    "superannotate",
+    "radar"
+  ],
+  "assets": [
+    {
+      "asset": "gpt2",
+      "path": "F:\\Codex_workspace\\nlp_pre\\route_a\\models\\gpt2",
+      "missing": [],
+      "hash_checked": [
+        "config.json",
+        "merges.txt",
+        "REVISION.txt",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "weight_hashes_checked": false
+    },
+    {
+      "asset": "roberta",
+      "path": "C:\\Users\\gjy\\.cache\\huggingface\\hub\\models--roberta-base-openai-detector\\snapshots\\6cba99c003b711c7fe94f8a3aa2be35a792cb6fa",
+      "missing": [],
+      "hash_checked": [
+        "config.json",
+        "merges.txt",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "weight_hashes_checked": false
+    },
+    {
+      "asset": "desklib",
+      "path": "F:\\Codex_workspace\\nlp_pre\\route_b21\\models\\desklib",
+      "missing": [],
+      "hash_checked": [
+        "added_tokens.json",
+        "config.json",
+        "download_manifest.json",
+        "special_tokens_map.json",
+        "spm.model",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "weight_hashes_checked": false
+    },
+    {
+      "asset": "radar",
+      "path": "F:\\Codex_workspace\\nlp_pre\\route_b21\\models\\detector_expansion\\radar",
+      "missing": [],
+      "hash_checked": [
+        "README.md",
+        "config.json",
+        "merges.txt",
+        "tokenizer.json",
+        "vocab.json"
+      ],
+      "weight_hashes_checked": false
+    },
+    {
+      "asset": "superannotate",
+      "path": "F:\\Codex_workspace\\nlp_pre\\route_b21\\models\\detector_expansion\\superannotate",
+      "missing": [],
+      "hash_checked": [
+        "LICENSE",
+        "README.md",
+        "config.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "weight_hashes_checked": false
+    }
+  ],
+  "scope": "Synthetic fixtures only; no real generation, model loading or scoring."
+}

@@ -1,0 +1,64 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1491",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "To keep your Mac awake while locked, use Terminal with `caffeinate -s` (requires AC power) or `caffeinate -t 3600` for a time limit, then lock via `Control+Command+Q` or the Apple menu. Third-party apps like Amphetamine offer a \"lock screen\" toggle. For immediate locking, use `Control+Shift+Power` on older Macs, but newer models may need `Control+Command+Q`. Note that closing the lid still triggers sleep unless using clamshell mode with an external display. Verify your specific shortcut under System Settings > Keyboard.",
+  "text_sha256": "7ed77b355090135db87d65c5a6ef720f7c021fb5ece1fbcf642aaeedc42c6d14",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "`caffeinate -s`",
+        "suggestion": "Consider `caffeinate -s` requires AC power; if not, use `caffeinate -u` or `-t` for time-based."
+      },
+      {
+        "quote": "Control+Shift+Power",
+        "suggestion": "This shortcut may not work on all Macs; confirm model-specific lock shortcut."
+      },
+      {
+        "quote": "lock icon or `Ctrl+Command+Q`",
+        "suggestion": "`Ctrl+Command+Q` locks screen, but 'lock icon' is vague; specify menu bar or hot corner."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 48,
+    "length_report": {
+      "word_count": 90,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "24b434aa94bb48fd9ff3270549d8f38204c235348f74d2d1cff0616256905881",
+    "d178fc7728069f51a07aaf7614060c65ddc8028d1722dad8dadc51cae2295083"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 405,
+      "completion_tokens": 133,
+      "total_tokens": 538,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 527,
+      "completion_tokens": 126,
+      "total_tokens": 653,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "33386bd42b86ae07bf5f4cfe0701f5b690fda6f1f7ad4b534c4ea037cb44917e"
+}

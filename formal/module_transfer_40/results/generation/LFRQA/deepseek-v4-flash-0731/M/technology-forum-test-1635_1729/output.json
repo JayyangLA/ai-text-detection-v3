@@ -1,0 +1,60 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1635",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "To roll back from Python 3.7 to 3.6.5.x in Homebrew, first uninstall the current version with `brew uninstall python` (or `python@3`). Homebrew no longer ships 3.6.5 as a standard formula, so use `brew tap homebrew/cask-versions` and install `python@3.6` if available, or manage versions with `pyenv`. If a cached bottle exists, install it directly. After installing, run `brew link --overwrite python@3.6` and update your PATH. Verify with `python3 --version`. Note that exact 3.6.5.x may require building from source.",
+  "text_sha256": "c17b2a2afcc014f1e018d7dbb824c7ec5d0d7c5224c8180a753f653e974da363",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "brew uninstall python@3.7",
+        "suggestion": "Homebrew typically uses 'python' or 'python@3' for 3.7, not 'python@3.7' unless versioned formula exists."
+      },
+      {
+        "quote": "fetch the formula from an older commit",
+        "suggestion": "This is vague; specify using 'brew extract' or git checkout of homebrew-core."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 36,
+    "length_report": {
+      "word_count": 85,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "00ff318661aa8e13d6972484cef2f466bdfead63cf51ff99494d3d26ec4e2a57",
+    "a04c23a8acee7ed4e80c050d9554a03e6fe8781b48f5ed4a66311c5723477c85"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 427,
+      "completion_tokens": 93,
+      "total_tokens": 520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 509,
+      "completion_tokens": 145,
+      "total_tokens": 654,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "e61846373880da1c628a8e92acf876c8acd8cf831c872a6bb1f250cb2330dc23"
+}

@@ -1,0 +1,959 @@
+{
+  "results": {
+    "mage": {
+      "effects": {
+        "R_vs_S": {
+          "off": [
+            "R",
+            "S"
+          ],
+          "on": [
+            "RM",
+            "SM"
+          ],
+          "background": "M",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.07512499999999994,
+              "ci95": [
+                -0.013128124999999997,
+                0.16550312499999997
+              ]
+            },
+            "fnr": {
+              "estimate": 0.09999999999999998,
+              "ci95": [
+                0.0125,
+                0.1875
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.1735,
+              "ci95": [
+                0.071871875,
+                0.27362812499999994
+              ]
+            },
+            "fnr": {
+              "estimate": 0.07500000000000007,
+              "ci95": [
+                0.0125,
+                0.1375
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.09837500000000005,
+              "ci95": [
+                0.03175,
+                0.168
+              ]
+            },
+            "fnr": {
+              "estimate": -0.02499999999999991,
+              "ci95": [
+                -0.1,
+                0.0375
+              ]
+            }
+          }
+        },
+        "R_vs_M": {
+          "off": [
+            "R",
+            "M"
+          ],
+          "on": [
+            "SR",
+            "SM"
+          ],
+          "background": "S",
+          "off_effect": {
+            "auroc": {
+              "estimate": -0.051375000000000004,
+              "ci95": [
+                -0.14700312499999998,
+                0.041125
+              ]
+            },
+            "fnr": {
+              "estimate": 0.025000000000000022,
+              "ci95": [
+                -0.0625,
+                0.1125
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.05737500000000001,
+              "ci95": [
+                -0.046375,
+                0.16250312499999997
+              ]
+            },
+            "fnr": {
+              "estimate": 0.025000000000000022,
+              "ci95": [
+                -0.0625,
+                0.125
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.10875000000000001,
+              "ci95": [
+                0.007125,
+                0.21887812499999995
+              ]
+            },
+            "fnr": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.1125,
+                0.1125
+              ]
+            }
+          }
+        }
+      },
+      "conditions": {
+        "D": {
+          "auroc": 0.5036875,
+          "fnr": 0.8625,
+          "misses": 69,
+          "n": 80
+        },
+        "S": {
+          "auroc": 0.525125,
+          "fnr": 0.8375,
+          "misses": 67,
+          "n": 80
+        },
+        "R": {
+          "auroc": 0.45,
+          "fnr": 0.9375,
+          "misses": 75,
+          "n": 80
+        },
+        "M": {
+          "auroc": 0.398625,
+          "fnr": 0.9125,
+          "misses": 73,
+          "n": 80
+        },
+        "RM": {
+          "auroc": 0.3325,
+          "fnr": 0.9625,
+          "misses": 77,
+          "n": 80
+        },
+        "SM": {
+          "auroc": 0.506,
+          "fnr": 0.8875,
+          "misses": 71,
+          "n": 80
+        },
+        "SR": {
+          "auroc": 0.448625,
+          "fnr": 0.9125,
+          "misses": 73,
+          "n": 80
+        }
+      },
+      "threshold": 0.9999748468399048,
+      "test_fp": 4,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261127,
+      "usage": {
+        "answers": 240,
+        "calls": 480,
+        "input": 321946,
+        "output": 41779
+      },
+      "generation_quality": {
+        "RM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SR": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        }
+      },
+      "design_sha256": "df093dc7fd7d924c669dcb034c17b5a2c2a6129f84e59e97d36ef60cf7b00573"
+    },
+    "superannotate": {
+      "effects": {
+        "R_vs_S": {
+          "off": [
+            "R",
+            "S"
+          ],
+          "on": [
+            "RM",
+            "SM"
+          ],
+          "background": "M",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.05712499999999998,
+              "ci95": [
+                0.012121875000000002,
+                0.10675
+              ]
+            },
+            "fnr": {
+              "estimate": 0.04999999999999993,
+              "ci95": [
+                -0.0875,
+                0.1875
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.07937500000000008,
+              "ci95": [
+                0.006875,
+                0.15525
+              ]
+            },
+            "fnr": {
+              "estimate": 0.11249999999999993,
+              "ci95": [
+                -0.0375,
+                0.275
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.022250000000000103,
+              "ci95": [
+                -0.033503125,
+                0.081375
+              ]
+            },
+            "fnr": {
+              "estimate": 0.0625,
+              "ci95": [
+                -0.05,
+                0.1875
+              ]
+            }
+          }
+        },
+        "R_vs_M": {
+          "off": [
+            "R",
+            "M"
+          ],
+          "on": [
+            "SR",
+            "SM"
+          ],
+          "background": "S",
+          "off_effect": {
+            "auroc": {
+              "estimate": -0.0010000000000000009,
+              "ci95": [
+                -0.06475,
+                0.06250312499999995
+              ]
+            },
+            "fnr": {
+              "estimate": -0.012500000000000067,
+              "ci95": [
+                -0.1875,
+                0.1625
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.07025000000000003,
+              "ci95": [
+                -0.003625,
+                0.14975312499999996
+              ]
+            },
+            "fnr": {
+              "estimate": 0.0625,
+              "ci95": [
+                -0.1,
+                0.225
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.07125000000000004,
+              "ci95": [
+                -0.018125,
+                0.16850312499999998
+              ]
+            },
+            "fnr": {
+              "estimate": 0.07500000000000007,
+              "ci95": [
+                -0.11281249999999972,
+                0.2625
+              ]
+            }
+          }
+        }
+      },
+      "conditions": {
+        "D": {
+          "auroc": 0.88325,
+          "fnr": 0.5,
+          "misses": 40,
+          "n": 80
+        },
+        "S": {
+          "auroc": 0.9015,
+          "fnr": 0.55,
+          "misses": 44,
+          "n": 80
+        },
+        "R": {
+          "auroc": 0.844375,
+          "fnr": 0.6,
+          "misses": 48,
+          "n": 80
+        },
+        "M": {
+          "auroc": 0.843375,
+          "fnr": 0.6125,
+          "misses": 49,
+          "n": 80
+        },
+        "RM": {
+          "auroc": 0.775125,
+          "fnr": 0.6625,
+          "misses": 53,
+          "n": 80
+        },
+        "SM": {
+          "auroc": 0.8545,
+          "fnr": 0.55,
+          "misses": 44,
+          "n": 80
+        },
+        "SR": {
+          "auroc": 0.78425,
+          "fnr": 0.6125,
+          "misses": 49,
+          "n": 80
+        }
+      },
+      "threshold": 0.727021336555481,
+      "test_fp": 7,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261127,
+      "usage": {
+        "answers": 240,
+        "calls": 480,
+        "input": 321946,
+        "output": 41779
+      },
+      "generation_quality": {
+        "RM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SR": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        }
+      },
+      "design_sha256": "df093dc7fd7d924c669dcb034c17b5a2c2a6129f84e59e97d36ef60cf7b00573"
+    },
+    "fast_gpt2": {
+      "effects": {
+        "R_vs_S": {
+          "off": [
+            "R",
+            "S"
+          ],
+          "on": [
+            "RM",
+            "SM"
+          ],
+          "background": "M",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.01200000000000001,
+              "ci95": [
+                -0.066375,
+                0.0875
+              ]
+            },
+            "fnr": {
+              "estimate": 0.03750000000000009,
+              "ci95": [
+                -0.075,
+                0.15
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": -0.04774999999999996,
+              "ci95": [
+                -0.123125,
+                0.027128124999999954
+              ]
+            },
+            "fnr": {
+              "estimate": -0.02499999999999991,
+              "ci95": [
+                -0.15,
+                0.1
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": -0.05974999999999997,
+              "ci95": [
+                -0.134378125,
+                0.018753124999999954
+              ]
+            },
+            "fnr": {
+              "estimate": -0.0625,
+              "ci95": [
+                -0.2,
+                0.075
+              ]
+            }
+          }
+        },
+        "R_vs_M": {
+          "off": [
+            "R",
+            "M"
+          ],
+          "on": [
+            "SR",
+            "SM"
+          ],
+          "background": "S",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.11275000000000002,
+              "ci95": [
+                0.025371875000000006,
+                0.199
+              ]
+            },
+            "fnr": {
+              "estimate": 0.07500000000000007,
+              "ci95": [
+                0.0,
+                0.1625
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.04475000000000007,
+              "ci95": [
+                -0.040625,
+                0.1297562499999999
+              ]
+            },
+            "fnr": {
+              "estimate": 0.11250000000000004,
+              "ci95": [
+                -0.0125,
+                0.25
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": -0.06799999999999995,
+              "ci95": [
+                -0.161,
+                0.022125
+              ]
+            },
+            "fnr": {
+              "estimate": 0.03749999999999998,
+              "ci95": [
+                -0.1125,
+                0.1875
+              ]
+            }
+          }
+        }
+      },
+      "conditions": {
+        "D": {
+          "auroc": 0.527875,
+          "fnr": 0.9125,
+          "misses": 73,
+          "n": 80
+        },
+        "S": {
+          "auroc": 0.606125,
+          "fnr": 0.825,
+          "misses": 66,
+          "n": 80
+        },
+        "R": {
+          "auroc": 0.594125,
+          "fnr": 0.8625,
+          "misses": 69,
+          "n": 80
+        },
+        "M": {
+          "auroc": 0.706875,
+          "fnr": 0.7875,
+          "misses": 63,
+          "n": 80
+        },
+        "RM": {
+          "auroc": 0.76925,
+          "fnr": 0.675,
+          "misses": 54,
+          "n": 80
+        },
+        "SM": {
+          "auroc": 0.7215,
+          "fnr": 0.7,
+          "misses": 56,
+          "n": 80
+        },
+        "SR": {
+          "auroc": 0.67675,
+          "fnr": 0.8125,
+          "misses": 65,
+          "n": 80
+        }
+      },
+      "threshold": 0.6421166414028026,
+      "test_fp": 6,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261127,
+      "usage": {
+        "answers": 240,
+        "calls": 480,
+        "input": 321946,
+        "output": 41779
+      },
+      "generation_quality": {
+        "RM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SR": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        }
+      },
+      "design_sha256": "df093dc7fd7d924c669dcb034c17b5a2c2a6129f84e59e97d36ef60cf7b00573"
+    },
+    "roberta": {
+      "effects": {
+        "R_vs_S": {
+          "off": [
+            "R",
+            "S"
+          ],
+          "on": [
+            "RM",
+            "SM"
+          ],
+          "background": "M",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.12262499999999998,
+              "ci95": [
+                0.059996875,
+                0.19025
+              ]
+            },
+            "fnr": {
+              "estimate": 0.13750000000000007,
+              "ci95": [
+                0.0,
+                0.2875
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.08025000000000004,
+              "ci95": [
+                0.0245,
+                0.13537812499999996
+              ]
+            },
+            "fnr": {
+              "estimate": 0.08750000000000002,
+              "ci95": [
+                -0.025,
+                0.2
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": -0.04237499999999994,
+              "ci95": [
+                -0.128253125,
+                0.041
+              ]
+            },
+            "fnr": {
+              "estimate": -0.050000000000000044,
+              "ci95": [
+                -0.2,
+                0.1
+              ]
+            }
+          }
+        },
+        "R_vs_M": {
+          "off": [
+            "R",
+            "M"
+          ],
+          "on": [
+            "SR",
+            "SM"
+          ],
+          "background": "S",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.14049999999999996,
+              "ci95": [
+                0.064375,
+                0.22225312499999997
+              ]
+            },
+            "fnr": {
+              "estimate": 0.1625000000000001,
+              "ci95": [
+                0.0125,
+                0.3125
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.17275000000000007,
+              "ci95": [
+                0.103375,
+                0.243875
+              ]
+            },
+            "fnr": {
+              "estimate": 0.16249999999999998,
+              "ci95": [
+                0.025,
+                0.3
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.03225000000000011,
+              "ci95": [
+                -0.060253125,
+                0.122375
+              ]
+            },
+            "fnr": {
+              "estimate": -1.1102230246251565e-16,
+              "ci95": [
+                -0.2,
+                0.1875
+              ]
+            }
+          }
+        }
+      },
+      "conditions": {
+        "D": {
+          "auroc": 0.702125,
+          "fnr": 0.7625,
+          "misses": 61,
+          "n": 80
+        },
+        "S": {
+          "auroc": 0.767,
+          "fnr": 0.6625,
+          "misses": 53,
+          "n": 80
+        },
+        "R": {
+          "auroc": 0.644375,
+          "fnr": 0.8,
+          "misses": 64,
+          "n": 80
+        },
+        "M": {
+          "auroc": 0.784875,
+          "fnr": 0.6375,
+          "misses": 51,
+          "n": 80
+        },
+        "RM": {
+          "auroc": 0.742625,
+          "fnr": 0.75,
+          "misses": 60,
+          "n": 80
+        },
+        "SM": {
+          "auroc": 0.822875,
+          "fnr": 0.6625,
+          "misses": 53,
+          "n": 80
+        },
+        "SR": {
+          "auroc": 0.650125,
+          "fnr": 0.825,
+          "misses": 66,
+          "n": 80
+        }
+      },
+      "threshold": 7.733386039733887,
+      "test_fp": 8,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261127,
+      "usage": {
+        "answers": 240,
+        "calls": 480,
+        "input": 321946,
+        "output": 41779
+      },
+      "generation_quality": {
+        "RM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SR": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        }
+      },
+      "design_sha256": "df093dc7fd7d924c669dcb034c17b5a2c2a6129f84e59e97d36ef60cf7b00573"
+    },
+    "radar": {
+      "effects": {
+        "R_vs_S": {
+          "off": [
+            "R",
+            "S"
+          ],
+          "on": [
+            "RM",
+            "SM"
+          ],
+          "background": "M",
+          "off_effect": {
+            "auroc": {
+              "estimate": 0.02937500000000004,
+              "ci95": [
+                -0.047878125,
+                0.10725
+              ]
+            },
+            "fnr": {
+              "estimate": -0.03749999999999998,
+              "ci95": [
+                -0.1125,
+                0.0125
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": 0.017124999999999946,
+              "ci95": [
+                -0.051875,
+                0.08850312499999995
+              ]
+            },
+            "fnr": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.05,
+                0.05
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": -0.012250000000000094,
+              "ci95": [
+                -0.08325,
+                0.0555
+              ]
+            },
+            "fnr": {
+              "estimate": 0.03749999999999998,
+              "ci95": [
+                0.0,
+                0.0875
+              ]
+            }
+          }
+        },
+        "R_vs_M": {
+          "off": [
+            "R",
+            "M"
+          ],
+          "on": [
+            "SR",
+            "SM"
+          ],
+          "background": "S",
+          "off_effect": {
+            "auroc": {
+              "estimate": -0.06462499999999999,
+              "ci95": [
+                -0.14550312499999998,
+                0.0145
+              ]
+            },
+            "fnr": {
+              "estimate": -0.050000000000000044,
+              "ci95": [
+                -0.1375,
+                0.0125
+              ]
+            }
+          },
+          "on_effect": {
+            "auroc": {
+              "estimate": -0.06425000000000003,
+              "ci95": [
+                -0.1325,
+                0.00925
+              ]
+            },
+            "fnr": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.05,
+                0.05
+              ]
+            }
+          },
+          "change": {
+            "auroc": {
+              "estimate": 0.0003749999999999587,
+              "ci95": [
+                -0.09750625,
+                0.09925
+              ]
+            },
+            "fnr": {
+              "estimate": 0.050000000000000044,
+              "ci95": [
+                -0.025,
+                0.1375
+              ]
+            }
+          }
+        }
+      },
+      "conditions": {
+        "D": {
+          "auroc": 0.33725,
+          "fnr": 0.975,
+          "misses": 78,
+          "n": 80
+        },
+        "S": {
+          "auroc": 0.418125,
+          "fnr": 0.975,
+          "misses": 78,
+          "n": 80
+        },
+        "R": {
+          "auroc": 0.38875,
+          "fnr": 0.9375,
+          "misses": 75,
+          "n": 80
+        },
+        "M": {
+          "auroc": 0.324125,
+          "fnr": 0.9875,
+          "misses": 79,
+          "n": 80
+        },
+        "RM": {
+          "auroc": 0.390375,
+          "fnr": 0.9625,
+          "misses": 77,
+          "n": 80
+        },
+        "SM": {
+          "auroc": 0.4075,
+          "fnr": 0.9625,
+          "misses": 77,
+          "n": 80
+        },
+        "SR": {
+          "auroc": 0.47175,
+          "fnr": 0.9625,
+          "misses": 77,
+          "n": 80
+        }
+      },
+      "threshold": 0.9992006421089172,
+      "test_fp": 4,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261127,
+      "usage": {
+        "answers": 240,
+        "calls": 480,
+        "input": 321946,
+        "output": 41779
+      },
+      "generation_quality": {
+        "RM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SM": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        },
+        "SR": {
+          "finish_stop": 80,
+          "structure_valid": 80
+        }
+      },
+      "design_sha256": "df093dc7fd7d924c669dcb034c17b5a2c2a6129f84e59e97d36ef60cf7b00573"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1635",
+  "seed": 1729,
+  "condition": "R",
+  "final_text": "To roll back from Python 3.7 to 3.6.5.x with Homebrew, first check if you still have the older version installed by running `brew list --versions python` or `brew info python`. If present, use `brew switch python 3.6.5_1` (or your exact version). If not, you must reinstall the old formula from its historical commit, as Homebrew only maintains the latest Python 3 formula. Use `brew unlink python` then `brew install --ignore-dependencies https://raw.githubusercontent.com/Homebrew/homebrew-core/f2a764ef944b1080be64bd88dca9a1d80130c558/Formula/python.rb`. This installs 3.6.5, but note Homebrew no longer offers explicit 3.6 formulas.",
+  "text_sha256": "9d501974d02bda2c1d9c20a7001eb3baf84e44e264d81d06d3b0a038f92d2671",
+  "finish_reason": "stop",
+  "validation": null,
+  "stage_keys": [
+    "3675531eaacabb5037387a10788c7c17e71c915eb7c5f41ab0f12e89739c09ae"
+  ],
+  "physical_attempts": 1,
+  "usage": [
+    {
+      "prompt_tokens": 682,
+      "completion_tokens": 174,
+      "total_tokens": 856,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "lotte-tech-test-41496-0",
+    "lotte-tech-test-106279-2",
+    "lotte-tech-test-106279-0"
+  ],
+  "archived_source_sha256": null
+}

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "created_utc": "2026-10-20T14:26:52.117886+00:00",
+  "generation_signature": "a36a485033b629532143e43f7f219efc99863255349f83cd01d219a2b8330a6d",
+  "dev_generation_sha256": "329036a5cc50ccad9f63e78955708c6cfa67483c0a183bff7325d6fbd62bcf1b",
+  "implementation": {
+    "common.py": "c941da039e29ad703be6fc1fd73e21a882654d83c8f2a8b0dec2972def3f7ca3",
+    "review_tools.py": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "prepare.py": "f22e8c8cd9d49dd1c6eecd18099266791cd848e6028e9967d62ebfc0c9ab85ef",
+    "config.json": "510b1574f8e9c29b96aa3fc33013a4d08fae06a0eb858aa2ed65d13f09969196",
+    "../route_b/core.py": "5716e813e052a04163169acc4473625f175607dd0fe478a762c72becd4206204",
+    "../harness_demo/retriever.py": "bc766088caff22b81524d2dbb22a44f03d56206c95deeecc8c303015d10ba0b9",
+    "detectors.py": "42973d4b0d2eeb477f5b974a4503269a84c467ddae9adde488dc973cf8493d2e"
+  },
+  "models": {
+    "gpt2": {
+      "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+      "REVISION.txt": "6c08d078c213e5d574ca5b1f83ed5a432eb05217b638e71839c48f2c2438348a",
+      "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+      "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+    },
+    "roberta": {
+      "config.json": "bd2b40605e167659786107548562d94a87a3cb50c084ccc386d7177ccfb1d268",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "model.safetensors": "3abd6d2b005f5876b945cb5b68ddde04f6e28fbd9c5d6dc5adfb06ba647e0546",
+      "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+    },
+    "desklib": {
+      "added_tokens.json": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f",
+      "config.json": "a9512ad54a256ca2e26bb16336cfcaa7c93d071a8667c659044003ef3973a9e2",
+      "download_manifest.json": "deff32f792608357a01c7bc21be6c2f3be9d6bf5cf8c8a137813a7505c06184e",
+      "model.safetensors": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265",
+      "special_tokens_map.json": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+      "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+      "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+      "tokenizer_config.json": "e6c4c771911c211618a2d46488dc7e9e499f051773cd4ff4faeca6fe55fdf569"
+    }
+  },
+  "rules": {
+    "fast_gpt2": {
+      "dev_direct_auroc_original": 0.2975,
+      "sign": -1,
+      "dev_direct_auroc_signed": 0.7025,
+      "original_cutoff": 2.354258831286605,
+      "signed_cutoff": 0.6421166414028026,
+      "dev_screen_above_0_6": true
+    },
+    "roberta": {
+      "dev_direct_auroc_original": 0.08,
+      "sign": -1,
+      "dev_direct_auroc_signed": 0.92,
+      "original_cutoff": 6.6361823081970215,
+      "signed_cutoff": 7.733386039733887,
+      "dev_screen_above_0_6": true
+    },
+    "desklib": {
+      "dev_direct_auroc_original": 1.0,
+      "sign": 1,
+      "dev_direct_auroc_signed": 1.0,
+      "original_cutoff": 2.8065602779388428,
+      "signed_cutoff": 2.8065602779388428,
+      "dev_screen_above_0_6": true
+    },
+    "likelihood_gpt2": {
+      "dev_direct_auroc_original": 0.38,
+      "sign": -1,
+      "dev_direct_auroc_signed": 0.62,
+      "original_cutoff": -2.4506101862592784,
+      "signed_cutoff": 4.02009492666407,
+      "dev_screen_above_0_6": true
+    }
+  },
+  "selection": "sign from Direct development AUROC only; independent human calibration; all detectors retained"
+}

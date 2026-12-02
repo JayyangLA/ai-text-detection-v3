@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-12",
+  "seed": 2718,
+  "condition": "S",
+  "final_text": "The `&` operator runs a command in the background but leaves it as a child of the shell; the shell may send it SIGHUP when exiting, potentially killing it. `nohup` makes a command immune to SIGHUP and redirects output to `nohup.out` if needed, allowing it to survive terminal closure. `disown` removes a job from the shell’s job table, so the shell won’t send SIGHUP on exit, but it doesn’t alter signal handling itself. Typically, `nohup` is used for signal immunity, while `disown` is for shell job control; combining `&` with either helps background processes persist.",
+  "text_sha256": "64be80f2d101da2c649cd7a062ff2e37f5360fed32277ea6587316101e89fc55",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 152,
+    "within_target_words": false,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "7eaf13d203db7e9298bcb16410c12893d5e00aeff16077d22af600ed74310c9f",
+    "5e46bc9beb888ba463c70b1d05b8c3e2124f3f97028cf0f4447c307a26ebe32b"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 301,
+      "completion_tokens": 321,
+      "total_tokens": 622,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 536,
+      "completion_tokens": 143,
+      "total_tokens": 679,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

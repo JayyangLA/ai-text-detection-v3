@@ -1,0 +1,21 @@
+{
+  "signature": "2758e6321d2fad1543e29b1a6828b8bc9a6dbb014b8f5c9efa7454259722fba7",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-593",
+      "question": "why is video tearing such a problem in linux?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "Video tearing in Linux is largely a historical and architectural issue stemming from the default X11 display server, which lacks built-in vsync enforcement for compositing. Unlike Windows or macOS, where the compositor tightly controls frame presentation, Linux’s fragmented graphics stack (Xorg, different drivers, and window managers) often allows applications to draw directly to the framebuffer, bypassing synchronization. While Wayland and modern compositors (e.g., Mutter, KWin) fix this with explicit tearing prevention, many users still run X11, where driver-specific settings (like NVIDIA’s PRIME or AMD’s TearFree) must be manually enabled. Thus, tearing persists due to inconsistent defaults and user configuration burden, not an inherent OS limitation.",
+    "archived_source_sha256": "1c9d71fe91239297dcf34f3116905c20a7a908b8f3946a0d77ba9d8e3e48fa8e"
+  }
+}

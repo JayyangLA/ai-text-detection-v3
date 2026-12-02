@@ -1,0 +1,37 @@
+{
+  "signature": "b7330ca662374fecc7e18a054294d68267030a7bc51797866acc846918f3944a",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-1643",
+      "question": "what is photoanalysisd and why is it using 77% of my cpu?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-82780-0",
+        "title": "",
+        "text": "I tried and in my case is the app Photos, and also there's this photoanalysisd process is running a lot of CPU too. MacOs sierra and 2011 MBP"
+      },
+      {
+        "id": "lotte-tech-test-108146-0",
+        "title": "",
+        "text": "After photoanalysisd had been taking up 3 cores for over a month, I found a solution that reduced the CPU usage dramatically for me on High Sierra. I went into Photos and added names to some pictures - 4 pictures in total using 3 names. Photoanalysisd is currently using 0% whether or not Photos is open."
+      },
+      {
+        "id": "lotte-tech-test-118508-0",
+        "title": "",
+        "text": "I found that by setting photos as hidden log in items and then restart the mac triggered photoanalysisd into action. My setup: Mac Mini 2014 MacOS 10.15.2 Photo library is on an external fusion drive (SSD+HHD) 40000 photos and videos (~300GB) put hard drive to sleep when possible off After that I find the PID in activity monitor and renice photoanalysisd and photolibraryd. I don't click on photos app after restart. Now photoanalysisd is ~130% cpu usage."
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "signature": "0f731bdb40cb5958538da7ffc0f98c31db9f2f6cd1edfda9548485e15bd93a4a",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-1635",
+      "question": "homebrew: rollback from python 3.7 to python 3.6.5.x?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-41496-0",
+        "title": "",
+        "text": "On my rMBP, my upgrade from 10.8.x to 10.9 lists the following versions of Python in /System/Library/Frameworks/Python.framework/Versions: 2.3, 2.5, 2.6, and 2.7. There is no Python 3.0 listed here for me. One can use MacPorts (and probably Fink or homebrew) to get Python 3."
+      },
+      {
+        "id": "lotte-tech-test-106279-2",
+        "title": "",
+        "text": "Python > 3.6.5 In the link above you will not find a formula for a version of Python above 3.6.5. After the maintainers of that (official) repository released Python 3.7, they only submit updates to the recipe of Python 3.7. As explained above, with homebrew you have only Python 2 (python@2) and Python 3 (python), there is no explicit formula for Python 3.6. Although those minor updates are mostly irrelevant in most cases and for most users, I will search if someone has done an explicit formula for 3.6."
+      },
+      {
+        "id": "lotte-tech-test-106279-0",
+        "title": "",
+        "text": "Two options To recover a previously installed Python version: brew switch python 3.x.x_x # Ex. 3.6.5_1 Use brew info python to see what you have previously installed To make a clean install of Python 3.6.5 use: brew unlink python # If you have installed (with brew) another version of python brew install --ignore-dependencies https://raw.githubusercontent.com/Homebrew/homebrew-core/f2a764ef944b1080be64bd88dca9a1d80130c558/Formula/python.rb Long Answer There are two formulas for installing Python with Homebrew: python@2 and python. The first is for Python 2 and the second for Python 3. Note: You can find outdated answers on the web where it is mentioned python3 as the formula name for installing"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-593",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "Video tearing on Linux primarily arises from the X11 windowing system’s lack of enforced vertical synchronization in default configurations. Unlike Windows, which tightly integrates composition, many Linux desktop environments rely on compositors that may not strictly align frame updates with the monitor’s refresh rate. This issue is notably common with proprietary NVIDIA drivers due to complex hardware acceleration interactions. Although modern Wayland sessions effectively eliminate tearing by design, legacy X11 setups often require manual tuning or specific driver adjustments to achieve smooth, tear-free visual performance for everyday users.",
+  "text_sha256": "942d8da995a9dcb8b5b7737e49aeaf5080acb750015109a72719d3289c6dcf21",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 0,
+    "length_report": {
+      "word_count": 90,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "d81cbb40e15fbf1103aead8f44f8045f5d6870807722869503649b8c3ad7d4ed",
+    "5566ef51a023520a2633e5daec1459e06db2fac90b74c96242efc1f2b558fced"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 401,
+      "completion_tokens": 9,
+      "total_tokens": 410,
+      "completion_tokens_details": {
+        "text_tokens": 9
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 401
+      }
+    },
+    {
+      "prompt_tokens": 395,
+      "completion_tokens": 107,
+      "total_tokens": 502,
+      "completion_tokens_details": {
+        "text_tokens": 107
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 395
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "0d8004a37147454554543cf9b5f235af6535bdf6b8d7977b6293fe906c8851f1"
+}

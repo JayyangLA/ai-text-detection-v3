@@ -1,0 +1,30 @@
+{
+  "run_signature": "f2bb451211c769b9b58e9e88bac7ab6fce1980d75d3b98bf771c96f4170b199b",
+  "stage_key": "f5fd7aba1e2423da5b6b599cd95f66c963bf50e04caf9ae2b9f410dc6f206704",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "macOS includes a `free` command in Terminal, but it is not identical to Linux’s version.",
+        "suggestion": "Verify: macOS does not ship a `free` command by default; it's a shell built-in in zsh/bash, not a standalone binary."
+      },
+      {
+        "quote": "use alternatives like `vm_stat`, `top -l 1`, or `sysctl hw.memsize`.",
+        "suggestion": "Clarify that `sysctl hw.memsize` only reports total physical memory, not detailed usage."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 57,
+    "length_report": {
+      "word_count": 78,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  }
+}

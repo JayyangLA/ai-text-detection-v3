@@ -1,0 +1,64 @@
+{
+  "domain": "ASQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "2162316589148294435",
+  "seed": 2718,
+  "condition": "RM",
+  "final_text": "The exact number of Jimmy John's locations worldwide is not clearly fixed in the available references. As of March 2017, the chain had almost 3,000 stores, while another source mentions more than 2,800 locations after 35 years, though the specific year for that figure is unstated. These counts appear to reflect primarily U.S. stores, as the company operates in all states except seven, with no international locations specified. Thus, the best estimate is roughly 2,800 to 3,000, but the current global total may differ.",
+  "text_sha256": "7785e966e7d9512018ba2e62a86806276bae487702d948c0eb0fad8412ace291",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "in 35 years, the company grew to more than 2,800 locations",
+        "suggestion": "The passage says 'In 35 years' but doesn't specify the year; clarify this figure's date."
+      },
+      {
+        "quote": "the references do not specify international locations",
+        "suggestion": "Passage 4866491 says 'in all states except...' implying U.S. only, so note this is U.S. count, not worldwide."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 51,
+    "length_report": {
+      "word_count": 95,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "12d1987afa6d356555f363dcad8f5eaf1773e1fd8f31a6730a08464e8c3cd301",
+    "912dcd07c7a3388206f10e6bc538831eb665a89364c5deb6e906f8e63419fc15"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 907,
+      "completion_tokens": 104,
+      "total_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      }
+    },
+    {
+      "prompt_tokens": 1000,
+      "completion_tokens": 114,
+      "total_tokens": 1114,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "4866491",
+    "4866494",
+    "9886763"
+  ],
+  "archived_source_sha256": "afbc9e7bdc80cc3850a039f3b42e4f6ca72f9d867ae7a3351ad3cf5a66acedcc"
+}

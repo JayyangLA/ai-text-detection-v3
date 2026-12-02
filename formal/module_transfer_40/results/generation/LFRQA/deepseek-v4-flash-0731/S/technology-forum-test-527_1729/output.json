@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-527",
+  "seed": 1729,
+  "condition": "S",
+  "final_text": "To find dynamic libraries loaded at runtime, use platform-specific tools. On Linux, `ldd` lists direct dependencies, but for runtime-loaded libraries (via `dlopen`), run `strace -e openat` or set `LD_DEBUG=libs` to trace actual loads. On macOS, `otool -L` shows static dependencies, while `DYLD_PRINT_LIBRARIES=1` reveals runtime loads; `vmmap` inspects a running process. On Windows, Dependency Walker or Process Explorer display loaded DLLs. For precise live analysis, `ltrace` (Linux) or `dtrace` (macOS) can intercept load calls. Choose based on your OS and whether you need static or dynamic tracing.",
+  "text_sha256": "aa698b3c906f7a8ae2f3922287f7c145866f5c4d6887f107787373a9116b12ea",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 115,
+    "within_target_words": false,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "d94dbb82c36a512c320aed8c47722eefc770aac0d627e274c4b04bd1dde66fa5",
+    "58cc59317ef7c692b2996fc3bc39d6ae0ea90c59304615a37c56d027d333b63a"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 304,
+      "completion_tokens": 285,
+      "total_tokens": 589,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 503,
+      "completion_tokens": 155,
+      "total_tokens": 658,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

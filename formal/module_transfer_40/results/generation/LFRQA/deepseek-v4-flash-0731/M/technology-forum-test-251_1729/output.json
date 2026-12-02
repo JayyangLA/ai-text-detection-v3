@@ -1,0 +1,65 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-251",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "To scroll in a terminal using only the keyboard, the method depends on your emulator and context. For most modern terminals (GNOME Terminal, Konsole, iTerm2), press **Shift+Page Up** or **Shift+Page Down** to scroll up or down; some also support **Shift+Up/Down** arrows. In pagers like `less` or `man`, use **j/k** for line scrolling, **Space** for page down, and **b** for page up. Inside tmux or screen, enter copy mode (**Ctrl+b [** or **Ctrl+a [**) and navigate with arrow keys or PgUp/PgDn. If these fail, check your terminal's keybindings for scrollback options.",
+  "text_sha256": "c098355acb02046831f13f908b7ad95942b0eaafc773d8902b3d0245795ac6e0",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "Ctrl+Shift+Up/Down",
+        "suggestion": "Verify this shortcut; many terminals use Shift+Up/Down instead, and Ctrl+Shift may zoom or be unbound."
+      }
+    ],
+    "rejected_issues": [
+      {
+        "index": 1,
+        "reason": "quote_not_in_draft",
+        "raw_issue": {
+          "quote": "j/k keys (down/up)",
+          "suggestion": "In less/man, j is down and k is up, but clarify that this applies only when pager is active, not for general terminal scrollback."
+        }
+      }
+    ],
+    "parse_status": "valid",
+    "forwarded_word_count": 16,
+    "length_report": {
+      "word_count": 108,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "e7faa7718f016b37668b890ed280d6aad6d028a4a2a5dc985765f86a608ad9f2",
+    "165976873442d45e20b2052808b5ff7c3b66e67bffeaa51dd2216a0ae93172ac"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 449,
+      "completion_tokens": 97,
+      "total_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 486,
+      "completion_tokens": 153,
+      "total_tokens": 639,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "c822a20c09cb3e6eb2297b15e914e54fe30ff5e722e3cfd243dacccc48f5cea2"
+}

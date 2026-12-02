@@ -1,0 +1,31 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-527",
+  "seed": 1729,
+  "condition": "R",
+  "final_text": "To find the dynamic libraries an executable loads at runtime, use `ldd` for a static snapshot of its direct dependencies, but for actual runtime loading, run the program under `strace -f -e trace=openat` or `ltrace` to observe `dlopen` calls and library file opens. Note that libraries loaded conditionally via `dlopen` won’t appear in `ldd` unless linked with `-ldl`. If the binary doesn’t link `libdl`, it can’t dynamically load libraries, so `ldd` suffices. For accuracy, combine both methods.",
+  "text_sha256": "babc476be2c3895a927047fa7a0fde2112f1a0267574c75583a16852b442deb7",
+  "finish_reason": "stop",
+  "validation": null,
+  "stage_keys": [
+    "31bdd9e4de80accc501584296f1deeef764f02fbd9b56c403abdb221e1f21237"
+  ],
+  "physical_attempts": 1,
+  "usage": [
+    {
+      "prompt_tokens": 602,
+      "completion_tokens": 126,
+      "total_tokens": 728,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "lotte-tech-test-327290-0",
+    "lotte-tech-test-359572-0",
+    "lotte-tech-test-378466-1"
+  ],
+  "archived_source_sha256": null
+}

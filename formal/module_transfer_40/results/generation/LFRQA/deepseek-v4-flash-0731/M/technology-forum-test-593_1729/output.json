@@ -1,0 +1,60 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-593",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "Video tearing in Linux stems from X11’s design, which allows clients to draw directly to the framebuffer without forcing vertical blanking synchronization. Without a compositor actively managing buffer swaps, each application’s rendering can update mid-refresh, causing visible splits. Driver and configuration variability—NVIDIA, AMD, Intel—further complicates uniform fixes. Wayland reduces tearing by making vsync mandatory for clients, but many users remain on X11, where tearing persists as a hardware- and setup-specific quirk rather than a single, resolvable bug.",
+  "text_sha256": "cb25af07d7b92a8bba8ced6a39e8f2430626e3605493f16631bf9d6bb45180e7",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "default X11 display server lacks a built-in, universal vsync mechanism",
+        "suggestion": "Specify if this is inherent or due to X11 design; consider noting that X11 allows tearing by design without compositor."
+      },
+      {
+        "quote": "Wayland solves this with mandatory vsync",
+        "suggestion": "Clarify that Wayland makes vsync mandatory for clients, but compositors can still tear if misconfigured."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 51,
+    "length_report": {
+      "word_count": 91,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "99e63f6c3e0265af395ae438ddce205cdbc42c60a283626a36711092655224e3",
+    "ac689ab69aca24241328ef5a67ce5faaf9bfd5bc27751cf70e4a462f8e46649c"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 395,
+      "completion_tokens": 99,
+      "total_tokens": 494,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 483,
+      "completion_tokens": 114,
+      "total_tokens": 597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "fc6700e404d3189c4ea3db6ff51534c9706cd177d5fe99975ab051e232fea0a3"
+}

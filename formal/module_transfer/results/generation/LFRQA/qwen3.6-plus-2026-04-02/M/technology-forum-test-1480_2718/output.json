@@ -1,0 +1,66 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-1480",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "Microsoft Remote Desktop for Mac supports clipboard text but not direct binary file drag-and-drop. To transfer files, configure folder redirection by editing your connection settings. Navigate to the Devices & Audio or Folders tab and add a specific local macOS directory. Once connected, this shared folder appears as a network drive in Windows File Explorer, enabling seamless file copying. Alternatively, using cloud storage services like OneDrive or external drives offers a simpler, more reliable method for transferring data between macOS and Windows without requiring complex remote desktop configuration steps.",
+  "text_sha256": "fce30bef97f10691bfb60f6d53e9ae0bd6f0a81e99e8dc3f35df3ca88f721e90",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "does not natively support direct file copying via clipboard",
+        "suggestion": "Clipboard text copy often works; clarify if binary files are excluded."
+      },
+      {
+        "quote": "Add a specific local macOS folder",
+        "suggestion": "Specify navigating to 'Devices & Audio' or 'Folders' in settings."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 36,
+    "length_report": {
+      "word_count": 91,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "3d861880073505e215e06c3f22e2bfe1ba9a7ff95f64984f9746750e309fe2bc",
+    "8f5f8b1b802d010c4460f30f1451e55f53992eafb6c20030e8a898129a6de720"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 405,
+      "completion_tokens": 96,
+      "total_tokens": 501,
+      "completion_tokens_details": {
+        "text_tokens": 96
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 405
+      }
+    },
+    {
+      "prompt_tokens": 464,
+      "completion_tokens": 103,
+      "total_tokens": 567,
+      "completion_tokens_details": {
+        "text_tokens": 103
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 464
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "06719db21135c6f58a0aaa2c185cc7725065fda1babf226efc3eae3dddce61ae"
+}

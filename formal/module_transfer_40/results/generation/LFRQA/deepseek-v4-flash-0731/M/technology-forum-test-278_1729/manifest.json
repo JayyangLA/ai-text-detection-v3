@@ -1,0 +1,21 @@
+{
+  "signature": "7ead1df904005ff8cbf804a45d1247b95985e5adc992d2d13d02118d95ed4ba5",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-278",
+      "question": "how to remove all empty directories in a subtree?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To remove all empty directories in a subtree, use the `find` command with the `-type d` and `-empty` flags, then pipe to `rmdir`. For example: `find /path/to/subtree -type d -empty -delete` (GNU find) or `find /path/to/subtree -depth -type d -empty -exec rmdir {} \\;` for portability. The `-depth` option ensures child directories are processed before parents, allowing nested empties to be removed recursively. Note that directories containing only empty subdirectories are not themselves \"empty\" until those children are removed, so run the command repeatedly or use `-delete` which handles this automatically. On some systems, `-empty` may not be supported; fall back to a shell loop with `rmdir`.",
+    "archived_source_sha256": "c7d3e234605636ff7da4c2a66d53a11689dcea048fbaccba25818d09c7524f99"
+  }
+}

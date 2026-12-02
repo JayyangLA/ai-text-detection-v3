@@ -1,0 +1,37 @@
+{
+  "signature": "df08d21c297e2674f017003d8d5639a3c20f9cc2921f945b4f61a2b10a6b60a1",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-search-test-320",
+      "question": "why nginx is called reverse proxy?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-390776-0",
+        "title": "",
+        "text": "After I got told by Panki what this is called what I need I directly found a tutorial for that with nginx: Install nginx sudo apt install nginx nginx-extras Unlink the default page sudo unlink /etc/nginx/sites-enabled/default Create the reversed proxy configuration cd /etc/nginx/sites-available sudo nano reverse-proxy.conf Writing the config server { server_name sub1.mydomain.com; location / { proxy_pass http://mydomain.com:6969; } } server { server_name sub2.mydomain.com; location / { proxy_pass http://mydomain.com:81; } } Save and reload nginx sudo ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/reverse-proxy.conf sudo nginx -s reload"
+      },
+      {
+        "id": "lotte-tech-test-348731-0",
+        "title": "",
+        "text": "Why is the Nginx webserver called a \"reverse proxy\"? \"Reverse proxy\" refers to a specific function that a specific Nginx instance can take on. Other Nginx instances can be ordinary web servers, or mail proxies or even load balancers (which often refers to \"reverse proxy across multiple servers\"). I know any \"proxy\" to be a \"medium\" A more accurate term is \"intermediary\", as in \"I'm accessing some resources on your behalf\". \"Medium\" as a noun can also refer to the transport mechanism over which you're communicating. and this touches a more basic question of \"how can a medium be forward"
+      },
+      {
+        "id": "lotte-tech-test-348730-1",
+        "title": "",
+        "text": "web server for that site. In this way the corporation only needs to expose one real web server. There are many use cases for both forward and reverse proxies. nginx is a web server, similar to apache and IIS. Like many web servers it can be configured to work in forward proxy mode or reverse proxy mode. The phrase \"nginx reverse proxy\" means the nginx server configured as a reverse proxy."
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

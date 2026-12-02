@@ -1,0 +1,37 @@
+{
+  "signature": "1ecf7a2eaef8adab7c6dd858c5fec04ef86b05995d780a8b57599dd78f0add64",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-1428",
+      "split": "test",
+      "question": "is there a mac os x terminal version of the free command in linux systems?"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-9090-0",
+        "title": "",
+        "text": "There is a terminal command similar to free on Mac OS X... it is called top For further information you can check out this Apple Support document. Mac OS X: How to View Memory Usage With the \"top\" Utility"
+      },
+      {
+        "id": "lotte-tech-test-111473-1",
+        "title": "",
+        "text": "take it anymore, it saves temporary memory into ssd, as a result when you are rebooting, it is going away but then the system is making it again. You can check your memory usage by: vm_stat | perl -ne '/page size of (\\d+)/ and $size=$1; /Pages\\s+([^:]+)[^\\d]+(\\d+)/ and printf(\"%-16s % 16.2f Mi\\n\", \"$1:\", $2 * $size / 1048576);' Or by: sysctl vm.swapusage > vm.swapusage: total = 5120.00M used = 4237.00M free = 883.00M (encrypted) For more info: Is there a Mac OS X Terminal version of the \"free\" command in Linux systems?"
+      },
+      {
+        "id": "lotte-tech-test-191814-0",
+        "title": "",
+        "text": "On systems that support it (Solaris, Free/NetBSD, Mac OS/X, Oracle Linux), a simple dtrace script would be a useful tool for this task."
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

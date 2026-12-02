@@ -1,0 +1,31 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-12",
+  "seed": 1729,
+  "condition": "R",
+  "final_text": "In shell job control, `&` runs a command in the background but keeps it attached to the terminal, so it can receive SIGHUP when the shell exits and may still be killed. `nohup` ignores SIGHUP for the command and redirects output to `nohup.out` by default, allowing it to survive terminal closure. `disown` removes a background job from the shell’s job table, so the shell won’t send it SIGHUP on exit, but the process remains tied to the terminal unless also redirected. Combining `nohup` and `disown` offers extra protection, especially if the process handles SIGHUP itself.",
+  "text_sha256": "7e5a3fc2fb35f53874a27f5c57bd235679845e08fceaedc6e3ef3b588a7b1531",
+  "finish_reason": "stop",
+  "validation": null,
+  "stage_keys": [
+    "0ee0f8427bf0c7243d712e9391774035dbe57310ea236c39dcfb7680aa3416d8"
+  ],
+  "physical_attempts": 1,
+  "usage": [
+    {
+      "prompt_tokens": 524,
+      "completion_tokens": 139,
+      "total_tokens": 663,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "lotte-tech-test-171550-0",
+    "lotte-tech-test-300982-0",
+    "lotte-tech-test-381032-1"
+  ],
+  "archived_source_sha256": null
+}

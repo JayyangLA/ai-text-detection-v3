@@ -1,0 +1,21 @@
+{
+  "signature": "d5ca8db9b7227b7e88436060f45d4541f40553b821b06e4eeeae8c3b7d049470",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-278",
+      "question": "how to remove all empty directories in a subtree?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To remove all empty directories within a subtree, use the `find` command with the `-depth` option to process directories from the innermost outward, ensuring parent directories are checked only after children are deleted. For example: `find /path/to/subtree -depth -type d -empty -delete`. The `-empty` flag selects directories with no files or subdirectories, and `-delete` removes them. This works on Linux and macOS. On Windows, you can use PowerShell: `Get-ChildItem -Recurse -Directory | Sort-Object { $_.FullName.Length } -Descending | Where-Object { (Get-ChildItem $_.FullName -Force).Count -eq 0 } | Remove-Item`. Alternatively, tools like `rmdir` with a loop can achieve the same, but `find` is the most direct and safe method.",
+    "archived_source_sha256": "333091766fb923e93b7360841054767fd4ae9e4b235b2c780f0104b980f44008"
+  }
+}

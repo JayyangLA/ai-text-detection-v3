@@ -1,0 +1,66 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-1656",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "On macOS, Command-Tab switches between applications, not individual windows. If an app is minimized to the Dock, selecting it via Command-Tab activates the application but does not automatically restore its minimized windows; you must click the specific window in the Dock or use Command-Option-H to unminimize all. Conversely, hidden applications (Command-H) reappear instantly when selected through Command-Tab. This distinction often causes confusion. Ensure your system settings are correct, and remember that minimizing and hiding are distinct states with different restoration behaviors during application switching.",
+  "text_sha256": "193500147810a71cea170ce117e2df20f804233b18547930d7e4ec00604ad193",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "If an application is minimized, Command-Tab will bring its icon to the foreground",
+        "suggestion": "Command-Tab activates the app; it does not automatically unminimize windows."
+      },
+      {
+        "quote": "Hidden applications usually reappear immediately upon selection.",
+        "suggestion": "Clarify that 'hidden' (Cmd-H) differs from 'minimized' and restores instantly."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 40,
+    "length_report": {
+      "word_count": 93,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "b176b1ac30b672600a795cc508c419874eb60353fb438520b40ba382cf7f4b90",
+    "74692c6035e39d8eb7154635cd191b3f5f2b73599d0d67f73ae26cda11564a63"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 403,
+      "completion_tokens": 112,
+      "total_tokens": 515,
+      "completion_tokens_details": {
+        "text_tokens": 112
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 403
+      }
+    },
+    {
+      "prompt_tokens": 478,
+      "completion_tokens": 110,
+      "total_tokens": 588,
+      "completion_tokens_details": {
+        "text_tokens": 110
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 478
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "0e8693daabf2de582bcfff1ebba761dfa5755c31cc3159c2381de139e1144ff3"
+}

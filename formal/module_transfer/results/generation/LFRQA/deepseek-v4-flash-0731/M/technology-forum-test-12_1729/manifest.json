@@ -1,0 +1,21 @@
+{
+  "signature": "ab3ee829d53758de284547fed36dd0b82fc477f1eabe36383c0c16de3316b484",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-12",
+      "split": "test",
+      "question": "difference between nohup, disown and &"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "`&` runs a command in the background but keeps it attached to the shell's job table, so it may receive SIGHUP when the shell exits. `nohup` ignores SIGHUP for the command and redirects output to `nohup.out` if not specified, allowing it to survive shell logout. `disown` removes a background job from the shell's job table, preventing it from receiving SIGHUP on shell exit, but it does not redirect output. In short: `&` backgrounds, `nohup` protects against hangup, and `disown` detaches from shell job control.",
+    "archived_source_sha256": "0b4bea835ca4066e8313e1a92e758b24873b6e476134576cbbaa738cd6a3afc9"
+  }
+}

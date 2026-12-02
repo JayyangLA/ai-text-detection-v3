@@ -1,0 +1,51 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-527",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "To find the dynamic libraries an executable loads, use `ldd` on Linux for a static list, though it misses `dlopen`-loaded libraries. For runtime behavior, run the program with `strace -f -e trace=openat` or set `LD_DEBUG=libs` to log loading. On macOS, `otool -L` lists dependencies statically, while `DYLD_PRINT_LIBRARIES=1` captures runtime loads. Windows users can check with Process Explorer or `dumpbin /dependents`. Choose based on your OS and whether you need static or dynamic analysis.",
+  "text_sha256": "94ba575949252cec7c4fc5be8c9707d61d6e6fac049165a09858ca4dfeaffd10",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 0,
+    "length_report": {
+      "word_count": 85,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "1db93289b662d5486e3226a9398160fbbccb41204707b2703f1b482eda5f045a",
+    "642ccd13d07abf1639bf186899bcbb7b72b42a9fc1eded0594e623a71dffb035"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 419,
+      "completion_tokens": 5,
+      "total_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 412,
+      "completion_tokens": 128,
+      "total_tokens": 540,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "f8196348f88796d02317b93934692694d11c34c9e98b82544d8319096a58cb0d"
+}

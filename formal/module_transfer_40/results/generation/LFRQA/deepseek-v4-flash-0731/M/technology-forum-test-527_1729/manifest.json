@@ -1,0 +1,21 @@
+{
+  "signature": "535ddd8f93452c1b03bb059d5f35a9f9520da5ff1f41fb28310e14746c112493",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-527",
+      "question": "how to find out the dynamic libraries executables loads when run?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To find the dynamic libraries an executable loads at runtime, use system tools. On Linux, run `ldd <executable>` to list dependencies, or use `strace -e openat ./program` to capture actual library file accesses during execution. For a live process, check `/proc/<PID>/maps` or use `lsof -p <PID>`. On macOS, `otool -L` shows linked libraries, while `DYLD_PRINT_LIBRARIES=1` logs them at runtime. Windows users can employ Process Monitor or `dumpbin /dependents`. Choose based on your OS and whether you need static or dynamic analysis.",
+    "archived_source_sha256": "301d618f2299fafb9127590d35a0de1dbf1829e2095bafca32a0e92607602a7b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1948",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "The \"Screen overlay detected\" dialog appears on Android when an app tries to request a permission (like location or camera) while another app is currently drawing over the screen using the \"Display over other apps\" setting. This is a security feature to prevent hidden UI interference. To resolve it, go to Settings → Apps → Special app access → Display over other apps, then either disable overlays for the interfering app or temporarily allow the app you’re configuring. The dialog typically names the offending app, making the fix straightforward.",
+  "text_sha256": "004690cd739249693698cc07d3b60dfb19b6a193d79c4061589e7dbe4ade7a78",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "screen overlay detected",
+        "suggestion": "Capitalize as 'Screen overlay detected' if matching Android's official dialog title."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 14,
+    "length_report": {
+      "word_count": 101,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "baf48cd1f24551928a87f187f2079dd4eacb98f424aca557211f9661060cbfe6",
+    "ac830ce2ae0a45ad46ac46d9528253cded95e60beb2586ade9094490353df30e"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 379,
+      "completion_tokens": 35,
+      "total_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 403,
+      "completion_tokens": 105,
+      "total_tokens": 508,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "46828328efb3fce4a377a6844cd546163fe97a12519d938c640577c46c9e6b89"
+}

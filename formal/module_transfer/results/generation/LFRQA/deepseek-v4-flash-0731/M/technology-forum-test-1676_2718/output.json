@@ -1,0 +1,60 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1676",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "To search for a specific file type on a Mac, open Finder, press Command+F, and click the “Kind” dropdown menu. Select “Other” from that menu, then check the box for “File extension” or choose a type like PDF or JPEG. Alternatively, type `ext:pdf` (or your desired extension) directly into the search field. Narrow results using the “This Mac” location, and note that system files are hidden by default—enable “System files” in the search options if needed.",
+  "text_sha256": "537c80c62ddbc10477e47e362dc82d2b54e87dc329941736b1d6ce4f771c1b89",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "Click the “Kind” dropdown menu (or the “+” button to add a search condition), then select “Other”",
+        "suggestion": "In modern macOS, 'Other' is in the 'Kind' dropdown itself, not after clicking '+'."
+      },
+      {
+        "quote": "This works for both system and user files.",
+        "suggestion": "System files are often hidden by default; specify that Spotlight/Finder may exclude them unless 'System files' are enabled in search."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 59,
+    "length_report": {
+      "word_count": 93,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "29ac224a21c338e8b27e01369bb2ab60d741c959af0fbd412f4c4d571b23a02a",
+    "8c0ec8a8039295e4a5b4691f08904eaf064eddd35859aa773fd1f6b8cc125a6a"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 397,
+      "completion_tokens": 106,
+      "total_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 492,
+      "completion_tokens": 105,
+      "total_tokens": 597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "3c1b0e014450c699716af3b4e574b04e92e2331b3b935a2cb6d339681c0a6d86"
+}

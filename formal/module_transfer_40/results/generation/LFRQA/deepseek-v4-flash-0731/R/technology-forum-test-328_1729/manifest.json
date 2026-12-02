@@ -1,0 +1,37 @@
+{
+  "signature": "b7a13512050eaa4285ffa2f4162dca3c29d1d48c05791d5e74e94fbd7a67c3c3",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-328",
+      "question": "cat line x to line y on a huge file",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-377268-1",
+        "title": "",
+        "text": "striking . in normal mode, !$ is insterted in the command-line. \\e (means Esc) goes back to normal mode. \\M-h triggers history-expand-line action, which expands $! to the value of the last argument. A moves to the end-of-the line and enters insert mode. $ echo \"X Y Z\" X Y Z $ \"X Y Z\" #<ESC>. inserts this $ echo \"X Y Z\" X Y Z $ cat \"X Y Z\" #cat <ESC>. inserts this"
+      },
+      {
+        "id": "lotte-tech-test-293511-0",
+        "title": "",
+        "text": "sed -n 10p myfile | wc -c will count the bytes in the tenth line of myfile (including the linefeed/newline character). A slightly less readable variant, sed -n \"10{p;q;}\" myfile | wc -c (or sed '10!d;q' or sed '10q;d') will stop reading the file after the tenth line, which would be interesting on longer files (or streams). (Thanks to Tim Kennedy and Peter Cordes for the discussion leading to this.) There are performance comparisons of different ways of extracting lines of text in cat line X to line Y on a huge file."
+      },
+      {
+        "id": "lotte-tech-test-269366-0",
+        "title": "",
+        "text": "This perl version can also deal with arbitrary field lengths, not only those of a single character: $ perl -lpae 'for $i (@F){s/($i\\s*){2,}/$i+ /g}' file x y+ z x x+ y z+ y x+ z y y z+ y x+ x+ On a more complex file: $ cat file foo foo foo bar foo bar foo bar bar foo foo foo x x x bar $ perl -lpae 'for $i (@F){s/($i\\s*){2,}/$i+ /g}' file foo+ bar foo bar foo bar+ foo foo+ x+ bar Explanation The -l trims newlines from each input line, the -a splits input fields on whitespace into"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

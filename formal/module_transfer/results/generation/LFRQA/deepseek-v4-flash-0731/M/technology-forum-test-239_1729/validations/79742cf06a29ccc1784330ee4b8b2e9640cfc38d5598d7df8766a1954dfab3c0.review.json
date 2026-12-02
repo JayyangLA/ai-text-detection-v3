@@ -1,0 +1,35 @@
+{
+  "run_signature": "15f1261156c56c6dc3adfc4ae09bf1b5c0a417cbc4ae807585696e396a29acdf",
+  "stage_key": "79742cf06a29ccc1784330ee4b8b2e9640cfc38d5598d7df8766a1954dfab3c0",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "yum install @xfce",
+        "suggestion": "Xfce is not a standard group in CentOS 7 base repos; recommend `yum groupinstall 'Xfce'` after enabling EPEL."
+      }
+    ],
+    "rejected_issues": [
+      {
+        "index": 1,
+        "reason": "quote_not_in_draft",
+        "raw_issue": {
+          "quote": "systemctl start gdm or lightdm",
+          "suggestion": "Default display manager for GNOME is gdm, but KDE uses sddm; mention matching DM to DE."
+        }
+      }
+    ],
+    "parse_status": "valid",
+    "forwarded_word_count": 21,
+    "length_report": {
+      "word_count": 102,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  }
+}

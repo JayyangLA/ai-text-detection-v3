@@ -1,0 +1,21 @@
+{
+  "signature": "5b5d6f236e330fa5dcd8bea5da7c3606dba3b4a65388223807db5cde962f4379",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-1293",
+      "split": "test",
+      "question": "how do i run proper https on an internal network?"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To run HTTPS on an internal network, set up a private Certificate Authority (CA) using tools like OpenSSL or Windows Server AD CS. Issue server certificates for each host's internal hostname or IP, then deploy the CA's root certificate to all client devices via Group Policy or MDM. Use a reverse proxy (e.g., Nginx, Traefik) or configure web servers with the certificate and private key. Ensure clients trust the CA, and test with `curl -v` or a browser. Avoid self-signed certs without CA deployment, as they trigger warnings. For simplicity, you can also use a wildcard certificate for `*.internal.example`.",
+    "archived_source_sha256": "89ced0019fbd5614e30af62c54f5b8af2d55664cd7101df1b7e17d46c7873088"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "mode": "live",
+  "split": "test",
+  "task_ids": [
+    "1134137436027221870",
+    "-4488762816493062068",
+    "-5369316937466876758",
+    "-4465070934230250382",
+    "8374920161078411955",
+    "-456507843510379778",
+    "-3176814404414677007",
+    "5650367261587015274",
+    "7401391772300015182",
+    "8450376111876739069",
+    "2162316589148294435",
+    "-2959456816814051630",
+    "2260680157828850192",
+    "2274254713043412591",
+    "-5915617794689671991",
+    "3121525591331971729",
+    "-1474157532052413569",
+    "-2235113531332863644",
+    "-4456614433280196572",
+    "-1063384813869018084"
+  ],
+  "seeds": [
+    1729,
+    2718
+  ],
+  "max_api_attempts": 616,
+  "max_total_output_tokens": 223232,
+  "sampling": {
+    "seed": 20261119,
+    "pool_size": 99,
+    "algorithm": "Sort eligible test IDs by SHA-256 of UTF-8 B3-test20|20261119|<task_id>, then by ID; take first 20.",
+    "tasks_sha256": "5893737533f36ecca7c111c24e41f0131431160f49c3c3362884edf00969e58d",
+    "retrieval_sha256": "8abc914e9c3630b83a045d625beca90930ce9234221a51733cf7b7fdae598cee",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "exclude_task_id": "-1016371113458139968"
+  },
+  "plan_audit": {
+    "task_ids": [
+      "8450376111876739069",
+      "-5369316937466876758",
+      "-2235113531332863644",
+      "3121525591331971729",
+      "-456507843510379778"
+    ],
+    "algorithm": "Within the selected 20, rank by SHA-256 of UTF-8 B3-test20-audit|20261119|<task_id>, then by ID; first five.",
+    "seeds": [
+      1729,
+      2718
+    ],
+    "chains": [
+      "P->PM",
+      "RP->RPM"
+    ],
+    "scope": "All answer_points in 20 chains. All 80 chains receive structural, empty-plan and length checks. Classify complete, partial, absent or contradictory; retention denominator is fully expressed draft propositions with an available revision. Record evidence and factual support separately; no quality-based retries."
+  }
+}

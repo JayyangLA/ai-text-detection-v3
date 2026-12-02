@@ -1,0 +1,62 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-1656",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "On macOS, Command-Tab switches between applications, not individual windows. Hidden apps remain visible in the switcher, but selecting a minimized app does not automatically restore its windows. This is standard behavior, as the switcher manages application focus rather than window states. To restore a minimized window after switching, you must click its Dock icon or press Option while releasing Command-Tab. Alternatively, Option-clicking the app’s Dock icon restores all minimized windows. Understanding this distinction between hiding and minimizing clarifies why the switcher appears unresponsive to specific window visibility states.",
+  "text_sha256": "6c75025f2c70052839cae19c0a874d81e38cda376390200737ba8a71aebc8384",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "use Command-Option-H to unhide all windows",
+        "suggestion": "Command-Option-H hides other apps. Use Option-click the Dock icon or Command-Tab then release Tab and press Option."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 23,
+    "length_report": {
+      "word_count": 93,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "d5dce56497426ff7fa7eaafb1db578589af6bbc21652a3c949be04660d3ec824",
+    "a8b1a98d6346e4ab1ce3c35b17da50dc5b8fe421b60964a1930d37d3b82cbe9c"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 412,
+      "completion_tokens": 67,
+      "total_tokens": 479,
+      "completion_tokens_details": {
+        "text_tokens": 67
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 412
+      }
+    },
+    {
+      "prompt_tokens": 451,
+      "completion_tokens": 112,
+      "total_tokens": 563,
+      "completion_tokens_details": {
+        "text_tokens": 112
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 451
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "cadee50ad9f4c4fbaaf75a029a155ea60946794f136175987538dad87552d9c0"
+}

@@ -1,0 +1,37 @@
+{
+  "signature": "7b03ebf93feba38200e127f0f70b0b289fa1fb5d259fb78a99480ad6b269c598",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-1444",
+      "question": "how to fix brew after osx upgrade to yosemite?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-65973-0",
+        "title": "",
+        "text": "Is it possible to actually update bash to version 4.0 in OSX Yosemite? Yes. Download / Install homebrew http://brew.sh/ by running this command in terminal. ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\" Quit and reopen your terminal. then type brew install bash Change the default shell via the terminal gui with the literal path of your new bash (EDIT: I have yet to find a CLI way that works ) Is it possible to actually update bash to Apple’s provided bash version 4.0 in OSX Yosemite? EDIT: No. Not in the way the op is asking. E.g upgrade the current install by"
+      },
+      {
+        "id": "lotte-tech-test-71051-0",
+        "title": "",
+        "text": "First, I would advise running brew doctor to make sure your homebrew installation is still intact. It will instruct you on changes that need to be made after your upgrade. If you are still having trouble and have database backups or nothing critical that you believe could get broken, I believe an easy fix would be to run something like brew uninstall postgres && brew install postgres By default, homebrew recognizes your OS version, and will reinstall from a \"bottle\" specifically-intended for El Capitan, which should fix your particular issue. You could also try brew upgrade postgres (or whatever the"
+      },
+      {
+        "id": "lotte-tech-test-111682-0",
+        "title": "",
+        "text": "Homebrew manages all updating/upgrading by itself. Run brew update && brew upgrade every once in a while (and you can do it after upgrading macOS). brew update will update the list of available formulae, and brew upgrade will upgrade any outdated packages. If you like, everything can be scripted as well: Run the macOS installer: startosinstall Run all macOS updates for Xcode, etc..: softwareupdate -ai Update homebrew itself and the package lists: brew update Upgrade all software installed with homebrew: brew upgrade Upgrade all casks installed with homebrew: brew upgrade --cask Remove old versions of installed software: brew cleanup You"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

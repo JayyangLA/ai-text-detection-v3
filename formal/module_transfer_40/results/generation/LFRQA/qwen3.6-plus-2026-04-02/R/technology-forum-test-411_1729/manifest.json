@@ -1,0 +1,37 @@
+{
+  "signature": "eb5b57be75ee6d16fec41cc156f1b73d169bbc5bb2e72ee183570b9a8a18cdb7",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-411",
+      "question": "what does the .d stand for in directory names?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-219753-2",
+        "title": "",
+        "text": "be found here What does the .d stand for in directory names? Please don't mix up with rc the shell interpreter which was included in Plan 9, which were descendant of Bourne Shell."
+      },
+      {
+        "id": "lotte-tech-test-337080-1",
+        "title": "",
+        "text": "improvement in output (adds (dir) to directory names). #!/bin/bash shopt -s dotglob # make wildcards match hidden names by default shopt -s nullglob # make wildcards expand to nothing if no match count=0 for name in \"${1:-.}\"/*; do count=$(( count + 1 )) if [ -d \"$name\" ]; then printf '%d : %s (dir)\\n' \"$count\" \"${name##*/}\" else printf '%d : %s\\n' \"$count\" \"${name##*/}\" fi done This also does not expand the file list more than once, whereas your code does an ls on the whole directory for each name in the directory. ${1:-.} means \"use what's in $1 unless it's"
+      },
+      {
+        "id": "lotte-tech-test-333777-0",
+        "title": "",
+        "text": "A wildcard always expands to existing names. Your command mkdir * fails because the names that * expands to already exists. Your command mkdir *.d \"fails\" because the *.d does not match any existing names. The pattern is therefore left unexpanded by default1 and a directory called *.d is created. You may remove this with rmdir '*.d'. To create a directory for each regular file in the current directory, so that the new directories have the same name as the files, but with a .d suffix: for name in ./*; do if [ -f \"$name\" ]; then # this is"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1293",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "To run proper HTTPS on an internal network, use an internal Certificate Authority (CA) rather than self-signed certificates, which trigger browser warnings. Deploy the CA’s root certificate to all client machines via Group Policy or MDM. Issue server certificates for your internal hostnames (e.g., `server.corp.local`) and install them on your web server (Nginx, Apache, IIS). Redirect HTTP to HTTPS and ensure DNS resolves correctly. Test from a device that trusts your CA. This setup provides encryption and avoids warnings, though public CAs won’t validate internal names.",
+  "text_sha256": "70c8fd206f27bb195ca9b6fbeaae137ab35582ba3fccd1a77034389d03b1085a",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 0,
+    "length_report": {
+      "word_count": 96,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "efd77bd3e18e4ae2798085cefa6633c367635dd7d2189f84383854f9d6da9a78",
+    "14e3a37823e165103eda2a3d3b48ed800c3d2b36ac71653ed1ded0181a464ce7"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 399,
+      "completion_tokens": 5,
+      "total_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 392,
+      "completion_tokens": 119,
+      "total_tokens": 511,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "df734ed9023ac6ee317ffc5d8fb7811012c6a37d71e90fbb2192ddb29213adce"
+}

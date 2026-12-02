@@ -1,0 +1,46 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-239",
+  "seed": 1729,
+  "condition": "S",
+  "final_text": "To install a desktop environment on CentOS 7, first update the system (`yum update`). Then install a package group, e.g., `yum groupinstall \"GNOME Desktop\"` for GNOME or `yum groupinstall \"KDE Plasma Workspaces\"` for KDE. For Xfce, enable EPEL (`yum install epel-release`) and run `yum groupinstall Xfce`. After installation, set the default boot target to graphical with `systemctl set-default graphical.target`, then start the display manager (e.g., `systemctl start gdm` for GNOME, `sddm` for KDE). Verify available groups via `yum grouplist` if names differ. Reboot to access the desktop.",
+  "text_sha256": "eef161b6a98ff0fee7374f14467380024d92b29d85c994a02c15a2fd84a037ec",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "invalid",
+    "errors": [
+      "invalid_json"
+    ],
+    "content_word_count": null,
+    "within_target_words": null,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "3fe744b7bdff9d535a9235cabdbc8f49eaff36b737997232f7eda759f667fd62",
+    "8cb508c1bd33dfa20bfcbd9b39175212b8b8b877e07e830876395d2272081660"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 302,
+      "completion_tokens": 300,
+      "total_tokens": 602,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 516,
+      "completion_tokens": 160,
+      "total_tokens": 676,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

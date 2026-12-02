@@ -1,0 +1,37 @@
+{
+  "signature": "5cfa424e2e80e2bbf2d4a53617742b16601b9df62cf34568d6765675e0490c32",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-593",
+      "question": "why is video tearing such a problem in linux?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-370653-0",
+        "title": "",
+        "text": "I have the exact same problem with my Radeon RX590 on Gentoo Linux. I tried messing with the kernel settings, but I can't get it to enable PRIME sync. Did you ever find a solution? I found that setting \"Tearing prevention\" in KDE systemsettings to \"Full screen repaints\", does reduce the tearing a bit. However, there is still some tearing and it is kinda annoying. -----[EDIT]------ I was able to get PRIME sync working, with this in xorg.conf.d: Section \"Device\" Identifier \"Intel Graphics\" Driver \"modesetting\" EndSection This seems to force using the modesetting driver on the amdgpu as well as"
+      },
+      {
+        "id": "lotte-tech-test-245093-1",
+        "title": "",
+        "text": "primitives for direct drawing...). Widget toolkits mostly want to gloss over all this, but tearing is still a problem because there is no mechanism to handle that. Additional problems arise when you have multiple cards that require different drivers, and on top of all this, opengl library has a hard-wired dependency on xlib, so you can't really use it independently without going through X. Wayland, which is somewhat unenthusiastically trying to replace X, supports a pedantic vsync synchronization in its core, and is advertised to have every frame exactly perfect. If you quickly google \"wayland video tearing\" you'll find more"
+      },
+      {
+        "id": "lotte-tech-test-379676-0",
+        "title": "",
+        "text": "I solved the problem! The good folks on Arch Linux forums identified the screen tearing inconsistencies I had with race conditions during the boot process. If the nvidia module loads properly, then I don't have screen tearing. But if it doesn't, then the computer reverts to some other driver (I'm pretty sure nouveau), and screen tearing occurs. To fix that, I make sure nvidia modules are always loaded properly by adding the nvidia modules to the MODULES list in /etc/mkinitcpio.conf like this: MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm) I also learned that the suspend graphical problems I faced are caused by nvidia"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

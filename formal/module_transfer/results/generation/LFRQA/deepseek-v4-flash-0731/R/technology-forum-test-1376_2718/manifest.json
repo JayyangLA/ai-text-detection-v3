@@ -1,0 +1,37 @@
+{
+  "signature": "02a68fcaeb1d76b1d9c333a4108a7eda39890a6c8a46627c212f3d1986d5b3af",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-1376",
+      "split": "test",
+      "question": "does it make sense to deploy ospf across metro ethernet?"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-629478-0",
+        "title": "",
+        "text": "I think there is a gap in your knowledge perhaps because your question is not 100% clear to me, it doesn't make perfect sense. What is the need for ISP now - ring protection link protocol, ECFM, UP MEPS, DOWN MEPS - basically L2 protocols? Ethernet CFM (Connectivity Fault Management) is used by ISPs with Metro Ethernet Networks a.k.a \"Met-Nets\" or \"MANs\" (Metropolitan Area Networks that have a continuous Ethernet broadcast domain across the backbone rather that layer 3 between hops). Ethernet CFM and OAM are commonly deployed hand-in-hand in Metro Ethernet Provider or Carrier Ethernet Provider networks to provide"
+      },
+      {
+        "id": "lotte-tech-test-619209-0",
+        "title": "",
+        "text": "I would highly recommend reading up on and making a decision regarding alternative OSPF topologies such as starting out as NBMA instead of standard. You will soon realise there is no way for OSPF to correctly select between two paths going to the same router/site within the same metro ethernet, due to the way cost is calculated via outbound interface, both the main and backup WAN links will appear same cost in standard OSPF. However if you choose to use NBMA for example then you can manually define neighbor costs - but now you have to manually define the mesh/adjacencies."
+      },
+      {
+        "id": "lotte-tech-test-632418-1",
+        "title": "",
+        "text": "endpoint to another endpoint. Ethernet switches that do not know where a destination host is will flood the frame to all the other switch interfaces, and the correct destination will get the frame, but so will all other hosts on the network. Frame relay does not do that, and it would be very undesirable for a typical use case. Frame relay can also be connected point-to-point, as can ethernet, but frame relay still cannot broadcast or multicast, while ethernet can. For example, consider OSPF. OSPF considers ethernet a broadcast network, and an OSPF router on an ethernet network will use"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

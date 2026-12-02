@@ -1,0 +1,69 @@
+{
+  "domain": "ASQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "-6702031255040326279",
+  "seed": 1729,
+  "condition": "RM",
+  "final_text": "H1N1 is primarily a swine influenza virus, with pigs serving as the main reservoir and carriers, as the infection is common in pig populations worldwide. However, the 2009 pandemic strain has also been confirmed in other animals, including cats, dogs, ferrets, turkeys, and minks, often transmitted from infected humans. These species can act as incidental carriers, though transmission from them to humans is uncommon. Thus, pigs are the primary carrier, but other animals may carry it under specific circumstances.",
+  "text_sha256": "1d03658999dd1c3eb92fbf94cbe10586ba73228e59f97a910db756edbaeb5735",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "including cats, dogs, ferrets, turkeys, and minks",
+        "suggestion": "Passages confirm cats, dogs, ferrets, turkeys, and minks, but 'turkeys' appears only in one passage; ensure all are supported by references."
+      }
+    ],
+    "rejected_issues": [
+      {
+        "index": 0,
+        "reason": "quote_not_in_draft",
+        "raw_issue": {
+          "quote": "pigs are the main reservoir and carriers",
+          "suggestion": "Passages say swine influenza is common in pigs and transmission to humans is uncommon, but do not explicitly call pigs the main reservoir; consider 'pigs are a primary source'."
+        }
+      }
+    ],
+    "parse_status": "valid",
+    "forwarded_word_count": 28,
+    "length_report": {
+      "word_count": 86,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "391f868dbdc5958fe5836ce067f39e8a676572d2b4a73d2d334febfa359418a0",
+    "f2f4925a64a12befb1b55a5e5f1173ee0a0d9b886fb180f86938a4227604c057"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 842,
+      "completion_tokens": 134,
+      "total_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 896,
+      "completion_tokens": 103,
+      "total_tokens": 999,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "13366347",
+    "6195148",
+    "13366346"
+  ],
+  "archived_source_sha256": "dba0760f853872c4742b681e68584a137e948ce430871b8b394f107d601c1aea"
+}

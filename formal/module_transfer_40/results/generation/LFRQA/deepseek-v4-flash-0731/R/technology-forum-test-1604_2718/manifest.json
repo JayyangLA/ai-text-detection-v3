@@ -1,0 +1,37 @@
+{
+  "signature": "15ba453f1cdc3c7e5273805e352316554b3b8611d650e9f0407141de546bd023",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-1604",
+      "question": "how to open a new tab in iterm in the same folder as the one that is open?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-70837-0",
+        "title": "",
+        "text": "This is a year old, but I'd like to add a response that isn't so heavy-handed. The accepted answer will open the previous directory every time you open a new tab, which I personally find frustrating. I feel it's easier to always open in the home directory and then open the current directory in a new tab as needed. To do that, simply run the following command: open . -a iterm That will open the current directory (open .) using the application (-a) that most closely matches iterm."
+      },
+      {
+        "id": "lotte-tech-test-50575-0",
+        "title": "",
+        "text": "If you type the following commando: open -R iTerm.app it will reveal the iTerm.app you're currently selecting in Finder. If you type open -a /applications/iTerm.app it will open the iTerm.app in the /Applications folder as you said. If you type open -a iTerm.app it will open iTerm.app in the current location. (you can type ls to see the contents of the current folder, or use the above method (-R) As a general hint, please type open --help to see the methods/commands available you can use."
+      },
+      {
+        "id": "lotte-tech-test-24269-0",
+        "title": "",
+        "text": "This behavior is due to the Window settings in Terminal. All new terminals open to what is specified under Window (default is 80 x 24). When you open a tab, it resizes the window to the new tab. I wasn't able to find a solution to this for Terminal.app, however, I've since switched to iTerm 2, and it doesn't suffer from this issue. All new tabs open to the same dimensions as the existing window they're opened into, rather than resizing the window to the default. You can find iTerm 2 at http://www.iterm2.com/"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

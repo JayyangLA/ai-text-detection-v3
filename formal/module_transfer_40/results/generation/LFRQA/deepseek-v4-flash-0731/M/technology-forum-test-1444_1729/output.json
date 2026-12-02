@@ -1,0 +1,56 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1444",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "After upgrading to Yosemite, Homebrew often breaks due to permission changes or outdated symlinks. First, run `xcode-select --install` to ensure Command Line Tools are present. Then execute `brew update` and `brew upgrade`. If errors persist, fix ownership with `sudo chown -R $(whoami) /usr/local` (verify that directory exists on your system; avoid `/opt/homebrew` unless you have Apple Silicon). Run `brew doctor` to identify remaining issues, and reinstall broken formulae with `brew reinstall <formula>`. If problems continue, consider a fresh install via the official script.",
+  "text_sha256": "4435278a370efabe6cfdf2a8980732c2bb3c28f5aa52e27d357d89498715ccc1",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "sudo chown -R $(whoami) /usr/local",
+        "suggestion": "On Yosemite, /usr/local is usually correct, but verify it exists; otherwise use /opt/homebrew only for Apple Silicon, not older Macs."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 25,
+    "length_report": {
+      "word_count": 78,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  },
+  "stage_keys": [
+    "6eb3efed19d2afdad3f736f1b4041ef3a6e0e7a8b5a43063995bc2f2305a8310",
+    "1a2849a06c49543877c2326e3f32756a44259a9ec617b3731e894e4b46b3a008"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 396,
+      "completion_tokens": 61,
+      "total_tokens": 457,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 446,
+      "completion_tokens": 129,
+      "total_tokens": 575,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "ea73be6f43a4fd385dcccd2833a0429e39df114ec06750da5ac7c0f8178e595f"
+}

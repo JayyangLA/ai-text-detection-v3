@@ -1,0 +1,26 @@
+{
+  "run_signature": "af02a08a0d193f89439a9ed7eb76162cb045ad36145d98cbe88356751d35200b",
+  "stage_key": "6eb3efed19d2afdad3f736f1b4041ef3a6e0e7a8b5a43063995bc2f2305a8310",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "sudo chown -R $(whoami) /usr/local",
+        "suggestion": "On Yosemite, /usr/local is usually correct, but verify it exists; otherwise use /opt/homebrew only for Apple Silicon, not older Macs."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 25,
+    "length_report": {
+      "word_count": 78,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  }
+}

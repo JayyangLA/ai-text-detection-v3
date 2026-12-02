@@ -1,0 +1,30 @@
+{
+  "run_signature": "d5ca8db9b7227b7e88436060f45d4541f40553b821b06e4eeeae8c3b7d049470",
+  "stage_key": "4f9bcc781a822ef04d759fb48befd82040ac0ee8a1e3233fda51fb8c50b016ec",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "`find /path/to/subtree -depth -type d -empty -delete`",
+        "suggestion": "Add `-mindepth 1` to avoid deleting the starting directory itself if it becomes empty."
+      },
+      {
+        "quote": "This works on Linux and macOS.",
+        "suggestion": "Note that GNU find and BSD find both support -empty, but -delete requires GNU find or BSD find with -delete; specify that."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 49,
+    "length_report": {
+      "word_count": 108,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  }
+}

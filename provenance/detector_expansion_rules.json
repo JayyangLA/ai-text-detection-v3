@@ -1,0 +1,93 @@
+{
+  "selection_uses": "Official rule or independent human calibration only; test scores never used to select cutoffs",
+  "rules": {
+    "radar": {
+      "native_full": {
+        "native_alert": {
+          "cutoff": 0.5,
+          "operator": ">",
+          "origin": "Argmax of official two-class probabilities; tie defined as no AI alert"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.9992006421089172,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      },
+      "primary": {
+        "native_alert": {
+          "cutoff": 0.5,
+          "operator": ">",
+          "origin": "Argmax of official two-class probabilities; tie defined as no AI alert"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.9992006421089172,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      },
+      "matched": {
+        "native_alert": {
+          "cutoff": 0.5,
+          "operator": ">",
+          "origin": "Argmax of official two-class probabilities; tie defined as no AI alert"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.9992006421089172,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      }
+    },
+    "superannotate": {
+      "native_full": {
+        "native_alert": {
+          "cutoff": 0.7,
+          "operator": ">",
+          "origin": "Study mapping: official generated or probably-generated -> AI alert; preserve all five original categories"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.727021336555481,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      },
+      "primary": {
+        "native_alert": {
+          "cutoff": 0.7,
+          "operator": ">",
+          "origin": "Study mapping: official generated or probably-generated -> AI alert; preserve all five original categories"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.727021336555481,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      },
+      "matched": {
+        "native_alert": {
+          "cutoff": 0.7,
+          "operator": ">",
+          "origin": "Study mapping: official generated or probably-generated -> AI alert; preserve all five original categories"
+        },
+        "human_calibrated_5pct": {
+          "cutoff": 0.727021336555481,
+          "operator": ">",
+          "calibration_n": 100,
+          "observed_calibration_fpr": 0.04,
+          "origin": "Human-only rank96; target5%, direction unchanged"
+        }
+      }
+    }
+  }
+}

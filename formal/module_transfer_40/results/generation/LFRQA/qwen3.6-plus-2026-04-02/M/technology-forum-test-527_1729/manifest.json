@@ -1,0 +1,21 @@
+{
+  "signature": "0a2ebf953d0511e1ed79662532e2101a9a5a99e86b87447023280e3ac4148f11",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-527",
+      "question": "how to find out the dynamic libraries executables loads when run?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To identify dynamic libraries loaded by an executable during runtime, you can use platform-specific tools. On Linux, the `ldd` command lists shared library dependencies statically, while `strace -e open` or `ltrace` monitors actual loading events during execution. For macOS, `otool -L` displays linked libraries, and `dtruss` traces system calls to observe runtime loading. Windows users can employ Dependency Walker or Process Monitor to track DLL loads. These methods reveal both direct and transitive dependencies, ensuring a comprehensive view of the libraries required for successful program execution and helping diagnose missing or conflicting library issues effectively.",
+    "archived_source_sha256": "5c95ed73ff2c8ccb095d89893cf9452f703dffd2bbc23eee1a9c7a9644c91aff"
+  }
+}

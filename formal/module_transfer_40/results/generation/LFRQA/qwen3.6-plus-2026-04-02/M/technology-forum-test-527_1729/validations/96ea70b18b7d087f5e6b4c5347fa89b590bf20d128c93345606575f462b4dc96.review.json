@@ -1,0 +1,30 @@
+{
+  "run_signature": "0a2ebf953d0511e1ed79662532e2101a9a5a99e86b87447023280e3ac4148f11",
+  "stage_key": "96ea70b18b7d087f5e6b4c5347fa89b590bf20d128c93345606575f462b4dc96",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "`strace -e open`",
+        "suggestion": "Use `strace -e trace=open,openat,mmap` for accuracy."
+      },
+      {
+        "quote": "Dependency Walker",
+        "suggestion": "Note it is outdated; suggest Process Explorer or Dependencies."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 20,
+    "length_report": {
+      "word_count": 95,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  }
+}

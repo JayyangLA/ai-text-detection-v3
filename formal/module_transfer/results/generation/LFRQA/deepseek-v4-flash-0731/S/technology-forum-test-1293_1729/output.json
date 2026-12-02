@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1293",
+  "seed": 1729,
+  "condition": "S",
+  "final_text": "To run proper HTTPS internally, set up a private Certificate Authority (CA) using OpenSSL or Windows AD CS, issuing certificates for internal hostnames (e.g., server.local). Distribute the CA’s root certificate to every client’s trusted store via Group Policy or MDM. Configure your web servers with those certificates, enable TLS 1.2 or newer, and redirect HTTP to HTTPS. For automation, use an internal ACME server (like Step-CA) to auto-renew certificates. Avoid self-signed certs without a CA, as they cause browser warnings. If you prefer public trust, use DNS-01 challenges from a public CA, but that requires external DNS control.",
+  "text_sha256": "cddf1e4403c29eafcc71d8915f75a8ab2e97a0d80f8e9f262bf194cda2259133",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 100,
+    "within_target_words": false,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "31db3ec285ff09ee353bca6879cfd11169dc14bb0a8642023f377263a9a12c1e",
+    "414dceb5ad13d2cc1557b7e48e405e6ff3841225e9182f4d03a61054370ee65f"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 302,
+      "completion_tokens": 250,
+      "total_tokens": 552,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 466,
+      "completion_tokens": 140,
+      "total_tokens": 606,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

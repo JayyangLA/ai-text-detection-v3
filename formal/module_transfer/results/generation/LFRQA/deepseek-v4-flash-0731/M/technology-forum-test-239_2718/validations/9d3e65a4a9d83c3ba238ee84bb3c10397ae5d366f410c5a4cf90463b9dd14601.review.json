@@ -1,0 +1,30 @@
+{
+  "run_signature": "2a8a1f5a768c9b347c1f90af1efc35337c7453b93978660f020c09edffe29b73",
+  "stage_key": "9d3e65a4a9d83c3ba238ee84bb3c10397ae5d366f410c5a4cf90463b9dd14601",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "yum install @xfce",
+        "suggestion": "For CentOS 7, Xfce is not in the default repos; consider EPEL or use 'yum groupinstall Xfce' if available."
+      },
+      {
+        "quote": "systemctl start graphical.target",
+        "suggestion": "Starting graphical.target may not start the display manager; better to start gdm or lightdm service directly."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 41,
+    "length_report": {
+      "word_count": 90,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  }
+}

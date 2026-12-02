@@ -1,0 +1,37 @@
+{
+  "signature": "1d8cab4b12d3015e5d4c0f9ddd4c0d9167de6db3a82b76065fa84cf349f8a8ac",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-1293",
+      "split": "test",
+      "question": "how do i run proper https on an internal network?"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-566381-0",
+        "title": "",
+        "text": "It all comes down to the network segmentation of the VM or container from your host operating system. If you have a guest virtual machine that contains a vulnerable operating system or an container that is hosting an application that is not properly maintained (i.e. patches), assuming that either of this two connect to your corporate network via a bridge network or shared network then you run the possibility of an attack that could penetrate the internal network. If proper steps are taken to segment the VMs or containers network from the host network (i.e host only or custom NAT"
+      },
+      {
+        "id": "lotte-tech-test-85642-1",
+        "title": "",
+        "text": "and has an internet connection or take your Mac to a working network and try internet recovery. How do I boot into Internet Recovery on a iMac? https://support.apple.com/en-us/HT202481 - lists the network requirements for internet recovery https://support.apple.com/en-us/HT204904 - how to reinstall macOS"
+      },
+      {
+        "id": "lotte-tech-test-570767-0",
+        "title": "",
+        "text": "You for sure do not want to expose the FE webserver to access the internal network. If someone pops your FE box, then they'll have access to your internal network. I would also not give your BE DMZ access to the internal network directly. I would install an SSH server on your BE DMZ that is only available to your internal network and then I would transfer the files from the internal network to the BE DMZ over SSH. You'll also want to protect the data in a secure area on your BE DMZ system using encryption at rest as"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1293",
+  "seed": 2718,
+  "condition": "S",
+  "final_text": "To run proper HTTPS internally, set up a private Certificate Authority (CA) to issue certificates for your internal hostnames or IPs. Include Subject Alternative Names (SANs) for each service, then distribute the CA’s root certificate to every client device’s trust store. Configure your web servers (Nginx, Apache, IIS) with these certificates, enforcing TLS 1.2+ and strong ciphers. Use internal DNS to avoid IP-based certificates, and automate renewal via scripts or an internal ACME server. For simplicity, a reverse proxy can centralize TLS management.",
+  "text_sha256": "fb5a7208ceb7a6b4b1cb0c8664d9b927df1f9c78a6c803b2ee33ea7081e3a4b5",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 142,
+    "within_target_words": false,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "856992be9e7ea8c30b9fba880fab6b5af1707ef3c00165ef6117fa4b238ff274",
+    "205b443a298a04e2a88acc0033921e753514886696196060849fcd412ac2ea3a"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 302,
+      "completion_tokens": 300,
+      "total_tokens": 602,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 516,
+      "completion_tokens": 118,
+      "total_tokens": 634,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

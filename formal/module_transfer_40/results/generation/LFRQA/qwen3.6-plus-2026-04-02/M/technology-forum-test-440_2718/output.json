@@ -1,0 +1,66 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-440",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "Backticks for command substitution in POSIX-compliant shells are technically marked as obsolete rather than strictly deprecated, meaning they remain supported but are discouraged. The POSIX standard explicitly favors the $(command) syntax because backticks handle nesting and escaping poorly, often leading to parsing errors. While still functional for backward compatibility, their use is considered bad practice in modern scripting. Developers should adopt the dollar-parenthesis syntax to ensure better readability, reliability, and maintainability across various shell environments, avoiding the known limitations associated with the older backtick notation entirely.",
+  "text_sha256": "f387995c069e24fd5bd872a704b79a6dc1d78b382ce7252f28453eb7286d0611",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "have not been officially deprecated",
+        "suggestion": "POSIX marks them obsolete, not just discouraged."
+      },
+      {
+        "quote": "recommend using parentheses",
+        "suggestion": "Recommend $(command) syntax, not just parentheses."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 21,
+    "length_report": {
+      "word_count": 91,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "022316709b0fa566494c8a293bfb6619955acf8aaade16fc380d9ee69bbd4fc5",
+    "2916a94e925931c5168381a69923be20abd5fdf40e30c7157ff1ec9803468136"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 409,
+      "completion_tokens": 80,
+      "total_tokens": 489,
+      "completion_tokens_details": {
+        "text_tokens": 80
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 409
+      }
+    },
+    {
+      "prompt_tokens": 452,
+      "completion_tokens": 107,
+      "total_tokens": 559,
+      "completion_tokens_details": {
+        "text_tokens": 107
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 452
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "8b542669c1b3ac7a0075c0c3d29804dc77f66eca8534e928cd4582266fc05e5c"
+}

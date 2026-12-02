@@ -1,0 +1,62 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-1293",
+  "seed": 2718,
+  "condition": "M",
+  "final_text": "To implement proper HTTPS internally, establish a private Certificate Authority (CA) to issue trusted certificates for your services. You must install the CA’s root certificate on all client devices to ensure they trust these internal issuances. Avoid self-signed certificates in production, as they trigger persistent security warnings and undermine user confidence. Enforce strong encryption protocols like TLS 1.2 or higher, and regularly rotate keys and certificates. This approach ensures robust security standards across your infrastructure while maintaining seamless, warning-free access for all authorized users within your private network environment effectively.",
+  "text_sha256": "82f2502b276b06f2b74845777691b76791a638bde6afaf4bdca251571bb41d85",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "public Certificate Authorities that offer domain validation for internal domains",
+        "suggestion": "Public CAs generally refuse validating non-public/internal domains."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 17,
+    "length_report": {
+      "word_count": 100,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "491341823fd35913cc62e2f0cc96238726f937abbe04c7b035c3126201172fec",
+    "056be516a0bafe3b336e8686fc86744a18672ab92e0fa68f444f2726b758dea7"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 412,
+      "completion_tokens": 53,
+      "total_tokens": 465,
+      "completion_tokens_details": {
+        "text_tokens": 53
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 412
+      }
+    },
+    {
+      "prompt_tokens": 437,
+      "completion_tokens": 109,
+      "total_tokens": 546,
+      "completion_tokens_details": {
+        "text_tokens": 109
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 437
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "bae21d3c21620ea5675ae2c530cd27ddc19e094bf07e4262fdd8307ba7bb15da"
+}

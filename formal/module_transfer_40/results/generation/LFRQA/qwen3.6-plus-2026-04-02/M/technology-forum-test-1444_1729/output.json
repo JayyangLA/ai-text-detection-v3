@@ -1,0 +1,62 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-1444",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "After upgrading to OS X Yosemite, Homebrew often breaks due to changed system paths or permissions. To fix this, first ensure you have the latest Command Line Tools installed by running `xcode-select --install` in your terminal. Next, update Homebrew itself by executing `brew update`. If issues persist, run `brew doctor` to identify specific problems and follow its recommendations carefully. You might need to adjust permissions on `/usr/local`, but avoid broad recursive changes unless explicitly advised. This process usually restores functionality, allowing you to install and manage packages normally again without further significant complications or errors.",
+  "text_sha256": "7eb287fa1fc2f5e907d706e176632b97d685625047548b0e5caf55302af20bf0",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "`sudo chown -R $(whoami) /usr/local`",
+        "suggestion": "This is risky; verify if needed."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 11,
+    "length_report": {
+      "word_count": 91,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "99d8dfbcb430eddff4825be42cc4d616ac6330a4c81d3d152fd51839ed25bc37",
+    "f8e09624445c50818684a41a7c81b0fe564ff79920572dc3cfe8ab798f839786"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 419,
+      "completion_tokens": 53,
+      "total_tokens": 472,
+      "completion_tokens_details": {
+        "text_tokens": 53
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 419
+      }
+    },
+    {
+      "prompt_tokens": 444,
+      "completion_tokens": 119,
+      "total_tokens": 563,
+      "completion_tokens_details": {
+        "text_tokens": 119
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 444
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "6bcc07675a5e788e1b9d7be11caddcadc0e37f625e395c9c5724ba2df8d994e0"
+}

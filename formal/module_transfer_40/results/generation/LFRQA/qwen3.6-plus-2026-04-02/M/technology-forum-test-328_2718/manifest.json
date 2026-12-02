@@ -1,0 +1,21 @@
+{
+  "signature": "c341ff194298bec6332d9b53d38db7d515cd3b6ff7bf294e0bc497410c8c283b",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-328",
+      "question": "cat line x to line y on a huge file",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To extract specific lines from a massive file efficiently, avoid loading the entire content into memory. Instead, use command-line tools like `sed` or `awk`, which process data sequentially. For instance, `sed -n 'x,yp' filename` prints only lines x through y, stopping further processing once the range is complete. This approach is significantly faster and less resource-intensive than using `cat` combined with `head` and `tail`, especially for gigabyte-sized files. Ensure you replace x and y with your desired line numbers to retrieve the exact subset of data needed quickly.",
+    "archived_source_sha256": "cd5c0180893a720729a905c66262d6c4fa40dad73d62a3a877dce5957b65b90d"
+  }
+}

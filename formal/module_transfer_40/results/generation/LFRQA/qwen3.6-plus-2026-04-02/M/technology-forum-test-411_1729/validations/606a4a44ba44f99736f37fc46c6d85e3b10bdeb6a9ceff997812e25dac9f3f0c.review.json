@@ -1,0 +1,30 @@
+{
+  "run_signature": "f65724a9dcb706b553aa5943777d4ce0924a9329494a63be8ea178e55895b16b",
+  "stage_key": "606a4a44ba44f99736f37fc46c6d85e3b10bdeb6a9ceff997812e25dac9f3f0c",
+  "kind": "review",
+  "result": {
+    "accepted_issues": [
+      {
+        "quote": "\"d\" appended to directory names typically stands for \"daemon.\"",
+        "suggestion": "Incorrect. In filenames, 'd' usually denotes a daemon process, not a directory. Directories are not typically suffixed with 'd' for this reason."
+      },
+      {
+        "quote": "system directories containing such services often adopt it",
+        "suggestion": "Misleading. Service binaries (e.g., httpd) use the suffix, not the directories containing them. Directories rarely use this convention."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 57,
+    "length_report": {
+      "word_count": 87,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": true
+    }
+  }
+}

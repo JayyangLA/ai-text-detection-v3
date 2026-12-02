@@ -1,0 +1,37 @@
+{
+  "signature": "1a18cd5ebdf3744e52f5b8ad695b45a7ef0805f80754558c5b4ce246515ba972",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-1676",
+      "split": "test",
+      "question": "how can i search a specific type of file in mac?"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-87684-0",
+        "title": "",
+        "text": "So, this solves the problem of how to get the file to open. I don't know why the \"open with\" was not working, but after several hours of trying different search strings in Google, I found this article that explains how to change the default to the disk image mounter instead of the Disk Utility: How to change default apps on the Mac. Steps are copied below: Go to the Mac's Finder. Find the file type you'd like to open with a specific app, and select it. Click on the File menu and select Get Info. Expand Open with: by"
+      },
+      {
+        "id": "lotte-tech-test-43534-0",
+        "title": "",
+        "text": "Short answer: No, you can not. Spotlight is designed to be the \"central search hub\" of your Mac. So whenever you type in something, it will search everything (except \"blacklisted\" folders and file types that you can set within System Preferences as well as any data from all other user accounts and connected servers unless your account has permission to view them) on your Mac internal storage as well as any additional connected media storage devices. If you want to search into a specific folder and its subfolders, you will need to go to the actual folder in Finder first."
+      },
+      {
+        "id": "lotte-tech-test-228099-0",
+        "title": "",
+        "text": "locate does not seem to have an option to do this, but you can still search specific directories using one of the following: Use wildcards in your search. Example: locate '*/directory/*filename*' Use grep with locate. Example: locate filename | grep /directory/ Use the find command. Example: find /my/directory/ -name filename. You can also restrict your search to directories or files by appending -type d or -type f. To find a file named 'myScript' in your home folder you could do this: find ~/ -name myScript -type f. This will search for a file (not directories) named exactly 'myScript' inside your"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

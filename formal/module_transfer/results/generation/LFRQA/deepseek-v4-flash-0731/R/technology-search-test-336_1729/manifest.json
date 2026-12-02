@@ -1,0 +1,37 @@
+{
+  "signature": "8cfcc46e90d6e1a059ae2a6eb8863ae1cc4d2f8a86f9b9e6bc67a737482f7dcd",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-search-test-336",
+      "split": "test",
+      "question": "do you know .swp file?"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-186313-0",
+        "title": "",
+        "text": "There is no way for vim to know in advance that it's grandparent process (the terminal) is killed so it too, is normally killed as a result of killing the parent processes. However, on most default setups vim will create a .swp file named after the current file being edited; for instance MyPrecious.java.swp. This file should contain a snapshot of the file MyPrecious.java just before the vim process was killed. Unless you have set up vim to specifically put these .swp files in some other directory, they should reside in the same directory as the edited file and you can"
+      },
+      {
+        "id": "lotte-tech-test-198023-1",
+        "title": "",
+        "text": "so that explains why it seems to write to the same file as you do in your shell, but it's not the same thing.2 So, what Vim does, comes down to this: cat temp > .temp.swp # copy file by contents into a new glen-owned file echo nope >> .temp.swp # or other command to alter the new file rm temp && mv .temp.swp temp # move temporary swap file back 1This is an important difference in file permission handling between Windows and Unices. In Windows, one is usually not able to remove files you don't have write permission for."
+      },
+      {
+        "id": "lotte-tech-test-275748-1",
+        "title": "",
+        "text": "{} \\; remove ./a/.tmp? y remove ./a/x.swp? y $ checking again -- only the non zero size file remains $ find . -type f \\( -name \"*.tmp\" -o -name \"*.swp\" \\) -ls 17717007 8 -rw-r--r-- 1 jai wheel 38 Mar 23 09:09 ./b/y.swp"
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

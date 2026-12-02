@@ -1,0 +1,37 @@
+{
+  "signature": "1968ced92544f919a8be6ede33fb732282a5dea0c9c0a5e8d0765fb8e86116d3",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-527",
+      "question": "how to find out the dynamic libraries executables loads when run?",
+      "split": "test"
+    },
+    "seed": 2718,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-327290-0",
+        "title": "",
+        "text": "You’re right, if dlopen is never called, the target library is never loaded into (the process’) memory. Determining the necessary libraries without reading the source code feels like a variant of the halting problem. You could use some heuristics: if the program doesn’t link to libdl, then it can’t use dlopen; if it does, then you can use strace (see How to find out the dynamic libraries executables loads when run?) or try to figure out the arguments to dlopen using static analysis. But the program could include libdl directly (either through static linking, or by building the code); and"
+      },
+      {
+        "id": "lotte-tech-test-359572-0",
+        "title": "",
+        "text": "The kernel loads the dynamic loader (which isn’t /usr/bin/ld; see what are the executable ELF files respectively for static linker, dynamic linker, loader and dynamic loader?). When you run an ELF binary, the kernel uses its specific ELF binary loader; for dynamically-linked binaries, this looks for the interpreter specified in the ELF headers, loads that and instructs it to run the target binary. The interpreter is the dynamic loader, which loads any required libraries, resolves the undefined symbols, and jumps to the programs start address. (See What types of executable files exist on Linux? for details of the binary loads"
+      },
+      {
+        "id": "lotte-tech-test-378466-1",
+        "title": "",
+        "text": "a lot of loading itself, as well as linking, so applying both terms to it is accurate — the kernel loads the executable itself and its interpreter (the dynamic linker/loader), and the interpreter loads all the other required libraries. See How programs get run: ELF binaries for details of how this all works on Linux systems."
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

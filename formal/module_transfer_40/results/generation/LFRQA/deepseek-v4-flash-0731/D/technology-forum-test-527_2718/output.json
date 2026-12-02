@@ -1,0 +1,27 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-527",
+  "seed": 2718,
+  "condition": "D",
+  "final_text": "To find the dynamic libraries an executable loads at runtime, use `ldd` on Linux (e.g., `ldd /path/to/binary`), which lists dependencies, though it may not capture libraries loaded via `dlopen`. For actual runtime behavior, run the program under `strace -f -e trace=openat` to see file opens, or use `LD_DEBUG=libs` (Linux) to log library loading. On macOS, use `otool -L` for static listing or `DYLD_PRINT_LIBRARIES=1` for runtime. Windows offers Process Explorer or `dumpbin /dependents`. Choose based on your OS and whether you need static or dynamic analysis.",
+  "text_sha256": "401fb00a34d5198f25d4f5e9ba75f9f72dc32c6a4bf436549fbb098bd27a2dd6",
+  "finish_reason": "stop",
+  "validation": null,
+  "stage_keys": [
+    "430aff88cee24b2cce62fac9619ca66eb18b285f0c8dc608183138bd5dc51e20"
+  ],
+  "physical_attempts": 1,
+  "usage": [
+    {
+      "prompt_tokens": 221,
+      "completion_tokens": 149,
+      "total_tokens": 370,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

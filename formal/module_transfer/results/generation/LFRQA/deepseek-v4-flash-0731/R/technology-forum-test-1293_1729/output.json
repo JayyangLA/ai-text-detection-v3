@@ -1,0 +1,31 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1293",
+  "seed": 1729,
+  "condition": "R",
+  "final_text": "To run proper HTTPS on an internal network, you need a private certificate authority (CA) trusted by all client devices, not a public certificate. Install your CA’s root certificate on each machine, then issue server certificates for internal hostnames or IPs (avoid IPs if possible; use DNS names). Use a tool like OpenSSL or a lightweight internal PKI (e.g., step-ca). Ensure certificates have proper SANs and reasonable expiry. Configure your web server (Nginx, Apache) to use these certs and enforce TLS 1.2+. Do not self-sign per-device; centralize trust. This avoids browser warnings and secures traffic.",
+  "text_sha256": "65c9048aaae0322472ceba96cb8fa26263c87c472f9432417fe2ba89709d7786",
+  "finish_reason": "stop",
+  "validation": null,
+  "stage_keys": [
+    "20d8218c69bf9075ba5dccb91d9ec3bd7d942c70d7c22b465bd2eb13cee1e2b3"
+  ],
+  "physical_attempts": 1,
+  "usage": [
+    {
+      "prompt_tokens": 565,
+      "completion_tokens": 136,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [
+    "lotte-tech-test-566381-0",
+    "lotte-tech-test-85642-1",
+    "lotte-tech-test-570767-0"
+  ],
+  "archived_source_sha256": null
+}

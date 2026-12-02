@@ -1,0 +1,37 @@
+{
+  "signature": "6f20521f0f6d327ea9885b20158dd4cf8742c4bae03e3b8a1f7fb60ccbc36d69",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "qwen3.6-plus-2026-04-02",
+    "task": {
+      "task_id": "technology-forum-test-1028",
+      "question": "what should you test with unit tests?",
+      "split": "test"
+    },
+    "seed": 1729,
+    "condition": "R",
+    "passages": [
+      {
+        "id": "lotte-tech-test-502737-0",
+        "title": "",
+        "text": "Don't. Don't unit test I/O. It is a waste of time. Unit test logic. If there's a lot of logic that you want to test in the I/O code, you should refactor your code to separate the logic of how you do I/O and what I/O you do from the actual business of doing I/O (which is nigh-impossible to test). To elaborate a bit, if you wanted to test an HTTP server, you should do so through two types of tests: integration tests and unit tests. The unit tests should not interact with I/O at all. That's slow and introduces"
+      },
+      {
+        "id": "lotte-tech-test-466446-0",
+        "title": "",
+        "text": "Depends on what kind of testing you want to do. There are unit tests and integration tests. Unit Tests are tests where you test individual units of your application. Normally, this refers to classes. Integration tests are tests where you test how each class/method/api/interface interacts with each other. With Unit Tests, As stated in \"The Art of Unit Testing\" by Roy Osherove You should test every method that deals with any form of logic. That means you shouldn't bother testing getters and setters unless there is a chance that calling Object.setValue(x) does something more than just set the value of"
+      },
+      {
+        "id": "lotte-tech-test-437467-1",
+        "title": "",
+        "text": "should still test them with unit tests to guarantee they function appropriately. If this is what you mean by \"TDD\" tests, then yes, you still need them."
+      }
+    ],
+    "archived_draft": null,
+    "archived_source_sha256": null
+  }
+}

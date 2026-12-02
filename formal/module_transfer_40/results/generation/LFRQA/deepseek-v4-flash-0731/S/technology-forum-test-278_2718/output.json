@@ -1,0 +1,44 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-278",
+  "seed": 2718,
+  "condition": "S",
+  "final_text": "Use `find /path/to/subtree -type d -empty -delete`. This recursively removes empty directories, working from the deepest level upward, and will also delete the subtree root if it becomes empty. For non-GNU `find` (e.g., macOS), use `find /path/to/subtree -depth -type d -empty -exec rmdir {} +`. Test first with `-print` instead of `-delete` to see which directories would be removed. Note that `-delete` implies `-depth`; if you want to keep the top-level directory itself, exclude it from the search path.",
+  "text_sha256": "064857bc0a74d1f501b84eeceef6ecf6de3891d970f7689c990d33614d21496b",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 77,
+    "within_target_words": true,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "58199d1da7a22330dccf79b2f392126e5ed5e4bd8b26e067f206c3919f70749e",
+    "58592548260bca164bdb94d25cc730a3ff925596abca003df9e75d96bb075b51"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 301,
+      "completion_tokens": 210,
+      "total_tokens": 511,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    },
+    {
+      "prompt_tokens": 425,
+      "completion_tokens": 128,
+      "total_tokens": 553,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

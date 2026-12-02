@@ -1,0 +1,50 @@
+{
+  "domain": "LFRQA",
+  "model": "qwen3.6-plus-2026-04-02",
+  "task_id": "technology-forum-test-593",
+  "seed": 1729,
+  "condition": "S",
+  "final_text": "Video tearing persists on Linux primarily due to the historical design of the X11 display server, which lacked mandatory vertical synchronization in default compositors. This allowed frames to update mid-scan, creating visible artifacts. The fragmented graphics stack further complicates matters, with inconsistent driver support for features like PRIME sync leading to varied experiences across distributions. While the newer Wayland protocol largely resolves this by enforcing atomic commits, many users still rely on legacy X11 setups. Without manual configuration tweaks, these older environments remain prone to tearing, especially when using proprietary drivers.",
+  "text_sha256": "d5cde527782e813c8edad99c86b191dc374d299a40b621836f53daae698aa9ce",
+  "finish_reason": "stop",
+  "validation": {
+    "parse_status": "valid",
+    "errors": [],
+    "content_word_count": 83,
+    "within_target_words": true,
+    "finish_reason": "stop",
+    "semantic_truth_verified": false,
+    "forward_raw": true
+  },
+  "stage_keys": [
+    "5f2ba59775a9e36b9c12f6294e10989b42b40db09486fb9b71f9781c1e5aa4da",
+    "47ca7f389330e2a46686e9396f0d9f98e1edd752ea6746d4df027a32a0e9707f"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 325,
+      "completion_tokens": 226,
+      "total_tokens": 551,
+      "completion_tokens_details": {
+        "text_tokens": 226
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 325
+      }
+    },
+    {
+      "prompt_tokens": 465,
+      "completion_tokens": 113,
+      "total_tokens": 578,
+      "completion_tokens_details": {
+        "text_tokens": 113
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 465
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": null
+}

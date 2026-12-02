@@ -1,0 +1,21 @@
+{
+  "signature": "15f1261156c56c6dc3adfc4ae09bf1b5c0a417cbc4ae807585696e396a29acdf",
+  "inputs": {
+    "mode": "live",
+    "protocol_sha256": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+    "workflow_sha256": "6fa189f892723c9da2c751684d20de041846cce636c0dd852e9250bb6af60a5e",
+    "review_tools_sha256": "141c357a2b119050d740cf15bc5d7818e99cc419c821bec402a4d359c3aae398",
+    "domain": "LFRQA",
+    "model": "deepseek-v4-flash-0731",
+    "task": {
+      "task_id": "technology-forum-test-239",
+      "split": "test",
+      "question": "how to install desktop environments on centos 7?"
+    },
+    "seed": 1729,
+    "condition": "M",
+    "passages": [],
+    "archived_draft": "To install a desktop environment on CentOS 7, first ensure your system has network access and root privileges. Use `yum groupinstall` to install a full desktop group, such as `yum groupinstall \"GNOME Desktop\"` for GNOME or `\"KDE Plasma Workspaces\"` for KDE. Alternatively, install a lighter option like Xfce via `yum install @xfce`. After installation, set the default runlevel to graphical mode with `systemctl set-default graphical.target`, then reboot or start the display manager (`systemctl start gdm` or `lightdm`). Verify the environment appears at login. Note that CentOS 7’s default repos include these groups, but you may need to enable EPEL for some extras.",
+    "archived_source_sha256": "9298e586a16d563f259524824d5c532fb0891504dfe2659e3b39f5192ffcbf02"
+  }
+}

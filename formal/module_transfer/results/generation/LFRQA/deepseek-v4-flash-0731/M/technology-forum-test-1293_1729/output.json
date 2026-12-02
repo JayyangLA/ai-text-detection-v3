@@ -1,0 +1,60 @@
+{
+  "domain": "LFRQA",
+  "model": "deepseek-v4-flash-0731",
+  "task_id": "technology-forum-test-1293",
+  "seed": 1729,
+  "condition": "M",
+  "final_text": "To run HTTPS on an internal network, set up a private Certificate Authority (CA) using OpenSSL or Windows AD CS, then issue server certificates for each host’s internal hostname (avoid IPs unless you add them as Subject Alternative Names). Deploy the CA’s root certificate to all clients via Group Policy or MDM so they trust it. Configure your web server or reverse proxy with the certificate and key. Avoid self-signed certs without CA deployment, as they cause warnings. Wildcard certificates cover only one subdomain level, so plan accordingly. Test with `curl -v`.",
+  "text_sha256": "d1db0130e7be80be87ce020b4d76985927e4a5d88766655db00dbc795f621b52",
+  "finish_reason": "stop",
+  "validation": {
+    "accepted_issues": [
+      {
+        "quote": "Issue server certificates for each host's internal hostname or IP",
+        "suggestion": "Clarify that IP certificates may require SANs and are less common; consider recommending hostnames primarily."
+      },
+      {
+        "quote": "For simplicity, you can also use a wildcard certificate",
+        "suggestion": "Wildcard certs only cover one subdomain level, not all hosts; note this limitation."
+      }
+    ],
+    "rejected_issues": [],
+    "parse_status": "valid",
+    "forwarded_word_count": 47,
+    "length_report": {
+      "word_count": 99,
+      "count_rule": "Python str.split whitespace words",
+      "allowed_min": 40,
+      "allowed_max": 120,
+      "within_allowed_range": true,
+      "preferred_min": 70,
+      "preferred_max": 90,
+      "within_preferred_range": false
+    }
+  },
+  "stage_keys": [
+    "4674fdabf76b4653cd46da58c1fad3c17eaccb2563a1a2b1779f84b31366d7e9",
+    "a072dd490a4c0741e412aff9bac2378f4162647761361a9aac2278bb04856277"
+  ],
+  "physical_attempts": 2,
+  "usage": [
+    {
+      "prompt_tokens": 403,
+      "completion_tokens": 90,
+      "total_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 482,
+      "completion_tokens": 121,
+      "total_tokens": 603,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "retrieved_ids": [],
+  "archived_source_sha256": "89ced0019fbd5614e30af62c54f5b8af2d55664cd7101df1b7e17d46c7873088"
+}
