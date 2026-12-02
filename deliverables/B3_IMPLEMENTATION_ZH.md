@@ -2,9 +2,9 @@
 
 2026-11-15；状态为代码整合和离线核验，未运行生成或检测实验。
 
-## 从讨论方案到独立路线
+## 生成流程
 
-八组Planner/Writer提示、共享提纲与初稿、审阅校验、阶段日志及失败传播迁入本路线。workflow只读取本地review_tools和data；不再把harness_test的规划试验目录当运行依赖。B2.1仅保留为源文件和共享权重来源。
+B3 的执行器统一处理八组提示、共享提纲与初稿、审阅校验、阶段日志和失败传播。生成流程读取仓库内的 [工作流实现](../source/workflow.py)、[审阅校验](../source/review_tools.py)和[冻结输入](../data/)。
 
 `source/protocol.json`保存八组生成协议，根`config.json`统一注册五个检测器和分析规则。`source/detectors.py`与`source/analysis.py`均从同一个registry读取启用项。新增RADAR/SuperAnnotate为本地后端，与其他三者走同一评分、缓存、结果与配对分析管线。
 
@@ -30,7 +30,7 @@ analysis覆盖全部八组、各seed及平均，输出AUROC、TPR、FNR、FPR、
 
 ## 模型、依赖与包
 
-全部权重不重复复制；路径、版本、SHA-256在config及provenance内。已核对本机五模型目录和小型配置/分词文件；离线核验不加载权重，实际加载前会检查完整权重哈希。依赖资源优先复用现有detector_expansion缓存；换机器可准备requirements-detection.txt中的参考环境，不能把本包说成含权重的独立模型镜像。
+在新环境中运行检测时，按[外部资源说明](../provenance/EXTERNAL_RESOURCES.md)准备依赖与模型权重。[配置](../config.json)记录模型路径、版本和 SHA-256。初版离线核验只检查五个模型目录及配置、分词文件，实际加载时会核对完整权重哈希。
 
 ZIP包含代码、约1.2MB原始任务/检索快照、官方源码快照、配置、来源、方案和离线报告；排除权重、密钥、实际API日志与大缓存。PACKAGE_CONTENTS.json逐文件给出大小和哈希，package_verification.json记录ZIP检验及原文件保护。
 
