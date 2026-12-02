@@ -1,13 +1,13 @@
 # Route B3 导航
 
-- [六检测器变量对照](deliverables/FACTOR_EFFECTS_ZH.md)：本文讨论的五项改动、双生成器基线及固定工作流的生成器差值。
+- [六检测器变量对照](README.md#结果)：本文讨论的五项改动、双生成器基线及固定工作流的生成器差值。
 - [变量对照全量结果](formal/module_transfer_40/results/factor_effects.json) · [复算代码](formal/module_transfer_40/source/compare_factors.py) · [外部资源说明](provenance/EXTERNAL_RESOURCES.md)
 
-- [路线说明](README.md)：八组显式规划工作流与五个原生检测器。
+- [路线说明](README.md)：B3 的实验设计、分析方法和六检测器结果。
 - [统一注册表](config.json)：检测和分析的唯一名单。
 - [source](source/)：生成、评分、分析、离线核验、打包源码。
 - [data](data/)：固定问题和预存检索输入快照。
-- [deliverables](deliverables/)：方案、提示词、单题示例、实现说明与对照报告。
+- [deliverables](deliverables/)：方案、提示词、单题示例与实现说明。
 - [verification](verification/)：离线模拟核验，不是实际生成/检测结果。
 - [provenance](provenance/)：复制映射、模型版本和旧冻结规则来源。
 

@@ -1,72 +1,102 @@
-# Route B3：显式规划 × RAG × Reviewer
+# Route B3 · AI 文本检测实验
 
-## 最新分析与复算
+B3 比较检索、审阅、显式规划、生成器和数据集如何影响 AI 文本检测。最一致的结果出现在生成器切换上。从 Qwen 换成 DeepSeek，固定直接写作、检索或审阅时，两个数据集上的六个检测器的 AUROC 点估计都下降。固定显式规划时，12 个组合中有 11 个下降。
 
-[六检测器对照报告](deliverables/FACTOR_EFFECTS_ZH.md)汇总增加检索 R、审阅 M、规划 S、切换生成器和切换数据集的 AUROC 与 FNR。报告包含 Qwen、DeepSeek 各自的直接写作基线，以及固定 D、R、M、S 后的生成器对照。[完整数据](formal/module_transfer_40/results/factor_effects.json)
+## 实验设计
 
-在仓库根目录使用 Python 3.11 和 NumPy 2.4.6 执行归档复算。
+[四格正式实验](formal/module_transfer_40/README.md)交叉比较 ASQA 和 LFRQA 技术域，以及 Qwen3.6 Plus（qwen3.6-plus-2026-04-02）和 DeepSeek V4 Flash（deepseek-v4-flash-0731）。每个数据集选 40 道题，每题用 1729 和 2718 两个 seed 生成。每个「数据集 × 生成器 × 工作流」单元有 80 份答案。
+
+- **D 直接写作**。生成器直接根据问题写答案，作为比较基线。
+- **R 检索**。把固定的检索片段连同问题提供给生成器，再写答案。
+- **M 审阅**。以同题同 seed 的 D 答案为初稿，经一次审阅后改写一轮。
+- **S 显式规划**。先根据问题生成提纲，再按提纲写答案。在 [B3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)中也记为 P。
+
+六个检测器是 Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR 和 MAGE。主分析对每个答案取前至多 128 个 GPT-2 token 评分。
+
+## 分析方法
+
+1. **计算 AUROC 和 FNR。** AUROC 衡量检测分数区分生成答案与人类答案的能力，每个数据集使用 100 份测试人答作为参照。FNR 是被判成人类文本的生成答案比例。每个检测器用该数据集另有的 100 份校准人答冻结阈值，同域的两个生成器和四种工作流共用该阈值。
+2. **每次改一个条件。** 加 R、M、S 时，固定数据集和生成器，分别和该生成器的 D 组比较。换生成器时固定数据集和工作流，比较 Qwen→DeepSeek。换数据集时固定生成器和工作流，比较 ASQA→LFRQA。跨域 FNR 主结果沿用各域独立校准的阈值，并用统一的 ASQA 阈值做复核。
+3. **直接比较变化量。** AUROC 降幅等于基线 AUROC 减去改动后的 AUROC，FNR 增幅等于改动后的 FNR 减去基线 FNR。两项都用百分点。比较两种改动的影响大小，或比较同一模块在两个生成器上的效应时，直接对两种变化量作差，并计算这个差值的区间。
+4. **按题重抽置信区间。** 做 10,000 次 bootstrap。同一题的两个 seed、两个生成器、各工作流和对应人答一起重抽，其余测试人答另抽。两个数据集的题池分别重抽。报告逐项 95% 百分位区间，未作多重比较校正。
+
+## 结果
+
+前两张表每格依次是 **AUROC 降幅 / FNR 增幅**，单位为百分点。正值表示更难区分或漏检更多，粗体表示两项区间的下限都高于零。第三张表只显示 AUROC 降幅。
+
+### 五种改动与 Qwen 直接写作的比较
+
+同域固定 Qwen 加 R、M 或 S。换生成器固定 D，从 Qwen 换到 DeepSeek。换数据集固定 Qwen 和 D，从 ASQA 换到 LFRQA，两域沿用各自阈值。
+
+| 检测器 | 基线数据集 | 加 R | 加 M | 加 S | 换生成器 | 换数据集 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Desklib | ASQA | **+8.26 / +20.00** | +1.26 / +7.50 | +1.06 / +1.25 | **+21.31 / +45.00** | +0.91 / +5.00 |
+| Desklib | LFRQA | +2.45 / +7.50 | +2.22 / +3.75 | −0.59 / 0.00 | **+28.09 / +63.75** | — |
+| Fast-GPT2 | ASQA | −9.85 / −13.75 | −14.30 / −15.00 | −4.46 / −13.75 | +12.55 / +7.50 | −16.43 / −16.25 |
+| Fast-GPT2 | LFRQA | +1.66 / −3.75 | −8.72 / −22.50 | −1.44 / −12.50 | **+19.83 / +25.00** | — |
+| RoBERTa | ASQA | +0.74 / −13.75 | −6.72 / −12.50 | +2.32 / −6.25 | +6.83 / +10.00 | −13.70 / −26.25 |
+| RoBERTa | LFRQA | +2.80 / +11.25 | −2.16 / +1.25 | +0.05 / +7.50 | **+5.21 / +27.50** | — |
+| SuperAnnotate | ASQA | **+4.43 / +16.25** | **+1.49 / +6.25** | +2.30 / +2.50 | **+10.00 / +43.75** | **+13.54 / +91.25** |
+| SuperAnnotate | LFRQA | +4.18 / +2.50 | +1.93 / −1.25 | +0.23 / +1.25 | +20.84 / +2.50 | — |
+| RADAR | ASQA | +4.65 / −2.50 | +3.76 / 0.00 | +0.04 / +1.25 | +9.93 / −1.25 | +31.77 / +1.25 |
+| RADAR | LFRQA | +4.91 / 0.00 | +3.20 / 0.00 | +4.58 / 0.00 | +8.60 / 0.00 | — |
+| MAGE | ASQA | **+17.16 / +28.75** | +5.72 / +7.50 | +6.42 / +10.00 | **+22.89 / +31.25** | +12.05 / +12.50 |
+| MAGE | LFRQA | +6.59 / +8.75 | +4.18 / −1.25 | +2.01 / +2.50 | **+23.07 / +27.50** | — |
+
+- 直接写作时，12 个组合的 AUROC 都下降，其中 11 个的区间支持下降，7 个组合的区间支持 FNR 升高。换生成器的 AUROC 降幅点估计在 12 个组合中均大于加任一单项模块。直接比较两项改动的幅度后，Desklib 和 Fast-GPT2 在两个数据集上都支持换生成器比加任一单模块带来更大的双指标变化，MAGE 在 LFRQA 上也达到这一判据。
+- Desklib 在 ASQA 上支持 R 比 S 更难检出，Qwen 和 DeepSeek 两组均成立。LFRQA 两个对应比较的区间均包含零。R 与 M 的大小也随检测器和指标变化。在 Qwen 的四十题比较中，LFRQA × Fast-GPT2 的 AUROC 和 FNR 区间同时支持 R 比 M 更难检出。[四格模块结果](formal/module_transfer_40/deliverables/REPORT_ZH.md)
+- 从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的两项指标都改善，SuperAnnotate 的两项指标都变差。SuperAnnotate 的 FNR 增幅使用两域阈值时为 91.25 个百分点，统一用 ASQA 阈值时为 37.50 个百分点，后者对应 LFRQA 测试人答误报率由 2% 升到 14%。原 20 题的 MAGE 对照中，模型切换与数据集切换的 AUROC 影响大小随主前缀与等长视图改变，幅度差区间均包含零。[B3 跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
+
+### 两个生成器分别加 R、M、S
+
+每一列都和同一个生成器、同一个数据集下的直接写作比较。
+
+| 检测器 | 数据集 | R · Qwen | R · DeepSeek | M · Qwen | M · DeepSeek | S · Qwen | S · DeepSeek |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Desklib | ASQA | **+8.26 / +20.00** | +7.19 / +13.75 | +1.26 / +7.50 | **+9.60 / +13.75** | +1.06 / +1.25 | −3.61 / −7.50 |
+| Desklib | LFRQA | +2.45 / +7.50 | +8.55 / +6.25 | +2.22 / +3.75 | +10.39 / +7.50 | −0.59 / 0.00 | **+10.90 / +11.25** |
+| Fast-GPT2 | ASQA | −9.85 / −13.75 | −6.63 / −5.00 | −14.30 / −15.00 | −17.90 / −12.50 | −4.46 / −13.75 | −7.83 / −8.75 |
+| Fast-GPT2 | LFRQA | +1.66 / −3.75 | −10.79 / −7.50 | −8.72 / −22.50 | −16.67 / −25.00 | −1.44 / −12.50 | −13.28 / −20.00 |
+| RoBERTa | ASQA | +0.74 / −13.75 | +5.77 / +3.75 | −6.72 / −12.50 | −8.27 / −12.50 | +2.32 / −6.25 | −6.49 / −10.00 |
+| RoBERTa | LFRQA | +2.80 / +11.25 | +0.25 / −5.00 | −2.16 / +1.25 | −5.40 / −12.50 | +0.05 / +7.50 | −4.64 / −17.50 |
+| SuperAnnotate | ASQA | **+4.43 / +16.25** | +3.89 / +10.00 | **+1.49 / +6.25** | +3.99 / +11.25 | +2.30 / +2.50 | −1.82 / +5.00 |
+| SuperAnnotate | LFRQA | +4.18 / +2.50 | +4.79 / 0.00 | +1.93 / −1.25 | +4.29 / 0.00 | +0.23 / +1.25 | +5.27 / 0.00 |
+| RADAR | ASQA | +4.65 / −2.50 | −5.15 / −3.75 | +3.76 / 0.00 | +1.31 / +1.25 | +0.04 / +1.25 | −8.09 / 0.00 |
+| RADAR | LFRQA | +4.91 / 0.00 | +1.23 / 0.00 | +3.20 / 0.00 | +0.94 / 0.00 | +4.58 / 0.00 | +1.41 / 0.00 |
+| MAGE | ASQA | **+17.16 / +28.75** | +5.37 / +7.50 | +5.72 / +7.50 | +10.51 / +5.00 | +6.42 / +10.00 | −2.14 / −2.50 |
+| MAGE | LFRQA | +6.59 / +8.75 | +15.53 / +2.50 | +4.18 / −1.25 | +14.62 / +3.75 | +2.01 / +2.50 | **+17.67 / +5.00** |
+
+- ASQA 上加 R 时，Qwen 有三个检测器的两个指标均支持变差。以 DeepSeek 直接写作为基线时，两个数据集上均无一检测器的 R 同时达到双指标判据。DeepSeek 中达到该判据的比较是 ASQA × Desklib 的 M，以及 LFRQA × Desklib、LFRQA × MAGE 的 S。
+- 直接算两个生成器的模块效应之差，LFRQA 上的 S 在 DeepSeek 下让 Desklib 和 MAGE 的 AUROC 分别多降 11.49 和 15.66 个百分点，两项差值的区间均高于零，两者 FNR 增幅之差区间均包含零。RoBERTa 在同一数据集上的 S 差异方向相反，改用 DeepSeek 后，S 的 AUROC 降幅少 4.69 个百分点，FNR 增幅少 25.00 个百分点，两项差值的区间均低于零。
+
+### 固定工作流后从 Qwen 换到 DeepSeek
+
+每格只报告 AUROC 降幅，粗体表示 95% 区间下限高于零。D、R、M、S 的下降点估计计数依次为 12/12、12/12、12/12、11/12，区间支持下降的计数依次为 11/12、9/12、10/12、9/12。ASQA × RoBERTa × S 是唯一反向点估计，AUROC 上升 1.99 个百分点，升幅区间为 [−5.64, +10.36]。Desklib、SuperAnnotate 和 MAGE 各自的八个比较均得到区间支持。
+
+| 检测器 | 数据集 | D 直接写作 | R 检索 | M 审阅 | S 规划 |
+| --- | --- | --- | --- | --- | --- |
+| Desklib | ASQA | **+21.31** | **+20.24** | **+29.65** | **+16.64** |
+| Desklib | LFRQA | **+28.09** | **+34.19** | **+36.25** | **+39.57** |
+| Fast-GPT2 | ASQA | **+12.55** | **+15.77** | **+8.95** | **+9.19** |
+| Fast-GPT2 | LFRQA | **+19.83** | +7.38 | **+11.88** | **+7.99** |
+| RoBERTa | ASQA | +6.83 | **+11.86** | +5.27 | −1.99 |
+| RoBERTa | LFRQA | **+5.21** | +2.66 | +1.98 | +0.52 |
+| SuperAnnotate | ASQA | **+10.00** | **+9.46** | **+12.50** | **+5.88** |
+| SuperAnnotate | LFRQA | **+20.84** | **+21.45** | **+23.20** | **+25.89** |
+| RADAR | ASQA | **+9.93** | +0.13 | **+7.47** | +1.80 |
+| RADAR | LFRQA | **+8.60** | **+4.91** | **+6.34** | **+5.44** |
+| MAGE | ASQA | **+22.89** | **+11.09** | **+27.67** | **+14.33** |
+| MAGE | LFRQA | **+23.07** | **+32.01** | **+33.51** | **+38.73** |
+
+[完整点估计、区间与阈值复核](formal/module_transfer_40/results/factor_effects.json) · [复算代码](formal/module_transfer_40/source/compare_factors.py)
+
+## 复算与数据
+
+在仓库根目录用 Python 3.11 运行以下命令。脚本读取已归档的评分，计算表中指标、跨条件差值和区间。
 
 ```sh
 python -m pip install numpy==2.4.6
 python -B formal/module_transfer_40/source/compare_factors.py
 ```
 
-这条命令从仓库内的现有评分重算六检测器的指标与区间。运行生成或模型评分可查阅[完整实验环境与原始语料说明](provenance/EXTERNAL_RESOURCES.md)。
-
-初版实现于 2026-11-15。新路线将显式Plan→Write加入八组生成工作流，并将 **Fast-GPT2, Desklib, RoBERTa, SuperAnnotate, RADAR** 作为五个原生检测器。B2.1的代码和结果保持原样。
-
-2026-11-19 已完成正式测试 20 题 × 两个 seed，320 份答案、五检测器和冻结子集提纲核查。[正式实验结果](runs/test20_two_seeds/REPORT_ZH.md) · [抽样清单](formal/test20/README.md)。
-
-2026-11-19 已完成五题单 seed 开发实验，真实生成 40 份答案并用五个检测器评分。[开发结果、提纲核查与用量](runs/dev5_seed1729/REPORT_ZH.md)。以下实施记录中的离线结果对应初版打包时点。
-
-## 当前入口
-
-| 内容 | 文件 |
-|---|---|
-| 项目导航 | [WORKSPACE_PATHS.md](WORKSPACE_PATHS.md) |
-| 八组方案及完整提示词 | [方案](deliverables/PLAN_WRITE_PILOT_ZH.md)、[阅读页](deliverables/PROMPT_COMPARISON_ZH.html)、[阶段输入输出JSON](deliverables/EXAMPLE_STAGE_IO.json) |
-| 唯一检测器注册表 | [config.json](config.json) |
-| 原生评分入口 | [detectors.py](source/detectors.py)、[模型后端](source/native_backends.py) |
-| 原生分析入口 | [analysis.py](source/analysis.py) |
-| 八组生成执行器 | [workflow.py](source/workflow.py)、[后续执行入口](source/run_experiment.py)、[固定提示](source/protocol.json) |
-| 实现与打包说明 | [B3_IMPLEMENTATION_ZH.md](deliverables/B3_IMPLEMENTATION_ZH.md) |
-| 离线核验 | [生成流程](verification/generation/report.json)、[五检测器集成](verification/native_detectors_report.json) |
-| 初版打包记录 | [历史文件清单](deliverables/PACKAGE_CONTENTS.json) |
-| 原文件复制与来源 | [导入清单](provenance/import_manifest.json)、[检测器选型来源](provenance/REFERENCED_CHAT.md) |
-
-## 八组及主要比较
-
-D、R、M、RM、P、RP、PM、RPM；主要比较P−D、RP−R、PM−M、RPM−RM。P为Planner→Writer，R为固定检索，M为Reviewer→一次Revision。
-
-四对共享初稿，两个规划分支各共享提纲。按20题×2seed，名义320条件输出、560模型调用；正式运行结果见上方报告。
-
-## 五个检测器是默认原生能力
-
-`config.json`的`detectors`是唯一的启用名单，`detectors.py`和`analysis.py`共同读取。后端在B3本地实现，不调用B2.1扩展脚本，不动态替换旧模块全局变量。未启用likelihood第六检测器，Fast-GPT2的likelihood仅是审计辅助值。
-
-所有评分先保存原始AI-positive方向。分析同时输出`official_ai_positive`与`b21_frozen_compatible`，后者沿用旧Fast-GPT2/RoBERTa冻结反向以保持原八组方案可比，其他保持正向。SuperAnnotate/RADAR始终固定官方正向；不根据B3开发/测试结果反转。两套规则不算两个检测器家族。
-
-默认支持native_full、primary和matched。校准只使用独立100份人类校准文本；主前缀复用并核对既有冻结阈值。SuperAnnotate原生0.7报警是研究对官方五档的二元映射，RADAR为AI概率>0.5，原生阈值结果另列。
-
-## 数据、模型与打包范围
-
-`data/`包含B2.1任务与预存检索片段的固定快照，生成器不依赖原扩展运行目录；人类参考仅在评价端使用。开发与正式题单见 development/ 和 formal/。
-
-GB级模型权重继续共享现有位置，不重复拷贝。配置保存模型路径、版本和逐文件SHA-256；包内含全部B3代码、输入快照、官方预处理源码快照、配置、来源和核验报告，不含权重、凭据、旧答案作为新结果或大缓存。解压在原nlp_pre下即可复用共享模型；换机器应在config.json调整模型/依赖资源路径并准备requirements中的环境。
-
-生成、检测和分析入口均需显式执行参数；未启用清单的任务为空、资源额度0，默认不会请求服务或加载模型。
-
-## 安全的本地检查命令
-
-```powershell
-& 'F:/Anaconda/envs/harness/python.exe' -B source/verify_offline.py --output verification/generation
-& 'F:/Anaconda/envs/harness/python.exe' -B source/verify_b3.py
-& 'F:/Anaconda/envs/harness/python.exe' -B source/detectors.py --list
-```
-
-以上仅用模拟响应、合成分数或配置检查；验证程序拦截网络，五检测器集成还拦截torch/transformers/safetensors导入。下方离线核验数据对应初版模拟，真实评分记录见正式实验结果。
-
-
-运行摘要按清单列出每题及每个 seed 的完成状态。评分前核对最终正文、SHA-256 与对应 Writer/Revision 的终态记录。分析保留各视图排除的全部计划题，并按八组报告最终生成截断数和截断率。
-
-离线核验结果：生成流程39项、原生评分/分析26项，共65项通过；实际API调用0、模型加载0、真实检测推理0。五个本地模型目录及小型元数据文件存在，权重未加载做前向验证。
+[项目导航](WORKSPACE_PATHS.md) · [40 题实验设计](formal/module_transfer_40/data/design.json) · [检测器配置](config.json) · [模型与语料说明](provenance/EXTERNAL_RESOURCES.md)
