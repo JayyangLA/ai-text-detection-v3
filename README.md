@@ -71,6 +71,10 @@ B3 用六个检测器比较四种写作流程、两个生成器和两个数据�
 
 ### 固定工作流后从 Qwen 换到 DeepSeek
 
+![固定 D、R、M、S 时，从 Qwen 换到 DeepSeek 的 AUROC 降幅。四个面板分别显示 ASQA 和 LFRQA 上六个检测器的点估计和 95% 置信区间。](deliverables/figures/generator-switch-auroc.svg)
+
+图中多数点落在零线右侧，表示换成 DeepSeek 后 AUROC 下降。每个面板固定一种写作流程，圆点表示 ASQA，方点表示 LFRQA，横线表示按题配对重抽得到的 95% 置信区间。同题的两个 seed 一起抽。横轴沿用下表的方向，用 Qwen 的 AUROC 减 DeepSeek 的 AUROC，单位是百分点。 [归档点估计与区间](formal/module_transfer_40/results/factor_effects.json)
+
 每格是 AUROC 降幅，95% 区间全在零以上时加粗。按 D、R、M、S 排列，点估计显示下降的组合数分别为 12/12、12/12、12/12、11/12。区间支持下降的分别为 11/12、9/12、10/12、9/12。唯一的上升点估计是 ASQA 上先规划再写时的 RoBERTa，AUROC 上升 1.99 个百分点，升幅区间为 [−5.64, +10.36]。Desklib、SuperAnnotate 和 MAGE 各有八个比较，区间均支持下降。
 
 | 检测器 | 数据集 | D 直接写作 | R 检索 | M 审阅 | S 规划 |
