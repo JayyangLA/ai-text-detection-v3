@@ -1,4 +1,6 @@
-# Route B3 导航
+# AI Text Detection v3 工作区导航
+
+旧版实验编号 B3 保留在归档文件名、实验配置和复算记录中。
 
 - [六检测器变量对照](README.md#结果)：本文讨论的五项改动、双生成器基线及固定工作流的生成器差值。
 - [变量对照全量结果](formal/module_transfer_40/results/factor_effects.json) · [复算代码](formal/module_transfer_40/source/compare_factors.py) · [外部资源说明](provenance/EXTERNAL_RESOURCES.md)
