@@ -9,7 +9,7 @@ AI Text Detection v3 原名 Route B3，用六个检测器比较四种写作流�
 - **D 直接写作**。根据问题直接写答案，作为加模块时的基线。
 - **R 检索后写作**。在问题后附上固定的检索片段，再写答案。
 - **M 审阅后改写**。审阅同题、同 seed 的 D 初稿，然后改写一轮。
-- **S 先规划再写**。先生成提纲，再按提纲写答案。早期八组实验用 P 表示这一步。 [B3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
+- **S 先规划再写**。先生成提纲，再按提纲写答案。[B3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
 
 六个检测器是 Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR 和 MAGE。主分析用每份答案开头的至多 128 个 GPT-2 token 评分。
 
@@ -50,6 +50,20 @@ AI Text Detection v3 原名 Route B3，用六个检测器比较四种写作流�
 ### 两个生成器分别加 R、M、S
 
 每一列都和同一个生成器、同一个数据集下的直接写作比较。
+
+#### 四格 AUROC 和 FNR
+
+![AUROC 四格对照。每格显示六个检测器在 R−D、M−D、S−D 下的 AUROC 变化和 95% 置信区间。](deliverables/figures/single-module-auroc.svg)
+
+**M 的 AUROC 变化方向最一致。** 六个检测器各自在四格都同向，Fast-GPT2 和 RoBERTa 上升，其余四个下降。Fast-GPT2 上升、SuperAnnotate 下降的四格区间均排除 0。S 只有 Fast-GPT2 的点估计在四格都表现为 AUROC 上升、FNR 下降，两项各有两格的区间排除 0。
+
+![FNR 四格对照。每格显示六个检测器在 R−D、M−D、S−D 下的漏检率变化和 95% 置信区间。](deliverables/figures/single-module-fnr.svg)
+
+**Desklib 和 MAGE 加 R 后，四格的 AUROC 点估计均下降，FNR 点估计均上升。** 部分区间包含 0。M 对 Fast-GPT2 的 FNR 在四格都下降，区间均排除 0。RADAR 在 LFRQA 两格、SuperAnnotate 在 LFRQA × DeepSeek，D、R、M、S 都漏检 80/80，所以对应的 ΔFNR 为 0。
+
+两图都用「组件组减同格 D」，单位为百分点。左侧表示下降，右侧表示上升。每张图的四格共用一条横轴尺度，横线为按题配对 bootstrap 的逐项 95% 置信区间。 [点估计与区间](formal/module_transfer_40/results/factor_effects.json)
+
+下方数值表按 AUROC 降幅（D 减组件组）和 FNR 增幅（组件组减 D）记号列值。
 
 | 检测器 | 数据集 | R · Qwen | R · DeepSeek | M · Qwen | M · DeepSeek | S · Qwen | S · DeepSeek |
 | --- | --- | --- | --- | --- | --- | --- | --- |
