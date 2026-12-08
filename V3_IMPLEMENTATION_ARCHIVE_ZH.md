@@ -23,7 +23,7 @@ AI Text Detection v3 是后续 v31 对照的实验基线。 [GitHub 仓库](http
 | 八组生成执行器 | [workflow.py](source/workflow.py)、[后续执行入口](source/run_experiment.py)、[固定提示](source/protocol.json) |
 | 实现与打包说明 | [v3_IMPLEMENTATION_ZH.md](deliverables/v3_IMPLEMENTATION_ZH.md) |
 | 离线核验 | [生成流程](verification/generation/report.json)、[五检测器集成](verification/native_detectors_report.json) |
-| 代码与输入压缩包 | [GitHub 压缩包](https://github.com/JayyangLA/ai-text-detection-v3/blob/c653928cdddca2404dc0a95cb815aa08dd6b71fb/deliverables/AI_Text_Detection_v3_Code_and_Inputs.zip) · [GitHub 文件清单](https://github.com/JayyangLA/ai-text-detection-v3/blob/c653928cdddca2404dc0a95cb815aa08dd6b71fb/deliverables/PACKAGE_CONTENTS.json)。本地旧包为 `deliverables/AI_Text_Detection_v3_Code_and_Inputs.zip`，对应本地 `deliverables/PACKAGE_CONTENTS.json`。 |
+| 代码与输入压缩包 | [v3 ZIP](deliverables/AI_Text_Detection_v3_Code_and_Inputs.zip) · [文件清单](deliverables/PACKAGE_CONTENTS.json) · [核验记录](verification/package_verification.json) |
 | 原文件复制与来源 | [导入清单](provenance/import_manifest.json)、[引用聊天来源](provenance/REFERENCED_CHAT.md) |
 
 ## 八组及主要比较
