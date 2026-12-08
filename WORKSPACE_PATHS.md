@@ -22,3 +22,5 @@
 - [ASQA × DeepSeek 双模块配对](formal/module_context_asqa_deepseek/README.md)，沿用 40 题，仅补 RM、SM、SR，直接估计第三个模块开启前后的 R 相对优势变化。
 
 - [ASQA 共有 20 题的双模块配对比较](analysis/asqa_shared20_context/deliverables/REPORT_ZH.md) 同题比较 Qwen 与 DeepSeek 在六个检测器上的条件优势和优势变化。
+
+- [冻结旧值清单](provenance/LEGACY_VALUES.md) 逐项说明仍需保留的复算和归档字段。
