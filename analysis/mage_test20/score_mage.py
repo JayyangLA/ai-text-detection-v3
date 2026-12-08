@@ -1,4 +1,4 @@
-"""Score archived B3 text views with the pinned MAGE Longformer checkpoint."""
+"""Score archived V3 text views with the pinned MAGE Longformer checkpoint."""
 import hashlib
 import json
 import sys

@@ -4,8 +4,8 @@ import sys
 import numpy as np
 
 OUT = Path(__file__).resolve().parents[1]
-B3 = OUT.parents[1]
-CTX = B3 / 'formal/module_context_asqa_deepseek'
+V3 = OUT.parents[1]
+CTX = V3 / 'formal/module_context_asqa_deepseek'
 sys.path.insert(0, str(CTX / 'source'))
 from analyze_context import CONDITIONS, METRICS, read_json, intervals, resampling, key, table
 from analyze import archived_scores
@@ -34,20 +34,20 @@ def measure(values, human, threshold, weights, specs):
     return point, effects(point), effects(draw)
 
 design = read_json(CTX / 'data/design.json')
-exp = B3 / 'formal/module_transfer_40'
+exp = V3 / 'formal/module_transfer_40'
 base = read_json(exp / 'data/design.json')
 ids = base['original_ids']['ASQA']
 seeds = design['seeds']
 models = base['models']
 specs = design['contrasts']
-b3 = read_json(B3 / 'runs/test20_two_seeds/scores.json')
-mage = read_json(B3 / 'analysis/mage_test20/scores.json')
-b3_metrics = read_json(B3 / 'analysis/mage_test20/comparison.json')['primary']
-baseline = read_json(B3 / 'analysis/d_cross_domain/scores.json')['rows']
+v3 = read_json(V3 / 'runs/test20_two_seeds/scores.json')
+mage = read_json(V3 / 'analysis/mage_test20/scores.json')
+v3_metrics = read_json(V3 / 'analysis/mage_test20/comparison.json')['primary']
+baseline = read_json(V3 / 'analysis/d_cross_domain/scores.json')['rows']
 archive = read_json(exp / 'results/comparison.json')['results']
-assert mage['input_payload_sha256'] == b3['payload_sha256']
+assert mage['input_payload_sha256'] == v3['payload_sha256']
 assert len(set(ids)) == 20 and set(ids) <= set(design['ids']) and seeds == [1729,2718]
-assert set(ids) == {r['task_id'] for r in b3['rows'] if r['label'] == 1}
+assert set(ids) == {r['task_id'] for r in v3['rows'] if r['label'] == 1}
 weights = resampling(100, 20, design['bootstrap_replicates'], np.random.default_rng(design['bootstrap_seed']))
 mapping = {'P':'S', 'PM':'SM', 'RP':'SR'}
 labels = {'desklib':'Desklib','mage':'MAGE','superannotate':'SuperAnnotate','roberta':'RoBERTa','fast_gpt2':'Fast-GPT2','radar':'RADAR'}
@@ -55,13 +55,13 @@ summary = {}
 for det, label in labels.items():
     old = archive[det]
     sign = old['sign']
-    ai, humans = archived_scores(det,b3,mage,baseline,sign,models[0])
+    ai, humans = archived_scores(det,v3,mage,baseline,sign,models[0])
     operating = old['domain_operating_points']['ASQA']
     threshold = operating['threshold']
     test = humans['ASQA','test']
     h = np.array([test[i] for i in ids] + [x for i,x in test.items() if i not in ids])
-    assert len(h) == 100 and sum(h > threshold) == b3_metrics[det]['test_fp']
-    for row in b3['rows']:
+    assert len(h) == 100 and sum(h > threshold) == v3_metrics[det]['test_fp']
+    for row in v3['rows']:
         if row['split'] != 'test':
             continue
         view = row['views']['primary']
@@ -89,7 +89,7 @@ for det, label in labels.items():
         if model == models[0]:
             for c, p in zip(CONDITIONS, point):
                 original = {v:k for k,v in mapping.items()}.get(c,c)
-                prev = b3_metrics[det]['by_condition'][original]
+                prev = v3_metrics[det]['by_condition'][original]
                 np.testing.assert_allclose(p,[prev['auroc'],1-prev['tpr']],atol=1e-12)
         estimates.append((effect,draw))
     estimates.append(tuple(q-d for q,d in zip(*estimates)))

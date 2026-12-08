@@ -1,11 +1,9 @@
 # AI Text Detection v3 工作区导航
 
-旧版实验编号 B3 保留在归档文件名、实验配置和复算记录中。
-
 - [六检测器变量对照](README.md#结果)：本文讨论的五项改动、双生成器基线及固定工作流的生成器差值。
 - [变量对照全量结果](formal/module_transfer_40/results/factor_effects.json) · [复算代码](formal/module_transfer_40/source/compare_factors.py) · [外部资源说明](provenance/EXTERNAL_RESOURCES.md)
 
-- [路线说明](README.md)：B3 的实验设计、分析方法和六检测器结果。
+- [路线说明](README.md)：v3 的实验设计、分析方法和六检测器结果。
 - [统一注册表](config.json)：检测和分析的唯一名单。
 - [source](source/)：生成、评分、分析、离线核验、打包源码。
 - [data](data/)：固定问题和预存检索输入快照。
@@ -15,7 +13,7 @@
 
 2026-11-19 已完成 5 题开发运行，生成 seed 1729。参见[开发结果报告](runs/dev5_seed1729/REPORT_ZH.md)、[冻结运行清单](development/dev5/manifest.json)和[逐命题核查](runs/dev5_seed1729/plan_audit.json)。20 题正式实验已完成，参见[正式结果](runs/test20_two_seeds/REPORT_ZH.md)和[冻结抽样清单](formal/test20/README.md)。
 
-- [B3 五检测器与数据审计](analysis/detector_audit_20261119/REPORT_ZH.md)，含 XSum 对照、同题等长和第二份人工参照实测。
+- [v3 五检测器与数据审计](analysis/detector_audit_20261119/REPORT_ZH.md)，含 XSum 对照、同题等长和第二份人工参照实测。
 - [MAGE 六检测器比较](analysis/mage_test20/REPORT_ZH.md)：正式 320 份答案的八组主视图、同题等长和固定人答对照。
 - [D 组跨域与跨生成器小实验设计及预算（未执行）](formal/d_only_domain_generator/DESIGN_ZH.md)
 - [D 组四格跨域、跨生成器结果](analysis/d_cross_domain/REPORT_ZH.md)：六检测器，含 MAGE 按题区间和等长复核。

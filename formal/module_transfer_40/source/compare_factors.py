@@ -1,11 +1,11 @@
-"""Compare module, generator, and dataset changes using the archived B3 scores."""
+"""Compare module, generator, and dataset changes using the archived V3 scores."""
 from itertools import combinations
 
 import numpy as np
 
 from analyze import archived_scores, resampling
 from compare import CONDITIONS, DOMAINS, intervals, key
-from prepare import B3, D_ONLY, EXPANSION, atomic_json, digest, read_json
+from prepare import V3, D_ONLY, EXPANSION, atomic_json, digest, read_json
 
 
 def metric_samples(values, human, threshold, common_threshold, weights):
@@ -42,8 +42,8 @@ def contrast(new, old, common_threshold=False):
 def main():
     design = read_json(EXPANSION / 'data/design.json')
     published = read_json(EXPANSION / 'results/comparison.json')
-    original = read_json(B3 / 'runs/test20_two_seeds/scores.json')
-    mage = read_json(B3 / 'analysis/mage_test20/scores.json')
+    original = read_json(V3 / 'runs/test20_two_seeds/scores.json')
+    mage = read_json(V3 / 'analysis/mage_test20/scores.json')
     baseline = read_json(D_ONLY / 'scores.json')['rows']
     assert mage['input_payload_sha256'] == original['payload_sha256']
     assert digest(design) == published['design_sha256']

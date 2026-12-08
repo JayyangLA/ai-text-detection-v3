@@ -6,12 +6,12 @@ import sys
 EXPANSION = Path(__file__).resolve().parents[1]
 TRANSFER = EXPANSION.parent / 'module_transfer'
 sys.path.insert(0, str(TRANSFER / 'source'))
-from generate import B3, D_ONLY, atomic_json, digest, read_json, read_jsonl, sanitized_passages
+from generate import V3, D_ONLY, atomic_json, digest, read_json, read_jsonl, sanitized_passages
 
 
 def main():
     archive = read_json(D_ONLY / 'design.json')
-    asqa = {r['task_id']: r['question'] for r in read_jsonl(B3 / 'data/tasks.jsonl')
+    asqa = {r['task_id']: r['question'] for r in read_jsonl(V3 / 'data/tasks.jsonl')
             if r['split'] == 'test'}
     tech = {r['qid']: r['question'] for r in read_jsonl(D_ONLY / 'technology.jsonl')
             if r['qid'] in archive['tech_test']}
@@ -26,7 +26,7 @@ def main():
         assert ids[:20] == archive['domain_ids'][domain]
         selection[domain] = ids[20:40]
     references = {r['task_id']: sanitized_passages(r['passages'])
-                  for r in read_jsonl(B3 / 'data/retrieval.jsonl') if r['task_id'] in selection['ASQA']}
+                  for r in read_jsonl(V3 / 'data/retrieval.jsonl') if r['task_id'] in selection['ASQA']}
     assert set(references) == set(selection['ASQA']) and all(len(v) == 3 for v in references.values())
     manifest = dict(original_ids=archive['domain_ids'], new_ids=selection, models=archive['models'],
                     seeds=archive['seeds'], hash_prefix=prefixes, excluded_ids=excluded,

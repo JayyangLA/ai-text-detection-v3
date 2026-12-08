@@ -85,7 +85,7 @@ class B3Checks(unittest.TestCase):
                                        bootstrap_replicates=12, reuse_primary_b21_cutoffs=False)
         tmp_root = (ROOT / 'verification/tmp').resolve()
         tmp_root.mkdir(parents=True, exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(prefix='b3_', dir=tmp_root)
+        self.temp = tempfile.TemporaryDirectory(prefix='v3_', dir=tmp_root)
         assert Path(self.temp.name).resolve().is_relative_to(tmp_root)
         self.addCleanup(self.temp.cleanup)
 
@@ -367,7 +367,7 @@ def main():
         names = [test.id() for test in suite]
         result = unittest.TextTestRunner(verbosity=2).run(suite)
     assets = [inspect_asset(load_config(), name) for name in load_config()['models']]
-    report = {'experiment_id': 'B3', 'mode': 'offline_verification', 'tests_run': result.testsRun,
+    report = {'experiment_id': 'v3', 'mode': 'offline_verification', 'tests_run': result.testsRun,
               'passed': result.wasSuccessful() and not attempted_network and not attempted_ml and all(not a['missing'] for a in assets),
               'failures': len(result.failures), 'errors': len(result.errors), 'checks': names,
               'actual_api_calls': 0, 'actual_detector_inference': 0, 'network_attempts': len(attempted_network),

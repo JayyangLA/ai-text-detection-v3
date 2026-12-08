@@ -1,8 +1,8 @@
-# B3 正式答案：MAGE 与原五个检测器
+# v3 正式答案：MAGE 与原五个检测器
 
 固定 20 题、两个 seed、八组共 320 个条件输出。MAGE 对已归档的观测正文做新增本地推理；原五个检测器逐行复用正式分数，八组 TPR、AUROC 及测试人答误报率均与原 metrics.json 核对。
 
-MAGE 使用作者发布的 yaful/MAGE Longformer（权重版本 0d82ca0fdf6ebef5babb813cc11bd8eb2552c846），取 softmax 第 0 类作为 AI 分数。原五个检测器沿用 B3 正式测试的冻结方向，其中 Fast-GPT2 和 RoBERTa 按反向评分。每个检测器独立使用 100 份校准人答；取升序第 96 个分数，严格大于阈值报警。测试人答独立计算误报。该操作点的目标 FPR 为 5%。[作者权重](https://huggingface.co/yaful/MAGE) · [标签定义](https://github.com/yafuly/MAGE)
+MAGE 使用作者发布的 yaful/MAGE Longformer（权重版本 0d82ca0fdf6ebef5babb813cc11bd8eb2552c846），取 softmax 第 0 类作为 AI 分数。原五个检测器沿用 v3 正式测试的冻结方向，其中 Fast-GPT2 和 RoBERTa 按反向评分。每个检测器独立使用 100 份校准人答；取升序第 96 个分数，严格大于阈值报警。测试人答独立计算误报。该操作点的目标 FPR 为 5%。[作者权重](https://huggingface.co/yaful/MAGE) · [标签定义](https://github.com/yafuly/MAGE)
 
 每格为「AI 检出率 / AUROC」，每组 40 份 AI 答案。D 直接写作，P 先规划，R 用检索，M 做一轮审阅修订。AUROC 以两 seed 分别计算后等权平均。
 
@@ -39,6 +39,6 @@ MAGE 使用作者发布的 yaful/MAGE Longformer（权重版本 0d82ca0fdf6ebef5
 | RADAR | 0.416 | 0.710 | 0 | 0 |
 | MAGE | 0.631 | 0.635 | 0 | 0 |
 
-同题等长沿用 B3 的校准方式：校准人答仍使用各自的主前缀。等长前缀会同时改变可见长度和后半段信息；等长测试集的实际误报率可偏离 5%。
+同题等长沿用 v3 的校准方式：校准人答仍使用各自的主前缀。等长前缀会同时改变可见长度和后半段信息；等长测试集的实际误报率可偏离 5%。
 
 [逐样本 MAGE 分数、两类 logits 与输入哈希](scores.json) · [六检测器数值表及阈值](comparison.json) · [推理脚本](score_mage.py) · [统计脚本](compare.py)

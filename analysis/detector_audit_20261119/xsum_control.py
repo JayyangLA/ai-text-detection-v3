@@ -1,4 +1,4 @@
-"""Score a fixed external control with the exact local B3 backends. Run with --route and --xsum."""
+"""Score a fixed external control with the exact local V3 backends. Run with --route and --xsum."""
 import argparse
 import hashlib
 import json

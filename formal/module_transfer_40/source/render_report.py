@@ -28,7 +28,7 @@ def main():
                    if desklib['combined40'][key]['supports_R_over_S_and_M']]
     lead = ('在合并 40 题上，满足联合判据的格为' + '、'.join(conclusions) + '。'
             if conclusions else '在合并 40 题上，四格均未达到 R 同时强于 S 和 M 的联合判据。')
-    sections = ['# B3 四格扩至 40 题', lead,
+    sections = ['# V3 四格扩至 40 题', lead,
                 f'四格复用原 640 份终稿与分数。各域沿用原题池和哈希顺序，取第 21–40 题供两个模型作答，'
                 f'仅生成新题的 D、S、R、M，新增 640 份终稿与 {calls} 次生成请求。'
                 '两个生成 seed 为 1729、2718。'

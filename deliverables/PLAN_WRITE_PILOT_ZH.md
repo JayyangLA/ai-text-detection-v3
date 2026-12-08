@@ -1,8 +1,8 @@
-# Route B3：显式规划 × RAG × Reviewer 八组对照方案
+# AI Text Detection v3：显式规划 × RAG × Reviewer 八组对照方案
 
 版本：v02；日期：2026-11-15，Asia/Shanghai（+08:00）。状态：设计与执行代码已完成，当前只核验离线模拟流程；生成设置尚未正式冻结，生成与检测实验未运行。
 
-当前研究对象是显式 Plan→Write 工作流，工程路线命名为B3。本文及同目录静态请求只保留八组设计；原讨论历史留在harness_test，不是运行依赖。
+当前研究对象是显式 Plan→Write 工作流，工程路线命名为v3。本文及同目录静态请求只保留八组设计；原讨论历史留在harness_test，不是运行依赖。
 
 ## 1. 研究问题、变量与解释范围
 
@@ -137,7 +137,7 @@ Reviewer 开关不改变这两项输入。没有隐藏的题目特定提示，�
 
 ## 5. Reviewer、校验和 Revision 的固定接口
 
-B3 的有规划组与无规划组共用 Reviewer 和 Revision 提示。两阶段处理各自分支的实际初稿。
+v3 的有规划组与无规划组共用 Reviewer 和 Revision 提示。两阶段处理各自分支的实际初稿。
 
 ### Reviewer System
 
@@ -249,7 +249,7 @@ Return only the revised answer in 70 to 90 words.
 - 五个原生检测器：Fast-GPT2、Desklib、RoBERTa、SuperAnnotate、RADAR。唯一注册表为根目录config.json；likelihood只保留为Fast-GPT2审计辅助值，不作为第六检测器。
 - 增加native_full完整答案敏感性视图：Fast-GPT2模型最多1024token，其他最多512token；SuperAnnotate按官方预处理/分句分块。各自实际输入与截断单独审计。
 - 主指标为配对定向分数差；冻结方向统一为越大越偏AI。固定阈值的TPR/检出率差为重要辅助，AUROC为辅助区分指标。不同检测器的分数单位不可直接横比。
-- 五个检测器保存原始分数。B3 主分析使用预先冻结的方向，Fast-GPT2 和 RoBERTa 反向，其余三个正向，另报告官方方向下的结果。主前缀使用冻结阈值并与同一批 100 份校准人答的重算结果核对，其他输入视图也用这批人答单独校准。方向和阈值的定义见[检测器配置](../config.json)。
+- 五个检测器保存原始分数。v3 主分析使用预先冻结的方向，Fast-GPT2 和 RoBERTa 反向，其余三个正向，另报告官方方向下的结果。主前缀使用冻结阈值并与同一批 100 份校准人答的重算结果核对，其他输入视图也用这批人答单独校准。方向和阈值的定义见[检测器配置](../config.json)。
 - primary AUROC使用原100份固定测试人类文本；各条件分别计算两个seed的AUROC再平均，不能把两个seed当成独立题目扩样。
 - 人类文本、输入视图与阈值相同时，各AI条件的FPR相同。原阈值以5% FPR为校准目标，不保证当前人类测试集恰为5%。
 - 按题配对bootstrap 2,000次、报告95%区间；抽到题目时带入全部条件和两个seed。primary AUROC区间另重采样固定人类参照，并让所有条件共用同一份人类抽样。区间反映题目/参照构成波动，不是seed变异的独立精确估计。
@@ -360,7 +360,7 @@ Reviewer输入问题、原资料、上述初稿和程序长度报告，不读提
 | 修订 | 只转发允许信息，固定一次Revision | 结合证据判断意见并修订 |
 | 统计输入 | 保存阶段血缘、用量、最终文本、失败与检测视图 | 不接收人类参考答案或检测分数 |
 
-B3 执行器负责构造八组提示、验证计划和审阅反馈、记录阶段输入输出、处理请求重试及检查恢复状态。初版用模拟响应核对了这些步骤，见[实现与离线核验](B3_IMPLEMENTATION_ZH.md)。正式运行和分析见[实验结果](../runs/test20_two_seeds/REPORT_ZH.md)。
+v3 执行器负责构造八组提示、验证计划和审阅反馈、记录阶段输入输出、处理请求重试及检查恢复状态。初版用模拟响应核对了这些步骤，见[实现与离线核验](v3_IMPLEMENTATION_ZH.md)。正式运行和分析见[实验结果](../runs/test20_two_seeds/REPORT_ZH.md)。
 
 未来实施前：固定5题开发检查、规划字段合同与失败策略；固定20题抽样、两个seed、执行顺序及资源上限；验证四对共享初稿与两对共享计划；确认各角色不读评价答案、Reviewer/Revision不读计划；再冻结方案版本。同批重新生成八组后统一检测与分析。
 
@@ -372,11 +372,11 @@ B3 执行器负责构造八组提示、验证计划和审阅反馈、记录阶�
 - [阶段输入输出示例](EXAMPLE_STAGE_IO.json)包含八组条件、完整模板、同题有无规划的 Writer 请求和规划示例。
 - 当前阅读页：`PROMPT_COMPARISON_ZH.html`，对照有/无显式规划并展开完整提示，不包含已移除的准备条件。
 - 原文件导入/适配映射：`../provenance/import_manifest.json`。
-- [B3 仓库首页](../README.md)和[项目导航](../WORKSPACE_PATHS.md)。
+- [v3 仓库首页](../README.md)和[项目导航](../WORKSPACE_PATHS.md)。
 - 代码与离线核验入口：`../source/workflow.py`、`../source/verify_offline.py`；执行记录见 `../verification/generation/report.json`，以及`../verification/native_detectors_report.json`。
 
-## 12. B3 实验文件
+## 12. v3 实验文件
 
 - [生成协议](../source/protocol.json)和[工作流执行器](../source/workflow.py)记录角色请求、共享提纲和共享初稿的规则。
 - [模型与评分配置](../config.json)和[审阅校验](../source/review_tools.py)记录模型、采样、输出上限、评分方向和反馈要求。
-- [冻结题目](../data/tasks.jsonl)和[检索片段](../data/retrieval.jsonl)提供写作输入。正式评分和分析见 [B3 README](../README.md#结果)。
+- [冻结题目](../data/tasks.jsonl)和[检索片段](../data/retrieval.jsonl)提供写作输入。正式评分和分析见 [v3 README](../README.md#结果)。

@@ -1,4 +1,4 @@
-# B3 四格单模块扩至 40 题
+# v3 四格单模块扩至 40 题
 
 - [Desklib 主报告](deliverables/REPORT_ZH.md)
 - [其余五检测器的四格区间及新题复现](deliverables/ADDITIONAL_DETECTORS_ZH.md)
@@ -10,7 +10,7 @@
 
 ## 核验和复算
 
-从本目录执行。生成核验只读取缓存阶段。评分使用原 B3 本地权重。
+从本目录执行。生成核验只读取缓存阶段。评分使用原 v3 本地权重。
 
 ```powershell
 & F:/Anaconda/envs/harness/python.exe -B source/prepare.py

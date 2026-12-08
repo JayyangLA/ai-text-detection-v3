@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import partial
 from itertools import product
 
-from prepare import B3, EXPANSION, digest, read_json, sanitized_passages
+from prepare import V3, EXPANSION, digest, read_json, sanitized_passages
 from generate import generate
 
 
@@ -37,7 +37,7 @@ def main():
     parser.add_argument('--verify', action='store_true')
     args = parser.parse_args()
     design = read_json(EXPANSION / 'data/design.json')
-    assert digest((B3 / 'source/protocol.json').read_bytes()) == design['protocol_sha256']
+    assert digest((V3 / 'source/protocol.json').read_bytes()) == design['protocol_sha256']
     evidence = {'ASQA': design['asqa_retrieval']}
     if args.mode != 'early':
         frozen = read_json(EXPANSION / 'data/lfrqa_retrieval.json')

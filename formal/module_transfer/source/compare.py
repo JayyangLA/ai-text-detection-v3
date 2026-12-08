@@ -1,11 +1,11 @@
-"""Compute paired question bootstrap intervals through the frozen B3 operating points."""
+"""Compute paired question bootstrap intervals through the frozen V3 operating points."""
 import argparse
 from collections import Counter, defaultdict
 import math
 
 import numpy as np
 
-from generate import B3, D_ONLY, EXPERIMENT, atomic_json, read_json, digest
+from generate import V3, D_ONLY, EXPERIMENT, atomic_json, read_json, digest
 from analysis import auc, cutoff
 
 CONDITIONS = ('D', 'S', 'R', 'M')
@@ -41,7 +41,7 @@ def resampling():
     return matrices
 
 
-def calculate(name, design, baseline, b3, mage, archived, scored, weights, sign, allow_partial):
+def calculate(name, design, baseline, v3, mage, archived, scored, weights, sign, allow_partial):
     ai = {}
     humans = defaultdict(dict)
     qwen = design['models'][0]
@@ -54,7 +54,7 @@ def calculate(name, design, baseline, b3, mage, archived, scored, weights, sign,
             k = key(dict(row, condition='D'))
             assert k not in ai
             ai[k] = sign * row['scores'][name]
-    for row in b3['rows']:
+    for row in v3['rows']:
         if row['label'] != 1 or row['split'] != 'test' or row['condition'] not in ('D', 'P', 'R', 'M'):
             continue
         condition = 'S' if row['condition'] == 'P' else row['condition']
@@ -145,9 +145,9 @@ def main():
     design = read_json(D_ONLY / 'design.json')
     archived = read_json(D_ONLY / 'scores.json')['rows']
     baseline = read_json(D_ONLY / 'results.json')['by_domain']
-    b3 = read_json(B3 / 'runs/test20_two_seeds/scores.json')
-    mage = read_json(B3 / 'analysis/mage_test20/scores.json')
-    frozen = read_json(B3 / 'runs/test20_two_seeds/metrics.json')['comparisons']
+    v3 = read_json(V3 / 'runs/test20_two_seeds/scores.json')
+    mage = read_json(V3 / 'analysis/mage_test20/scores.json')
+    frozen = read_json(V3 / 'runs/test20_two_seeds/metrics.json')['comparisons']
     signs = {r['detector']: r['sign'] for r in frozen if
              (r['view'], r['direction_rule'], r['operating_point']) ==
              ('primary', 'b21_frozen_compatible', 'human_calibrated')}
@@ -183,7 +183,7 @@ def main():
         scored = read_json(path)['rows'] if path.exists() else []
         assert {key(r): r['text_sha256'] for r in scored} == generated or args.partial
         assert all(generated.get(key(r)) == r['text_sha256'] for r in scored)
-        results[name] = calculate(name, design, baseline, b3, mage, archived, scored,
+        results[name] = calculate(name, design, baseline, v3, mage, archived, scored,
                                   weights, sign, args.partial)
     path = EXPERIMENT / 'results' / ('comparison_partial.json' if args.partial else 'comparison.json')
     atomic_json(path, dict(bootstrap_replicates=N_BOOT, bootstrap_seed=BOOT_SEED,

@@ -86,10 +86,10 @@ effects=bootstrap()
 atomic_json(HERE/'results.json',dict(by_domain=result,mage_contrasts=effects,bootstrap_replicates=5000,human_and_answer_median_words=lengths,new_usage=usage))
 def table(headers,rows):
     return '\n'.join(['| '+' | '.join(headers)+' |','|'+'---|'*len(headers)]+['| '+' | '.join(map(str,row))+' |' for row in rows])
-sections=['# B3 仅 D 组：ASQA 与 LFRQA 技术域 × Qwen 与 DeepSeek',
-'每格 20 题、每题两个 seed，共 40 份直接写作答案。ASQA/Qwen 的 40 份答案和检测分数复用 B3。其余三格新增 120 份。所有新生成都沿用原始 Writer 模板、空检索和空提纲、temperature=0.7、非思考、输出上限 256、请求 seed 1729/2718。第二模型采用同一百炼端点的 deepseek-v4-flash-0731。原先拟用的 DeepSeek-V3.2 首次请求返回 404，没有生成答案；在任何新答案成功前更换为可用快照。',
+sections=['# V3 仅 D 组：ASQA 与 LFRQA 技术域 × Qwen 与 DeepSeek',
+'每格 20 题、每题两个 seed，共 40 份直接写作答案。ASQA/Qwen 的 40 份答案和检测分数复用 V3。其余三格新增 120 份。所有新生成都沿用原始 Writer 模板、空检索和空提纲、temperature=0.7、非思考、输出上限 256、请求 seed 1729/2718。第二模型采用同一百炼端点的 deepseek-v4-flash-0731。原先拟用的 DeepSeek-V3.2 首次请求返回 404，没有生成答案；在任何新答案成功前更换为可用快照。',
 'ASQA 使用既有人工参照、20 题及档案，原始 Qwen 生成批次较早。LFRQA 采用作者 technology 域无引用编号的 answer 字段，以 40–120 个空白词和去重筛选，通过固定哈希抽 100 份校准人答及 100 份测试人答，再从测试池按哈希选 20 题；生成题排除一道涉及具体钓鱼事件手法复盘的问题。两模型共用域内题目，不向生成器提供人答。[题单与规则](design.json) · [数据来源](https://github.com/awslabs/rag-qa-arena/tree/9dd32dc344237a78108771b8e862ee9151647f61)',
-'## 六检测器四格比较','每格给出 AUROC / AI 检出数（分母 40）。末两列为测试人答误报（分母各 100）。输入为原文前至多 128 个 GPT-2 token。沿用 B3 冻结方向（Fast-GPT2、旧 RoBERTa 反向）；每个域只用自己的 100 份人答校准，第 96 小分数为阈值，严格超过才报警，同域两模型用同一阈值。',
+'## 六检测器四格比较','每格给出 AUROC / AI 检出数（分母 40）。末两列为测试人答误报（分母各 100）。输入为原文前至多 128 个 GPT-2 token。沿用 V3 冻结方向（Fast-GPT2、旧 RoBERTa 反向）；每个域只用自己的 100 份人答校准，第 96 小分数为阈值，严格超过才报警，同域两模型用同一阈值。',
 table(['检测器','ASQA/Qwen','ASQA/DeepSeek','技术域/Qwen','技术域/DeepSeek','ASQA 误报','技术域误报'],[
     [names[k]]+[f"{result[d][k]['cells'][g]['auroc']:.4f} / {result[d][k]['cells'][g]['hits']}" for d in DOM for g in MODELS]+[result[d][k]['test_fp'] for d in DOM] for k in names]),
 '## MAGE 的域差和生成器差','域差取 LFRQA−ASQA；生成器差取 DeepSeek−Qwen。以下为 AUROC 差及按题 bootstrap 的探索性 95% 区间。分别在两域内重抽独立题；两模型和两个 seed 保持配对，20 份配对人答随题抽，剩下 80 份人答单独重抽。每域固定 20 题，不能泛化为所有领域或所有生成器。',

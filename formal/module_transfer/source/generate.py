@@ -1,4 +1,4 @@
-"""Extend the three D-only cells with single-module B3 workflows."""
+"""Extend the three D-only cells with single-module V3 workflows."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
@@ -6,9 +6,9 @@ from pathlib import Path
 import sys
 
 EXPERIMENT = Path(__file__).resolve().parents[1]
-B3 = EXPERIMENT.parents[1]
-D_ONLY = B3 / 'analysis/d_cross_domain'
-sys.path.insert(0, str(B3 / 'source'))
+V3 = EXPERIMENT.parents[1]
+D_ONLY = V3 / 'analysis/d_cross_domain'
+sys.path.insert(0, str(V3 / 'source'))
 
 from workflow import (RunStore, StageClient, atomic_json, build_messages, build_payload,
                       digest, load_protocol, read_json, read_jsonl, review_tools,
@@ -18,11 +18,11 @@ from live_transport import HTTPTransport
 
 def jobs():
     design = read_json(D_ONLY / 'design.json')
-    assert digest((B3 / 'source/protocol.json').read_bytes()) == design['protocol_sha256']
+    assert digest((V3 / 'source/protocol.json').read_bytes()) == design['protocol_sha256']
     qwen, deepseek = design['models']
     cells = [('ASQA', deepseek), ('LFRQA', qwen), ('LFRQA', deepseek)]
     retrieval = {'ASQA': {x['task_id']: x['passages'] for x in
-                          read_jsonl(B3 / 'data/retrieval.jsonl')}}
+                          read_jsonl(V3 / 'data/retrieval.jsonl')}}
     lfrqa = EXPERIMENT / 'data/lfrqa_retrieval.json'
     if lfrqa.exists():
         frozen = read_json(lfrqa)
@@ -58,9 +58,9 @@ def generate(job, offline=False, *, experiment=EXPERIMENT):
     model, task, seed, condition = (job[k] for k in ('model', 'task', 'seed', 'condition'))
     protocol['model']['id'] = model
     path = experiment / 'results/generation' / job['domain'] / model / condition / f"{task['task_id']}_{seed}"
-    manifest = dict(mode='live', protocol_sha256=digest((B3 / 'source/protocol.json').read_bytes()),
-                    workflow_sha256=digest((B3 / 'source/workflow.py').read_bytes()),
-                    review_tools_sha256=digest((B3 / 'source/review_tools.py').read_bytes()), **job)
+    manifest = dict(mode='live', protocol_sha256=digest((V3 / 'source/protocol.json').read_bytes()),
+                    workflow_sha256=digest((V3 / 'source/workflow.py').read_bytes()),
+                    review_tools_sha256=digest((V3 / 'source/review_tools.py').read_bytes()), **job)
     transport = None if offline else HTTPTransport(protocol['model']['base_url'],
                                                    os.environ[protocol['model']['api_key_env']])
     references = job['passages']

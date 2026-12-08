@@ -1,4 +1,4 @@
-"""Test whether switching the same-model statistical proxy to a cached GPT-2 XL changes B3 ranking."""
+"""Test whether switching the same-model statistical proxy to a cached GPT-2 XL changes V3 ranking."""
 import argparse
 import json
 import sys

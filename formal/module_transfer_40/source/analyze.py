@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from prepare import B3, D_ONLY, EXPANSION, TRANSFER, digest, read_json, atomic_json
+from prepare import V3, D_ONLY, EXPANSION, TRANSFER, digest, read_json, atomic_json
 from compare import CONDITIONS, DOMAINS, advantage, intervals, key
 from analysis import auc, cutoff
 
@@ -43,14 +43,14 @@ def calculate_cell(values, human, threshold, weights):
                 and all(x['ci95'][0] > 0 for x in effects))
 
 
-def archived_scores(name, b3, mage, baseline, sign, qwen):
+def archived_scores(name, v3, mage, baseline, sign, qwen):
     ai, humans = {}, defaultdict(dict)
     for row in baseline:
         if row['model'] == 'human':
             humans[row['domain'], row['split']][row['task_id']] = sign * row['scores'][name]
         else:
             ai[key(dict(row, condition='D'))] = sign * row['scores'][name]
-    for row in b3['rows']:
+    for row in v3['rows']:
         if row['label'] == 1 and row['split'] == 'test' and row['condition'] in ('P', 'R', 'M'):
             k = key(dict(row, domain='ASQA', model=qwen, condition='S' if row['condition'] == 'P'
                          else row['condition']))
@@ -104,9 +104,9 @@ def main():
     design = read_json(EXPANSION / 'data/design.json')
     previous = read_json(TRANSFER / 'results/comparison.json')
     d_only = read_json(D_ONLY / 'scores.json')['rows']
-    b3 = read_json(B3 / 'runs/test20_two_seeds/scores.json')
-    mage = read_json(B3 / 'analysis/mage_test20/scores.json')
-    assert mage['input_payload_sha256'] == b3['payload_sha256']
+    v3 = read_json(V3 / 'runs/test20_two_seeds/scores.json')
+    mage = read_json(V3 / 'analysis/mage_test20/scores.json')
+    assert mage['input_payload_sha256'] == v3['payload_sha256']
     generated, usage, quality = validate_generation(design)
     qwen = design['models'][0]
     cohorts = {'combined40': {d: design['original_ids'][d] + design['new_ids'][d] for d in DOMAINS},
@@ -118,7 +118,7 @@ def main():
     for name in args.detectors or previous['results']:
         old = previous['results'][name]
         sign = old['sign']
-        ai, humans = archived_scores(name, b3, mage, d_only, sign, qwen)
+        ai, humans = archived_scores(name, v3, mage, d_only, sign, qwen)
         seen = set()
         for row in read_json(EXPANSION / 'results/scores' / f'{name}.json')['rows']:
             k = key(row)

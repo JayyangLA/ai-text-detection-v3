@@ -1,4 +1,4 @@
-"""Native B3 scoring. Enabled detectors come only from config.json's registry."""
+"""Native V3 scoring. Enabled detectors come only from config.json's registry."""
 from __future__ import annotations
 import argparse
 import copy
@@ -104,7 +104,7 @@ def score_records(rows, config, tokenizer, backend_factory, *, seeds, cache_dir=
         finally:
             if backend is not None:
                 backend.close()
-    bundle = {'experiment_id': 'B3', 'mode': mode, 'signature': signature, 'registry': detectors,
+    bundle = {'experiment_id': 'v3', 'mode': mode, 'signature': signature, 'registry': detectors,
             'generation_rows_verified': generation_rows_verified,
             'evaluation_split': next(iter(evaluation_splits)), 'device': config['detection']['device'],
             'config_sha256': digest(config), 'code': code_hashes(), 'seeds': seeds, 'conditions': conditions(),
@@ -192,7 +192,7 @@ def main(argv=None):
         parser.error('Scoring disabled without --execute and an explicit live generation run')
     path = args.generation_run.resolve()
     if not path.is_relative_to((ROOT / 'runs').resolve()) or path == (ROOT / 'runs').resolve():
-        parser.error('Generation run must belong to Route B3/runs')
+        parser.error('Generation run must belong to AI Text Detection v3/runs')
     rows, seeds = load_generation_rows(path)
     config['detection']['device'] = args.device
     from native_backends import make_backend, load_view_tokenizer

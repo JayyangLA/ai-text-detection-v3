@@ -9,7 +9,7 @@ EXPANDED = CONTEXT.parent / 'module_transfer_40'
 TRANSFER = CONTEXT.parent / 'module_transfer'
 sys.path.insert(0, str(TRANSFER / 'source'))
 
-from generate import B3, atomic_json, digest, generate, read_json, read_jsonl, sanitized_passages
+from generate import V3, atomic_json, digest, generate, read_json, read_jsonl, sanitized_passages
 
 CONTRASTS = {
     'R_vs_S': {'off': ['R', 'S'], 'on': ['RM', 'SM'], 'background': 'M'},
@@ -21,12 +21,12 @@ def freeze():
     base = read_json(EXPANDED / 'data/design.json')
     model = base['models'][1]
     assert model == 'deepseek-v4-flash-0731'
-    assert digest((B3 / 'source/protocol.json').read_bytes()) == base['protocol_sha256']
+    assert digest((V3 / 'source/protocol.json').read_bytes()) == base['protocol_sha256']
     ids = base['original_ids']['ASQA'] + base['new_ids']['ASQA']
     assert len(set(ids)) == 40 and base['seeds'] == [1729, 2718]
-    questions = {r['task_id']: r['question'] for r in read_jsonl(B3 / 'data/tasks.jsonl')
+    questions = {r['task_id']: r['question'] for r in read_jsonl(V3 / 'data/tasks.jsonl')
                  if r['split'] == 'test' and r['task_id'] in ids}
-    passages = {r['task_id']: sanitized_passages(r['passages']) for r in read_jsonl(B3 / 'data/retrieval.jsonl')
+    passages = {r['task_id']: sanitized_passages(r['passages']) for r in read_jsonl(V3 / 'data/retrieval.jsonl')
                 if r['task_id'] in ids}
     assert set(questions) == set(passages) == set(ids) and all(len(x) == 3 for x in passages.values())
     assert all(passages[i] == base['asqa_retrieval'][i] for i in base['new_ids']['ASQA'])

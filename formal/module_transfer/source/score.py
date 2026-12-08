@@ -1,8 +1,8 @@
-"""Score new B3 single-module answers and verify archived score compatibility."""
+"""Score new V3 single-module answers and verify archived score compatibility."""
 import argparse
 import math
 
-from generate import B3, EXPERIMENT, read_json, atomic_json, digest
+from generate import V3, EXPERIMENT, read_json, atomic_json, digest
 from project import file_sha, load_config, registry
 from native_backends import load_view_tokenizer, make_backend, runtime
 
@@ -11,7 +11,7 @@ def mage_scores(config, texts, weights_sha):
     torch = runtime(config)
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-    path = B3.parent / 'shared_models/mage_0d82ca0'
+    path = V3.parent / 'shared_models/mage_0d82ca0'
     assert file_sha(path / 'pytorch_model.bin') == weights_sha
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(path, local_files_only=True)
@@ -34,8 +34,8 @@ def main(experiment=EXPERIMENT):
     specifications = registry(config)
     names = args.detectors or ['desklib', 'mage', 'superannotate', 'fast_gpt2', 'roberta', 'radar']
     assert set(names) <= (set(specifications) | {'mage'})
-    archive = read_json(B3 / 'runs/test20_two_seeds/scores.json')
-    mage = read_json(B3 / 'analysis/mage_test20/scores.json')
+    archive = read_json(V3 / 'runs/test20_two_seeds/scores.json')
+    mage = read_json(V3 / 'analysis/mage_test20/scores.json')
     assert mage['input_payload_sha256'] == archive['payload_sha256']
     recorded = next(row['views']['primary'] for row in archive['rows']
                     if row['split'] == 'test' and row['condition'] == 'D')
@@ -61,8 +61,8 @@ def main(experiment=EXPERIMENT):
         path = experiment / 'results/scores' / f'{name}.json'
         previous = read_json(path) if path.exists() else None
         if previous:
-            assert previous['config_sha256'] == file_sha(B3 / 'config.json')
-            assert previous['scorer_sha256'] == file_sha(B3 / 'source/native_backends.py')
+            assert previous['config_sha256'] == file_sha(V3 / 'config.json')
+            assert previous['scorer_sha256'] == file_sha(V3 / 'source/native_backends.py')
         known = {row['primary_text']: row['score'] for row in previous['rows']} if previous else {}
         missing = [anchor] + [t for t in texts if t != anchor and t not in known]
         if name == 'mage':
@@ -76,8 +76,8 @@ def main(experiment=EXPERIMENT):
         assert abs(scored[anchor] - anchor_scores[name]) < 1e-5, (name, scored[anchor], anchor_scores[name])
         known.update(scored)
         assert all(math.isfinite(v) for v in known.values())
-        atomic_json(path, dict(detector=name, config_sha256=file_sha(B3 / 'config.json'),
-                               scorer_sha256=file_sha(B3 / 'source/native_backends.py'),
+        atomic_json(path, dict(detector=name, config_sha256=file_sha(V3 / 'config.json'),
+                               scorer_sha256=file_sha(V3 / 'source/native_backends.py'),
                                archived_anchor=anchor_scores[name], reproduced_anchor=scored[anchor],
                                rows=[dict(row, score=known[row['primary_text']]) for row in rows]))
         print(name, len(rows), 'scored', flush=True)

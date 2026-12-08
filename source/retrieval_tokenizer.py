@@ -1,4 +1,4 @@
-"""Historical tokenizer used by the B3 BM25 retrieval snapshots."""
+"""Historical tokenizer used by the V3 BM25 retrieval snapshots."""
 import re
 
 

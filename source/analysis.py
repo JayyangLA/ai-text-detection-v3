@@ -56,7 +56,7 @@ def freeze_rules(bundle, config):
                 sign = direction(spec, rule_name)
                 cal = [sign * value for value in calibration]
                 computed = cutoff(cal, config['analysis']['target_fpr'])
-                chosen, origin = computed, 'B3 independent humans only; rank ceil((n+1)*(1-alpha))'
+                chosen, origin = computed, 'V3 independent humans only; rank ceil((n+1)*(1-alpha))'
                 if (view == 'primary' and config['analysis'].get('reuse_primary_b21_cutoffs', True)
                         and name in reference and rule_name in reference[name]):
                     chosen = reference[name][rule_name]
@@ -213,14 +213,14 @@ def analyze_bundle(bundle, config, *, evaluation_split=None):
                                          'per_seed': {str(seed): metric_values(h, {name: [a[name][index]] for name in names}, threshold, names)
                                                       for index, seed in enumerate(seeds)},
                                          'mean_over_seeds': observed, 'contrasts': intervals})
-    return {'experiment_id': 'B3', 'mode': bundle['mode'], 'score_signature': bundle['signature'],
+    return {'experiment_id': 'v3', 'mode': bundle['mode'], 'score_signature': bundle['signature'],
             'detectors': list(registry(config)), 'conditions': names, 'seeds': seeds,
             'primary_direction_rule': config['analysis']['primary_direction_rule'], 'primary_view': config['analysis']['primary_view'],
             'generation_coverage': coverage, 'final_output_truncation_by_condition': truncation,
             'frozen_rules': rules, 'comparisons': comparisons, 'exclusions': exclusions,
             'bootstrap_unit': 'question: all eight conditions and seeds retained; fixed cutoffs; primary humans independently resampled; matched humans paired',
             'bootstrap_replicates': config['analysis']['bootstrap_replicates'],
-            'interpretation': ['FNR = 1 - TPR; not independent evidence.', 'Directions are fixed; no B3 development/test sign selection.',
+            'interpretation': ['FNR = 1 - TPR; not independent evidence.', 'Directions are fixed; no V3 development/test sign selection.',
                                'B2.1-compatible direction is a separate operating rule, not an extra detector.',
                                'Percentile intervals are exploratory and uncorrected for multiple comparisons.',
                                'Calibration thresholds stay fixed during bootstrap.', 'Matched thresholds do not guarantee 5% test FPR after varying-length prefix selection.']}
@@ -235,7 +235,7 @@ def main(argv=None):
         parser.error('Analysis disabled without --execute and an explicit score artifact')
     path = args.scores.resolve()
     if not path.is_relative_to((ROOT / 'runs').resolve()):
-        parser.error('Score artifact must belong to Route B3/runs')
+        parser.error('Score artifact must belong to AI Text Detection v3/runs')
     config, bundle = load_config(), read_json(path)
     config['detection']['device'] = bundle['device']
     if bundle['mode'] != 'live':

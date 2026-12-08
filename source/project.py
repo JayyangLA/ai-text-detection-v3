@@ -1,4 +1,4 @@
-"""Route B3 paths and its single detector registry; no ML imports."""
+"""AI Text Detection v3 paths and its single detector registry; no ML imports."""
 from __future__ import annotations
 import copy
 import hashlib

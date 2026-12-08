@@ -39,6 +39,6 @@ for name,report in ref.items():
             lo,hi=np.percentile(x[indices].mean(axis=1)*100,[2.5,97.5])
             rows.append(dict(detector=name,metric=metric,contrast=a if not z else a+'-'+z,estimate_pp=x.mean()*100,lower95_pp=lo,upper95_pp=hi))
         print(name,metric,' '.join(f"{r['contrast']} {r['estimate_pp']:.2f} [{r['lower95_pp']:.2f},{r['upper95_pp']:.2f}]" for r in rows[-6:]))
-with (out/'b3_module_effects_primary.tsv').open('w',encoding='utf-8-sig',newline='') as f:
+with (out/'v3_module_effects_primary.tsv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0]),dialect='excel-tab'); w.writeheader();w.writerows(rows)
 

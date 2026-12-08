@@ -61,7 +61,7 @@ def main():
     generation_qc = f'{stop_count}/360 份终稿的结束原因为 stop。'
     if invalid:
         generation_qc += '、'.join(invalid) + '。按冻结流程处理原始输出，相关终稿计入主分析。'
-    sections = ['# B3 单模块迁移实验', conclusion,
+    sections = ['# V3 单模块迁移实验', conclusion,
                 f'每格 20 题 × seed 1729、2718，每个条件 40 份终稿。四格复用 280 份，新增 360 份，'
                 f'共 {attempts} 次生成请求。S 为显式 Plan→Write，R 为 BM25 top‑3 后写作，M 为在同题、'
                 '同模型、同 seed 的 D 全文上做一次审阅和修订。'

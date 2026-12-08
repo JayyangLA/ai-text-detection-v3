@@ -1,10 +1,10 @@
-# Route B3 原生五检测器整合说明
+# AI Text Detection v3 原生五检测器整合说明
 
 2026-11-15；状态为代码整合和离线核验，未运行生成或检测实验。
 
 ## 生成流程
 
-B3 的执行器统一处理八组提示、共享提纲与初稿、审阅校验、阶段日志和失败传播。生成流程读取仓库内的 [工作流实现](../source/workflow.py)、[审阅校验](../source/review_tools.py)和[冻结输入](../data/)。
+v3 的执行器统一处理八组提示、共享提纲与初稿、审阅校验、阶段日志和失败传播。生成流程读取仓库内的 [工作流实现](../source/workflow.py)、[审阅校验](../source/review_tools.py)和[冻结输入](../data/)。
 
 `source/protocol.json`保存八组生成协议，根`config.json`统一注册五个检测器和分析规则。`source/detectors.py`与`source/analysis.py`均从同一个registry读取启用项。新增RADAR/SuperAnnotate为本地后端，与其他三者走同一评分、缓存、结果与配对分析管线。
 
@@ -40,7 +40,7 @@ ZIP包含代码、约1.2MB原始任务/检索快照、官方源码快照、配�
 - verification/native_detectors_report.json：五个原生评分/分析的合成输入检查，禁止ML库导入与网络。
 - verification/package_verification.json：ZIP逐文件哈希与原始文件未改核对。
 
-当前未验证真实模型前向的数值一致性或模型服务连通性，未实际选题或启动生成/检测。模拟数据明确标记offline_simulation，不能作为B3实验结果。
+当前未验证真实模型前向的数值一致性或模型服务连通性，未实际选题或启动生成/检测。模拟数据明确标记offline_simulation，不能作为v3实验结果。
 
 
 运行摘要按清单列出每题及每个 seed 的完成状态。评分前核对最终正文、SHA-256 与对应 Writer/Revision 的终态记录。分析保留各视图排除的全部计划题，并按八组报告最终生成截断数和截断率。

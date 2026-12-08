@@ -1,4 +1,4 @@
-# B3 五题开发运行清单与预算
+# v3 五题开发运行清单与预算
 
 2026-11-19 准备。配套 [manifest.json](manifest.json) 可供现有生成入口读取。本次仅用离线响应核对流程，账单支出为 0 元。
 
@@ -14,7 +14,7 @@ ASQA 固定任务快照含 20 道 dev 题。仅按 split 与 task_id 抽取，�
 | 7063062895769032537 | When does the next episode of the next step come out? |
 | 5428573134960989135 | Who developed a useful staining method to identify bacteria? |
 
-在 B3 根目录使用以下 Python 代码可重现顺序。清单同时保存任务、检索和协议文件的 SHA-256。
+在 v3 根目录使用以下 Python 代码可重现顺序。清单同时保存任务、检索和协议文件的 SHA-256。
 
 ```python
 import hashlib
@@ -24,7 +24,7 @@ from pathlib import Path
 tasks = [json.loads(line) for line in Path("data/tasks.jsonl").read_text("utf-8").splitlines()]
 ids = [row["task_id"] for row in tasks if row["split"] == "dev"]
 def rank(task_id):
-    text = f"B3-dev5|20261119|{task_id}"
+    text = f"v3-dev5|20261119|{task_id}"
     return hashlib.sha256(text.encode("utf-8")).digest(), task_id
 
 print(sorted(ids, key=rank)[:5])
@@ -51,7 +51,7 @@ print(sorted(ids, key=rank)[:5])
 | 70 次顺利完成，输出按角色上限 | 41,110 | 24,320 | 0.3741 元 |
 | 77 次尝试，每次输入预算放宽到 4,000 | 308,000 | 27,904 | 0.9508 元 |
 
-第一行输入来自这五题及实际检索片段、B3 提示模板和离线 SimulatedTransport 的模拟提纲、初稿与反馈。用 route_b/models/qwen/tokenizer.json 对带 ChatML 角色标记的消息估算，最长单次 913 tokens。真实生成内容、服务端分词和消息封装会改变输入数。第二行是压力情景，4,000 为估算假设，执行器只限制尝试数和输出预留。7 元余额覆盖本次开发批次有充足余量。
+第一行输入来自这五题及实际检索片段、v3 提示模板和离线 SimulatedTransport 的模拟提纲、初稿与反馈。用 route_b/models/qwen/tokenizer.json 对带 ChatML 角色标记的消息估算，最长单次 913 tokens。真实生成内容、服务端分词和消息封装会改变输入数。第二行是压力情景，4,000 为估算假设，执行器只限制尝试数和输出预留。7 元余额覆盖本次开发批次有充足余量。
 
 ## 提纲进入初稿与修订后保留的核查
 

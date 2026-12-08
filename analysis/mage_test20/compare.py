@@ -1,4 +1,4 @@
-"""Compare MAGE with B3's five published operating rules on identical archived views."""
+"""Compare MAGE with V3's five published operating rules on identical archived views."""
 from collections import Counter
 import math
 from score_mage import OUT, RUN, read_json, atomic_json
@@ -71,7 +71,7 @@ def main():
                          ['| '+' | '.join(map(str,r))+' |' for r in rows])
     def pct(a,n):
         return f'{100*a/n:.2f}%'
-    doc=['# B3 正式答案：MAGE 与原五个检测器',
+    doc=['# V3 正式答案：MAGE 与原五个检测器',
          '固定 20 题、两个 seed、八组共 320 个条件输出。MAGE 对已归档的观测正文做新增本地推理；原五个检测器逐行复用正式分数，八组 TPR、AUROC 及测试人答误报率均与原 metrics.json 核对。',
          'MAGE 使用作者发布的 yaful/MAGE Longformer（权重版本 0d82ca0fdf6ebef5babb813cc11bd8eb2552c846），取 softmax 第 0 类作为 AI 分数。原五者采用 B2.1 冻结方向，Fast-GPT2、RoBERTa 反向。每个检测器独立使用 100 份校准人答；取升序第 96 个分数，严格大于阈值报警。测试人答独立计算误报。该操作点的目标 FPR 为 5%。[作者权重](https://huggingface.co/yaful/MAGE) · [标签定义](https://github.com/yafuly/MAGE)',
          '每格为「AI 检出率 / AUROC」，每组 40 份 AI 答案。D 直接写作，P 先规划，R 用检索，M 做一轮审阅修订。AUROC 以两 seed 分别计算后等权平均。']
@@ -83,7 +83,7 @@ def main():
           table(['检测器','主视图 AUROC','等长 AUROC','主视图误报/20','等长误报/20'],[
               [NAMES[k],f"{results['primary'][k]['same20_auroc']:.3f}",f"{results['matched'][k]['same20_auroc']:.3f}",
                results['primary'][k]['same20_fp'],results['matched'][k]['same20_fp']] for k in NAMES]),
-          '同题等长沿用 B3 的校准方式：校准人答仍使用各自的主前缀。等长前缀会同时改变可见长度和后半段信息；等长测试集的实际误报率可偏离 5%。',
+          '同题等长沿用 V3 的校准方式：校准人答仍使用各自的主前缀。等长前缀会同时改变可见长度和后半段信息；等长测试集的实际误报率可偏离 5%。',
           '[逐样本 MAGE 分数、两类 logits 与输入哈希](scores.json) · [六检测器数值表及阈值](comparison.json) · [推理脚本](score_mage.py) · [统计脚本](compare.py)']
     (OUT/'REPORT_ZH.md').write_text('\n\n'.join(doc)+'\n','utf8')
     for v in results: print(v,results[v]['mage'],flush=True)

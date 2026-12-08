@@ -1,4 +1,4 @@
-"""Verify B3 labels and reconstruct the operating points, input views and length diagnostics."""
+"""Verify V3 labels and reconstruct the operating points, input views and length diagnostics."""
 import argparse
 import hashlib
 import json
