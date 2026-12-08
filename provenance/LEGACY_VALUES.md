@@ -8,7 +8,6 @@
 | [analysis/detector_audit_20261119/xsum_control.py](../analysis/detector_audit_20261119/xsum_control.py) | XSum 对照按固定前缀与记录编号的哈希排序，用同一前缀才能复选样本。 |
 | [config.json](../config.json) | 评分配置的原始文件哈希由模块评分归档核对，解析后的配置摘要也由旧评分包核对。 |
 | [deliverables/EXAMPLE_STAGE_IO.json](../deliverables/EXAMPLE_STAGE_IO.json) | 静态接口示例的协议版本指向实际归档协议。展示用的版本名称已更新。 |
-| [deliverables/PACKAGE_CONTENTS.json](../deliverables/PACKAGE_CONTENTS.json) | GitHub 上的初始代码包清单，记录原包内路径及内容字节哈希。本地清单随 v3 包重新生成。 |
 | [development/dev5/manifest.json](../development/dev5/manifest.json) | 开发样本的抽样前缀记录。 |
 | [formal/module_transfer_40/data/design.json](../formal/module_transfer_40/data/design.json) | 40 题扩展的冻结设计及哈希前缀，设计摘要由现有结果核对。 |
 | [formal/module_transfer_40/source/prepare.py](../formal/module_transfer_40/source/prepare.py) | 按原前缀重排两域样本，逐项校验冻结题单。前缀是 SHA-256 的输入。 |
@@ -26,7 +25,6 @@
 | [verification/generation/smoke_runs/c8dd00ef91d711f951f1046221c06c3bd6ff7eeef73b6bd2bef8eaee16b90136/manifest.json](../verification/generation/smoke_runs/c8dd00ef91d711f951f1046221c06c3bd6ff7eeef73b6bd2bef8eaee16b90136/manifest.json) | 模拟运行的协议副本、当时的路径和源码校验记录。 |
 | [verification/native_console.log](../verification/native_console.log) | 原离线核验的标准输出记录。 |
 | [verification/native_detectors_report.json](../verification/native_detectors_report.json) | 原离线核验当时生成的报告，保留运行记录。 |
-| [verification/package_verification.json](../verification/package_verification.json) | GitHub 上的初始代码包核验，记录当时的文件名与 SHA-256。本地已为 v3 代码包生成对应核验。 |
 
 v31 直接从同级 v3 目录读取。v31 的 results/audit/question_audit.json 记录了当时的答案路径。配对校验比对路径在 v3 项目内的相对部分，并校验证据、请求和得分的哈希。
 
