@@ -1,6 +1,6 @@
 # AI Text Detection v3 · 文本检测实验
 
-AI Text Detection v3 原名 Route B3，用六个检测器比较四种写作流程、两个生成器和两个数据集。固定数据集和写作流程后，从 Qwen 换成 DeepSeek，直接写作、检索后写作和审阅后改写的 AUROC 点估计在两个数据集上都下降。先规划再写的 12 个组合中有 11 个下降。
+AI Text Detection v3 用六个检测器比较四种写作流程、两个生成器和两个数据集。固定数据集和写作流程后，从 Qwen 换成 DeepSeek，直接写作、检索后写作和审阅后改写的 AUROC 点估计在两个数据集上都下降。先规划再写的 12 个组合中有 11 个下降。
 
 ## 实验设计
 
@@ -9,7 +9,7 @@ AI Text Detection v3 原名 Route B3，用六个检测器比较四种写作流�
 - **D 直接写作**。根据问题直接写答案，作为加模块时的基线。
 - **R 检索后写作**。在问题后附上固定的检索片段，再写答案。
 - **M 审阅后改写**。审阅同题、同 seed 的 D 初稿，然后改写一轮。
-- **S 先规划再写**。先生成提纲，再按提纲写答案。[B3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
+- **S 先规划再写**。先生成提纲，再按提纲写答案。[v3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
 
 六个检测器是 Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR 和 MAGE。主分析用每份答案开头的至多 128 个 GPT-2 token 评分。
 
@@ -45,7 +45,7 @@ AI Text Detection v3 原名 Route B3，用六个检测器比较四种写作流�
 
 - **直接写作时换生成器，12 个组合的 AUROC 点估计都下降。** 其中 11 个的区间支持 AUROC 下降，7 个的区间支持漏检率升高。12 个组合中，换生成器的 AUROC 降幅点估计都大于加任一模块。对两个变化量直接作差后，Desklib 和 Fast-GPT2 在两个数据集上的区间都支持换生成器比加任一模块对两项指标的影响更大。LFRQA 上的 MAGE 也符合这一判据。
 - **在 ASQA 上，Desklib 的区间支持 R 比 S 更难检出。** 两个生成器都得到这个结果，LFRQA 的两个对应区间都包含零。R 和 M 的比较随检测器和指标变化。在 Qwen 的四十题比较里，Fast-GPT2 在 LFRQA 上的 AUROC 和 FNR 区间都支持 R 比 M 更难检出。[四格模块结果](formal/module_transfer_40/deliverables/REPORT_ZH.md)
-- **Qwen 直接写作从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、漏检率下降，SuperAnnotate 两项的方向相反。** SuperAnnotate 用各域阈值时，漏检率上升 91.25 个百分点。统一用 ASQA 阈值时，上升 37.50 个百分点，LFRQA 测试人类答案的误报率由 2% 升到 14%。原 20 题的 MAGE 对照中，换模型和换数据集谁对 AUROC 的影响更大，排序随主前缀与等长视图改变，幅度差区间都包含零。[B3 跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
+- **Qwen 直接写作从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、漏检率下降，SuperAnnotate 两项的方向相反。** SuperAnnotate 用各域阈值时，漏检率上升 91.25 个百分点。统一用 ASQA 阈值时，上升 37.50 个百分点，LFRQA 测试人类答案的误报率由 2% 升到 14%。原 20 题的 MAGE 对照中，换模型和换数据集谁对 AUROC 的影响更大，排序随主前缀与等长视图改变，幅度差区间都包含零。[v3 跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
 
 ### 两个生成器分别加 R、M、S
 
