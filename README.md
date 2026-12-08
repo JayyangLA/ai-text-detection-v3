@@ -1,32 +1,42 @@
 # AI Text Detection v3 · 文本检测实验
 
-AI Text Detection v3 用六个检测器比较四种写作流程、两个生成器和两个数据集。固定数据集和写作流程后，从 Qwen 换成 DeepSeek，直接写作、检索后写作和审阅后改写的 AUROC 点估计在两个数据集上都下降。先规划再写的 12 个组合中有 11 个下降。
+**改变生成条件后，检测表现会怎么变？** 固定数据集和写作流程，从 Qwen 换到 DeepSeek，48 个比较中有 47 个的 AUROC 点估计下降。单独加检索、审阅或规划时，变化方向和幅度更依赖检测器、生成器和数据集。
 
 ## 实验设计
 
-两个数据集是 ASQA 和 LFRQA 技术域，两个生成器是 Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）和 DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。每个数据集选 40 道题，每题用 seed 1729 和 2718 生成。每个数据集、生成器和写作流程的组合有 80 份答案。 [四格正式实验](formal/module_transfer_40/README.md)
+**怎样让这些改动可比？** 先用两个数据集和两个生成器组成四格，每格都用同题、同 seed 的直接写作 D 作为组件对照。
 
-- **D 直接写作**。根据问题直接写答案，作为加模块时的基线。
-- **R 检索后写作**。在问题后附上固定的检索片段，再写答案。
-- **M 审阅后改写**。审阅同题、同 seed 的 D 初稿，然后改写一轮。
-- **S 先规划再写**。先生成提纲，再按提纲写答案。[v3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
+两个数据集是 ASQA 和 LFRQA 技术域，两个生成器是 Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）和 DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。每个数据集选 40 道题，每题用 seed 1729 和 2718 生成。每格每种流程有 80 份答案。 [四格正式实验](formal/module_transfer_40/README.md)
+
+- **D 直接写作。** 根据问题直接写答案。
+- **R 检索后写作。** 在问题后附上固定的检索片段，再写答案。
+- **M 审阅后改写。** 审阅同题、同 seed 的 D 初稿，然后改写一轮。
+- **S 先规划再写。** 先生成提纲，再按提纲写答案。 [v3 的八组实验](runs/test20_two_seeds/REPORT_ZH.md)
 
 六个检测器是 Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR 和 MAGE。主分析用每份答案开头的至多 128 个 GPT-2 token 评分。
 
 ## 分析方法
 
-1. **AUROC 和漏检率。** AUROC 衡量检测分数能否区分生成答案和人类答案，每个数据集用 100 份测试人类答案作参照。FNR 是生成答案被判成人类文本的比例。每个检测器另用该数据集的 100 份校准人类答案定阈值，同一数据集内的两个生成器和四种流程共用该阈值。
-2. **三类比较。** 加 R、M 或 S 时，在同一数据集和同一生成器内与 D 比较。换生成器时固定数据集和流程，比 Qwen 和 DeepSeek。换数据集时固定生成器和流程，比 ASQA 和 LFRQA。跨数据集的 FNR 主结果各用各域的阈值，再用同一个 ASQA 阈值复算。
-3. **用百分点表示变化。** AUROC 降幅是基线减改动后，FNR 增幅是改动后减基线。比较两项改动的幅度，或比较同一改动在两个生成器上的幅度时，对两个变化量作差，再计算差值的区间。
-4. **按题重抽。** 做 10,000 次 bootstrap。同题的两个 seed、两个生成器、各流程和对应人类答案一起抽，其余测试人类答案另抽。两个数据集分别抽题。逐项报告 95% 百分位区间，未作多重比较校正。
+**怎样判断检测变弱了？** AUROC 衡量人类答案和 AI 答案的区分能力，FNR 衡量冻结阈值下的漏检率。两项分别报告，用按题配对的区间判断点估计的方向是否得到支持。
+
+1. **测试和校准。** 每个数据集用 100 份测试人类答案作评价参照，另用 100 份校准人类答案给各检测器定阈值。同一数据集内两个生成器和四种流程共用该阈值。跨数据集的 FNR 主结果用各域阈值，再用同一个 ASQA 阈值复算。
+2. **每次只改动一个实验因素。** 看组件效果时固定数据集和生成器，在本格比较 R−D、M−D、S−D。看生成器效果时固定数据集和工作流，在 D、R、M、S 内分别比较两个生成器。换数据集时固定生成器和工作流。
+3. **点估计和区间。** 用百分点报告变化。比较两项改动的幅度，或比较同一组件在两个生成器上的效果时，直接对两个变化量作差。按题做 10,000 次 bootstrap，同题的两个 seed、两个生成器、各流程和对应人类答案一起抽，其余测试人类答案另抽。两个数据集分别抽题。95% 百分位区间逐项计算，未作多重比较校正。
 
 ## 结果
 
-前两张表每格是 **AUROC 降幅 / FNR 增幅**，单位是百分点。左边为正，表示检测分数更难区分两类答案。右边为正，表示漏检更多。两项的区间下限都高于零时加粗。第三张表只列 AUROC 降幅。
+**变化有多大，换一种设置还能看到吗？** 先比较五种改动的幅度，再用四格检验单组件效果，最后看换生成器的结果是否跨工作流成立。
+
+前两张表每格为 **AUROC 降幅 / FNR 增幅**，单位是百分点。左边为正表示区分能力下降，右边为正表示漏检增多。两项的区间下限都高于零时加粗。第三张表只列 AUROC 降幅。
 
 ### 五种改动与 Qwen 直接写作的比较
 
-同域固定 Qwen 加 R、M 或 S。换生成器固定 D，从 Qwen 换到 DeepSeek。换数据集固定 Qwen 和 D，从 ASQA 换到 LFRQA，两域沿用各自阈值。
+**从 Qwen 的 D 出发，哪种改动更容易拉低检测表现？** 换成 DeepSeek 直接写作时，12 个「检测器 × 数据集」组合的 AUROC 点估计都下降，降幅都大于同组合下单独加任一组件的降幅点估计。换数据集后的变化方向因检测器而异。
+
+- **换生成器。** 11 个组合的区间支持 AUROC 下降，7 个支持 FNR 上升。直接比较改动幅度后，Desklib 和 Fast-GPT2 在两个数据集上的区间都支持换生成器带来的 AUROC 降幅和 FNR 增幅大于加任一组件。LFRQA 上的 MAGE 也符合该判据。
+- **换数据集。** 固定 Qwen 和 D，从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、FNR 下降，SuperAnnotate 两项方向相反。SuperAnnotate 的 FNR 用各域阈值时上升 91.25 个百分点，统一用 ASQA 阈值时上升 37.50 个百分点，此时 LFRQA 测试人类答案的误报率由 2% 升到 14%。原 20 题的 MAGE 对照中，换模型和换数据集谁对 AUROC 的影响更大，排序随主前缀与等长视图改变，幅度之差的区间均包含零。 [v3 跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
+
+表中加 R、M、S 时固定数据集和 Qwen。换生成器时固定数据集和 D。换数据集列以 ASQA 为起点，两域各用自己的阈值。
 
 | 检测器 | 基线数据集 | 加 R | 加 M | 加 S | 换生成器 | 换数据集 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,27 +53,24 @@ AI Text Detection v3 用六个检测器比较四种写作流程、两个生成�
 | MAGE | ASQA | **+17.16 / +28.75** | +5.72 / +7.50 | +6.42 / +10.00 | **+22.89 / +31.25** | +12.05 / +12.50 |
 | MAGE | LFRQA | +6.59 / +8.75 | +4.18 / −1.25 | +2.01 / +2.50 | **+23.07 / +27.50** | — |
 
-- **直接写作时换生成器，12 个组合的 AUROC 点估计都下降。** 其中 11 个的区间支持 AUROC 下降，7 个的区间支持漏检率升高。12 个组合中，换生成器的 AUROC 降幅点估计都大于加任一模块。对两个变化量直接作差后，Desklib 和 Fast-GPT2 在两个数据集上的区间都支持换生成器比加任一模块对两项指标的影响更大。LFRQA 上的 MAGE 也符合这一判据。
-- **在 ASQA 上，Desklib 的区间支持 R 比 S 更难检出。** 两个生成器都得到这个结果，LFRQA 的两个对应区间都包含零。R 和 M 的比较随检测器和指标变化。在 Qwen 的四十题比较里，Fast-GPT2 在 LFRQA 上的 AUROC 和 FNR 区间都支持 R 比 M 更难检出。[四格模块结果](formal/module_transfer_40/deliverables/REPORT_ZH.md)
-- **Qwen 直接写作从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、漏检率下降，SuperAnnotate 两项的方向相反。** SuperAnnotate 用各域阈值时，漏检率上升 91.25 个百分点。统一用 ASQA 阈值时，上升 37.50 个百分点，LFRQA 测试人类答案的误报率由 2% 升到 14%。原 20 题的 MAGE 对照中，换模型和换数据集谁对 AUROC 的影响更大，排序随主前缀与等长视图改变，幅度差区间都包含零。[v3 跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
-
 ### 两个生成器分别加 R、M、S
 
-每一列都和同一个生成器、同一个数据集下的直接写作比较。
+**同一个组件加在四种组合里，检测变化的方向一致吗？** M 的 AUROC 变化方向最一致。六个检测器各自在四格都同向，其中 Fast-GPT2 和 RoBERTa 上升，其余四个下降。Fast-GPT2 的 AUROC 在四格都升、FNR 都降，SuperAnnotate 的 AUROC 在四格都降，这些逐项区间均排除零。
+
+- **R 检索。** Desklib 和 MAGE 在四格的 AUROC 点估计都下降、FNR 点估计都上升，部分区间包含零。Qwen 在 ASQA 加 R 时，有三个检测器的区间同时支持 AUROC 下降和 FNR 上升。DeepSeek 在两个数据集上加 R 时，达到这项判据的检测器数都为零。
+- **S 规划。** 只有 Fast-GPT2 的两项指标在四格都同向，AUROC 点估计都升、FNR 点估计都降，两项各有两格的区间排除零。在 LFRQA 上，分别从各自的 D 加 S，DeepSeek 的 AUROC 降幅比 Qwen 多 11.49 个百分点（Desklib）和 15.66 个百分点（MAGE）。两项差值的区间都高于零，而两个检测器的 FNR 增幅之差的区间都包含零。RoBERTa 的 AUROC 降幅少 4.69 个百分点，FNR 增幅少 25.00 个百分点，两项差值的区间都低于零。
+- **DeepSeek 上达到双指标判据的组合。** ASQA 的 Desklib 加 M，以及 LFRQA 的 Desklib 和 MAGE 加 S，区间同时支持 AUROC 下降和 FNR 上升。
+- **组件之间的对照。** ASQA 上，Desklib 的区间支持 R 比 S 更难检出，两个生成器都得到这个结果。LFRQA 上的两个对应区间均包含零。R 和 M 的相对影响随检测器和指标变化，例如 Qwen 在 LFRQA 上，Fast-GPT2 的 AUROC 和 FNR 区间都支持 R 比 M 更难检出。 [四格模块结果](formal/module_transfer_40/deliverables/REPORT_ZH.md)
 
 #### 四格 AUROC 和 FNR
 
-![AUROC 四格对照。每格显示六个检测器在 R−D、M−D、S−D 下的 AUROC 变化和 95% 置信区间。](deliverables/figures/single-module-auroc.svg)
+**四格图该怎么读？** 每格固定一个数据集和一个生成器，点和横线分别表示 R−D、M−D、S−D 的点估计和逐项 95% 置信区间。每张图四格共用横轴尺度，两项指标都按「组件组减同格 D」计算。横轴左侧表示下降，右侧表示上升。 RADAR 在 LFRQA 两格、SuperAnnotate 在 LFRQA × DeepSeek，D、R、M、S 都漏检 80/80，所以对应的 FNR 变化为零。
 
-**M 的 AUROC 变化方向最一致。** 六个检测器各自在四格都同向，Fast-GPT2 和 RoBERTa 上升，其余四个下降。Fast-GPT2 上升、SuperAnnotate 下降的四格区间均排除 0。S 只有 Fast-GPT2 的点估计在四格都表现为 AUROC 上升、FNR 下降，两项各有两格的区间排除 0。
+![AUROC 四格对照。每格显示六个检测器在 R−D、M−D、S−D 下的 AUROC 变化和 95% 置信区间。](deliverables/figures/single-module-auroc.svg)
 
 ![FNR 四格对照。每格显示六个检测器在 R−D、M−D、S−D 下的漏检率变化和 95% 置信区间。](deliverables/figures/single-module-fnr.svg)
 
-**Desklib 和 MAGE 加 R 后，四格的 AUROC 点估计均下降，FNR 点估计均上升。** 部分区间包含 0。M 对 Fast-GPT2 的 FNR 在四格都下降，区间均排除 0。RADAR 在 LFRQA 两格、SuperAnnotate 在 LFRQA × DeepSeek，D、R、M、S 都漏检 80/80，所以对应的 ΔFNR 为 0。
-
-两图都用「组件组减同格 D」，单位为百分点。左侧表示下降，右侧表示上升。每张图的四格共用一条横轴尺度，横线为按题配对 bootstrap 的逐项 95% 置信区间。 [点估计与区间](formal/module_transfer_40/results/factor_effects.json)
-
-下方数值表按 AUROC 降幅（D 减组件组）和 FNR 增幅（组件组减 D）记号列值。
+下表的 AUROC 用**降幅**（D 减组件组）记号，与 AUROC 图的正负号相反。 [点估计与区间](formal/module_transfer_40/results/factor_effects.json)
 
 | 检测器 | 数据集 | R · Qwen | R · DeepSeek | M · Qwen | M · DeepSeek | S · Qwen | S · DeepSeek |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -80,20 +87,22 @@ AI Text Detection v3 用六个检测器比较四种写作流程、两个生成�
 | MAGE | ASQA | **+17.16 / +28.75** | +5.37 / +7.50 | +5.72 / +7.50 | +10.51 / +5.00 | +6.42 / +10.00 | −2.14 / −2.50 |
 | MAGE | LFRQA | +6.59 / +8.75 | +15.53 / +2.50 | +4.18 / −1.25 | +14.62 / +3.75 | +2.01 / +2.50 | **+17.67 / +5.00** |
 
-- **Qwen 在 ASQA 加检索后，有三个检测器的区间同时支持 AUROC 下降和漏检率上升。** DeepSeek 加检索后，两个数据集上达到这项判据的检测器数都为零。DeepSeek 达到判据的组合是 ASQA 的 Desklib 加审阅，以及 LFRQA 的 Desklib 和 MAGE 加规划。
-- **在 LFRQA 上，同样加规划，DeepSeek 相比 Qwen 让 Desklib 和 MAGE 的 AUROC 分别多降 11.49 和 15.66 个百分点。** 两个差值的区间都高于零，漏检率增幅之差的区间都包含零。RoBERTa 的方向相反，换成 DeepSeek 后，加规划的 AUROC 降幅少 4.69 个百分点，漏检率增幅少 25.00 个百分点，两个差值的区间都低于零。
-
 ### 固定工作流后从 Qwen 换到 DeepSeek
+
+**换生成器导致的 AUROC 下降，在 D 之外还成立吗？** 固定数据集和流程后，D、R、M、S 中显示 AUROC 下降的点估计分别为 **12/12、12/12、12/12、11/12**。FNR 上升的组合更少。
+
+- **AUROC。** 按 D、R、M、S 排列，95% 区间支持下降的组合数分别为 11、9、10、9。Desklib、SuperAnnotate 和 MAGE 各有八个比较，区间均支持下降。唯一上升的点估计来自 ASQA × S 的 RoBERTa，AUROC 上升 1.99 个百分点，升幅区间为 [−5.64, +10.36]。
+- **FNR。** 按相同顺序，FNR 上升的点估计分别为 10、9、10、10 个，95% 区间支持上升的分别为 7、7、6、7 个。
+
+在 LFRQA 上用 Desklib 评价时，先算各模型「加 S 相对 D」的变化，DeepSeek 加 S 的 AUROC 降幅比 Qwen 多 **11.49 个百分点**。两边都固定为 S，直接比较「DeepSeek 与 Qwen」时，DeepSeek 的 AUROC 低 **39.57 个百分点**。前一个数是两个组件效果之差，后一个数是在同一工作流上切换生成器的效果。
+
+下面两图按工作流分面，圆点表示 ASQA，方点表示 LFRQA，横线为按题配对得到的逐项 95% 置信区间。AUROC 图和表均用 Qwen 减 DeepSeek，正值表示区分能力下降。FNR 图用 DeepSeek 减 Qwen，正值表示漏检增多。同一数据集内两模型使用同一个冻结阈值。 [归档点估计与区间](formal/module_transfer_40/results/factor_effects.json)
 
 ![固定 D、R、M、S 时，从 Qwen 换到 DeepSeek 的 AUROC 降幅。四个面板分别显示 ASQA 和 LFRQA 上六个检测器的点估计和 95% 置信区间。](deliverables/figures/generator-switch-auroc.svg)
 
-图中多数点落在零线右侧，表示换成 DeepSeek 后 AUROC 下降。每个面板固定一种写作流程，圆点表示 ASQA，方点表示 LFRQA，横线表示按题配对重抽得到的 95% 置信区间。同题的两个 seed 一起抽。横轴沿用下表的方向，用 Qwen 的 AUROC 减 DeepSeek 的 AUROC，单位是百分点。 [归档点估计与区间](formal/module_transfer_40/results/factor_effects.json)
-
 ![固定 D、R、M、S 时，从 Qwen 换到 DeepSeek 的漏检率变化。四个面板显示 ASQA 和 LFRQA 上六个检测器的点估计与 95% 配对置信区间。正值表示漏检增多。](deliverables/figures/generator-switch-fnr.svg)
 
-漏检率图沿用上图的题目配对和重抽方法。同一数据集内，两模型用同一个冻结阈值。横轴是 DeepSeek 的漏检率减 Qwen 的漏检率，单位是百分点。**正值表示换成 DeepSeek 后漏检增多。**
-
-每格是 AUROC 降幅，95% 区间全在零以上时加粗。按 D、R、M、S 排列，点估计显示下降的组合数分别为 12/12、12/12、12/12、11/12。区间支持下降的分别为 11/12、9/12、10/12、9/12。唯一的上升点估计是 ASQA 上先规划再写时的 RoBERTa，AUROC 上升 1.99 个百分点，升幅区间为 [−5.64, +10.36]。Desklib、SuperAnnotate 和 MAGE 各有八个比较，区间均支持下降。
+下表只列 AUROC 降幅，95% 区间全在零以上时加粗。
 
 | 检测器 | 数据集 | D 直接写作 | R 检索 | M 审阅 | S 规划 |
 | --- | --- | --- | --- | --- | --- |
@@ -114,7 +123,7 @@ AI Text Detection v3 用六个检测器比较四种写作流程、两个生成�
 
 ## 复算与数据
 
-在仓库根目录用 Python 3.11 运行。脚本用归档分数重算表里的指标、差值和区间。
+**怎样核查图表里的数值？** 可以用冻结题单和归档分数，重算四格指标、差值和区间。在仓库根目录用 Python 3.11 运行。
 
 ```sh
 python -m pip install numpy==2.4.6
