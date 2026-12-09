@@ -1,22 +1,24 @@
 # AI Text Detection v3 · 文本检测变量控制实验
 
-> **核心结论**
+> **核心结论 · 哪类改动对检测器影响最大？**
 >
-> 1. **换生成器带来的 AUROC 下降最一致。** 固定数据集和工作流，从 Qwen3.6 Plus 换到 DeepSeek V4 Flash，48 个对照中有 **47 个 AUROC 点估计下降**。
-> 2. **单组件效果因检测器、生成器和数据集而异。** 加 M 后，同一个检测器在四格的 AUROC 变化方向一致。R 和 S 在不同组合中的表现分化更明显。
-> 3. **部分检测器对改动呈现反向响应。** 固定 Qwen 和直接写作，从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、FNR 下降。单独加组件时，两项区间也同时支持这一方向的对照分别有 **6/12** 和 **4/12**，主要集中在审阅 M。
+> 在同一评测框架下，用 AUROC 的下降幅度比较区分能力的变化，并用 FNR 看不同阈值口径下的漏检变化。
+>
+> 1. **换生成器造成的 AUROC 下降最一致，降幅也大于单加组件。** 固定数据集和工作流，从 Qwen3.6 Plus 换到 DeepSeek V4 Flash，**47/48** 个对照的 AUROC 点估计下降。以 Qwen 直接写作（D）为基线，**12/12** 个「检测器 × 数据集」组合中，换生成器的 AUROC 降幅点估计都大于单加 R、M 或 S。
+> 2. **跨数据集的影响因检测器而异，也受阈值口径影响。** 固定 Qwen 和 D，从 ASQA 换到 LFRQA，SuperAnnotate 和 RADAR 的 AUROC 下降均获区间支持。RADAR 跨域时的 AUROC 降幅大于它在 ASQA 上换生成器的降幅。SuperAnnotate 的漏检率按各域独立校准后的冻结阈值计算上升 **91.25 个百分点**，沿用 ASQA 阈值时上升 **37.50 个百分点**。
+> 3. **单组件的 AUROC 降幅在同基线对照中较小，且响应有升有降。** 单加 R、M 或 S 会让部分检测器在特定组合下更容易漏检。Fast-GPT2 和 RoBERTa 则分别有 **6/12** 和 **4/12** 个对照的两项 95% 区间同时支持 AUROC 上升、FNR 下降，其中多数是 M 审阅。
 
 <a name="实验设计"></a>
 
 ## 1. 实验设计
 
-从统一评测 harness 出发，分步改变生成器、写作工作流和数据集，观察这些改动如何影响 AI 文本检测
+本仓库从统一评测 harness 出发，分步改变生成器、写作工作流和数据集，观察这些改动如何影响 AI 文本检测。
 
 将 **2 个数据集 × 2 个生成器**交叉成四格。每格每种工作流用 **40 道题 × 2 个 seed（1729、2718）**，共 80 份 AI 答案。每个数据集另有 100 份测试人答和 100 份独立的校准人答。主视图取每份答案前至多 **128 个 GPT-2 token**，统一检测器看到的文本长度上限，减小答案总长度差异对比较的影响。
 
-- **数据集** · ASQA、LFRQA
+- **数据集** · ASQA、LFRQA 技术域。
 - **生成器** · Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）、DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。
-- **工作流** · `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
+- **工作流。** `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
 - **检测器** · Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR、MAGE。
 - **评价** · AUROC 衡量人答与 AI 答的区分能力，FNR 衡量冻结阈值下的漏检率。对每个检测器，同一数据集的两个模型和四种流程共用校准阈值。按题配对重抽 10,000 次，报告逐项 95% 置信区间，未作多重比较校正。
 
@@ -26,7 +28,7 @@
 
 ## 2. 核心发现
 
-### 发现一 · 换生成器后，AUROC 几乎总是下降
+### 发现一 · 换生成器造成的 AUROC 下降最一致
 
 固定数据集和工作流，从 Qwen 换到 DeepSeek 后，D、R、M、S 的 AUROC 下降点估计分别为 **12/12、12/12、12/12、11/12**。Desklib、SuperAnnotate 和 MAGE 各自在全部 8 个对照中的区间都支持下降。
 
@@ -50,7 +52,15 @@
 
 </details>
 
-### 发现二 · 单组件效果取决于具体组合
+### 发现二 · 跨域影响因检测器而异，漏检增幅随阈值口径变化
+
+固定 Qwen 和 D，从 ASQA 换到 LFRQA。
+
+- **Fast-GPT2 和 RoBERTa 更容易检出 AI 文本。** 两个检测器的 AUROC 都上升、FNR 都下降，两项 95% 区间均排除零。
+- **其他检测器的表现不一。** SuperAnnotate 的 AUROC 下降、FNR 上升，两项区间均支持这个方向。RADAR 只有 AUROC 下降得到区间支持。MAGE 的 AUROC 点估计下降、FNR 点估计上升，两项区间都包含零。
+- **阈值口径影响 SuperAnnotate 的漏检增幅。** 用各数据集的冻结阈值时，FNR 上升 **91.25 个百分点**。统一用 ASQA 阈值时，FNR 上升 **37.50 个百分点**，LFRQA 测试人答的误报率从 **2%** 升至 **14%**。在前一轮 20 题的 MAGE 等长复核中，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
+
+### 发现三 · 单组件的 AUROC 降幅小于换生成器，响应方向取决于具体组合
 
 固定数据集和生成器，比较 **R−D、M−D、S−D**。
 
@@ -60,17 +70,7 @@
 
 ![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](deliverables/figures/single-module-auroc.svg)
 
-### 发现三 · 换数据集或加单组件后，部分检测器反而更好检出了
-
-**Fast-GPT2** 和 **RoBERTa** 在切换数据集和加入写作组件的多组对照中出现了「反向响应」，即 **AUROC 上升、漏检率（FNR）下降**。
-
-#### 1. 跨数据集变化（固定 Qwen 和 D，从 ASQA 换到 LFRQA）
-
-- **Fast-GPT2 和 RoBERTa 更容易检出 AI 文本。** 两个检测器的 AUROC 都上升、FNR 都下降，两项 95% 区间均排除零。
-- **其他检测器的表现不一。** SuperAnnotate 的 AUROC 下降、FNR 上升，两项区间均支持这个方向。RADAR 只有 AUROC 下降得到区间支持。MAGE 的 AUROC 点估计下降、FNR 点估计上升，两项区间都包含零。
-- **阈值口径影响 SuperAnnotate 的漏检增幅。** 用各数据集的冻结阈值时，FNR 上升 **91.25 个百分点**。统一用 ASQA 阈值时，FNR 上升 **37.50 个百分点**，LFRQA 测试人答的误报率从 **2%** 升至 **14%**。在前一轮 20 题的 MAGE 等长复核中，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
-
-#### 2. 单组件变化（四格 × R/M/S，共 12 组对照）
+#### 单组件的反向响应（四格 × R/M/S，共 12 组对照）
 
 - **Fast-GPT2 加审阅（M）最稳定。** 四格里，它的 AUROC 都上升 **8.73–17.90 个百分点**，FNR 都下降 **12.50–25.00 个百分点**，每格两项 95% 区间均排除零。**RoBERTa** 加 M 后有 3 格达到同样的双指标判据。
 - Desklib、RADAR、MAGE 和 SuperAnnotate 同时达到双指标区间判据的频次均为 **0/12**。
@@ -95,7 +95,7 @@
 
 ## 3. 复算与完整归档
 
-在仓库根目录使用 Python 3.11，从冻结分数复算
+在仓库根目录使用 Python 3.11，从冻结分数复算。
 
 ```sh
 python -m pip install numpy==2.4.6
@@ -106,7 +106,7 @@ python -B formal/module_transfer_40/source/compare_factors.py
 - [换生成器的 FNR 图](deliverables/figures/generator-switch-fnr.svg) · [单组件的 FNR 四格图](deliverables/figures/single-module-fnr.svg)
 - [项目导航](WORKSPACE_PATHS.md) · [检测器配置](config.json) · [模型与语料说明](provenance/EXTERNAL_RESOURCES.md)
 
-## 4. 下一步探索
+## 4. 下一步探索（待讨论）
 
-- **Style 风格变量。** 保持事实内容和长度一致，只改变写作风格，再看AUROC和FNR怎么变，目前想法是用skill来控制风格
-- **LangChain RAG 链路。** 用LangChain重建R流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果；或者是用langchain替代现在的bm25
+- **Style 风格变量。** 能否尽量保持事实内容和篇幅一致，只改变写作风格，再看 AUROC 和 FNR 怎么变？可以用 skill 控制写作风格。
+- **LangChain RAG 链路。** 能否用 LangChain 重建 R 流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果？也可在相同设置下比较现有 BM25 与通过 LangChain 接入的其他检索器。
