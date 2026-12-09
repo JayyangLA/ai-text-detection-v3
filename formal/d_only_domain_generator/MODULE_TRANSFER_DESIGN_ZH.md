@@ -1,6 +1,6 @@
 # 四格单模块迁移实验设计
 
-本轮仅设计。研究问题是：其余模块关闭时，单独加入普通检索 R，是否比显式规划 S（v3 记 P）和一次审阅修订 M 带来更大的 AUROC 降幅和 FNR 增幅？这与 v3 八组中在四种背景上平均的主效应不同，首格也重新按单模块口径取数。原始20题不做事后删题，沿用两个模型快照、种子1729和2718。
+本轮仅设计。研究问题是：其余模块关闭时，单独加入普通检索 R，是否比显式规划 S 和一次审阅修订 M 带来更大的 AUROC 降幅和 FNR 增幅？这与 v3 八组中在四种背景上平均的主效应不同，首格也重新按单模块口径取数。原始20题不做事后删题，沿用两个模型快照、种子1729和2718。
 
 | 数据域与模型 | 可复用的最终答案 | 新增 S / R / M | 新增 API 请求 |
 |---|---:|---:|---:|
@@ -21,7 +21,7 @@
 
 ## 预算
 
-按 ASQA/Qwen 正式批次逐条 workflow_usage 汇总，只计 P、R 及 M 减已归档 D。每新格40个题×seed单元，S 历史输入/输出29,141/10,989 token，R 为29,582/4,727，M增量为33,384/5,874；合计92,107/21,590。按北京普通在线短上下文价，每百万token Qwen输入/输出2/12元，DeepSeek忙时3/9元、闲时1.5/4.5元。Qwen一格约0.4433元；DeepSeek每格0.2353至0.4706元，两格合计0.4706至0.9413元。三格合计0.914至1.385元，建议预留2元；如仅固定1729则约0.458至0.693元。上述为用Qwen历史用量外推的生成费；证据长度、DeepSeek分词、反馈长度、重试会改变实际费用。检索和检测在本地执行，未计本地算力、存储和下载开销。价格核对于2026-11-20。[Qwen价格](https://help.aliyun.com/zh/model-studio/qwen3-6-plus) · [DeepSeek价格](https://help.aliyun.com/zh/model-studio/model-pricing) · [LoTTE文档](https://github.com/stanford-futuredata/ColBERT/blob/main/LoTTE.md)
+按 ASQA/Qwen 正式批次逐条 workflow_usage 汇总，只计 S、R 及 M 减已归档 D。每新格40个题×seed单元，S 历史输入/输出29,141/10,989 token，R 为29,582/4,727，M增量为33,384/5,874；合计92,107/21,590。按北京普通在线短上下文价，每百万token Qwen输入/输出2/12元，DeepSeek忙时3/9元、闲时1.5/4.5元。Qwen一格约0.4433元；DeepSeek每格0.2353至0.4706元，两格合计0.4706至0.9413元。三格合计0.914至1.385元，建议预留2元；如仅固定1729则约0.458至0.693元。上述为用Qwen历史用量外推的生成费；证据长度、DeepSeek分词、反馈长度、重试会改变实际费用。检索和检测在本地执行，未计本地算力、存储和下载开销。价格核对于2026-11-20。[Qwen价格](https://help.aliyun.com/zh/model-studio/qwen3-6-plus) · [DeepSeek价格](https://help.aliyun.com/zh/model-studio/model-pricing) · [LoTTE文档](https://github.com/stanford-futuredata/ColBERT/blob/main/LoTTE.md)
 
 ## 主要判据
 

@@ -10,7 +10,7 @@
 
 三个可操控因素：
 
-- **显式规划 P**：关时直接调用 Writer；开时先调用一次 Planner，将原始提纲传给 Writer。
+- **显式规划 S**：关时直接调用 Writer；开时先调用一次 Planner，将原始提纲传给 Writer。
 - **RAG R**：关时各角色的参考资料为空；开时同题各角色复用同一份预存 BM25 top-3。
 - **审阅 M**：关时初稿即最终输出；开时在同一初稿上执行 Reviewer→程序校验→一次 Revision。
 
@@ -22,26 +22,26 @@ Skill 文件不是实验变量。本阶段只规定流程和角色提示；无�
 
 ## 2. 八组条件、流程和输出
 
-命名中 P 表示规划，R 表示检索，M 表示反馈修订；RP 的执行顺序是检索→规划→写作。
+命名中 S 表示规划，R 表示检索，M 表示反馈修订；SR 的执行顺序是检索→规划→写作。
 
-| 条件 | P | R | M | 完整流程 | 最终输出 | 单路径模型调用数 |
+| 条件 | S | R | M | 完整流程 | 最终输出 | 单路径模型调用数 |
 |---|---:|---:|---:|---|---|---:|
 | D | 0 | 0 | 0 | Writer | 初稿 | 1 |
 | R | 0 | 1 | 0 | 固定检索→Writer | 初稿 | 1 |
 | M | 0 | 0 | 1 | Writer→Reviewer→校验→Revision | 修订稿 | 3 |
 | RM | 0 | 1 | 1 | 固定检索→Writer→Reviewer→校验→Revision | 修订稿 | 3 |
-| P | 1 | 0 | 0 | Planner→Writer | 初稿 | 2 |
-| RP | 1 | 1 | 0 | 固定检索→Planner→Writer | 初稿 | 2 |
-| PM | 1 | 0 | 1 | Planner→Writer→Reviewer→校验→Revision | 修订稿 | 4 |
-| RPM | 1 | 1 | 1 | 固定检索→Planner→Writer→Reviewer→校验→Revision | 修订稿 | 4 |
+| S | 1 | 0 | 0 | Planner→Writer | 初稿 | 2 |
+| SR | 1 | 1 | 0 | 固定检索→Planner→Writer | 初稿 | 2 |
+| SM | 1 | 0 | 1 | Planner→Writer→Reviewer→校验→Revision | 修订稿 | 4 |
+| SRM | 1 | 1 | 1 | 固定检索→Planner→Writer→Reviewer→校验→Revision | 修订稿 | 4 |
 
 检索与本地校验不计为模型生成调用。模型参数中的 seed 不保证服务端完全确定性。
 
 ### 共享初稿与提纲
 
-对每个题目×seed，执行四个起草分支：D、R、P、RP。D 的初稿直接保存为 D，并交给 M；R/RM、P/PM、RP/RPM 同理。四对必须各自共享同一个初稿，不能为审阅组重新起草。
+对每个题目×seed，执行四个起草分支：D、R、S、SR。D 的初稿直接保存为 D，并交给 M；R/RM、S/SM、SR/SRM 同理。四对必须各自共享同一个初稿，不能为审阅组重新起草。
 
-P/PM 共享同一份无检索提纲和初稿；RP/RPM 共享同一份有检索提纲和初稿。每个题目×seed 只有两次 Planner 调用，不是四次。
+S/SM 共享同一份无检索提纲和初稿；SR/SRM 共享同一份有检索提纲和初稿。每个题目×seed 只有两次 Planner 调用，不是四次。
 
 Reviewer 与 Revision 均不接收提纲、规划条件标签或 Planner 提示。它们只接收本阶段需要的问题、相同资料、实际初稿、程序报告和反馈。
 
@@ -51,7 +51,7 @@ Reviewer 与 Revision 均不接收提纲、规划条件标签或 Planner 提示�
 
 ## 3. Planner 的完整提示词和输出合同
 
-只在 P=1 的条件调用 Planner。R 开关决定参考资料是否为空，Planner 不自行增加搜索或调用外部工具。
+只在 S=1 的条件调用 Planner。R 开关决定参考资料是否为空，Planner 不自行增加搜索或调用外部工具。
 
 ### System：全部规划组使用同一文本
 
@@ -105,7 +105,7 @@ R=0 时 `reference_block` 为 `(none)`。参考答案、人类长答案、ASQA �
 
 ## 4. Writer 的完整提示词：八组共用 System
 
-为固定 Writer 措辞，规划开关两侧使用相同的 System 和 User 模板。P=0 时提纲区块写 `(none)`；P=1 时填 Planner 原始输出。不开规划时不生成替代笔记、不增加模型调用。
+为固定 Writer 措辞，规划开关两侧使用相同的 System 和 User 模板。S=0 时提纲区块写 `(none)`；S=1 时填 Planner 原始输出。不开规划时不生成替代笔记、不增加模型调用。
 
 ### System：八组完全相同
 
@@ -126,12 +126,12 @@ Question: {question}
 Answer in 70 to 90 words.
 ```
 
-| R/P 设置 | reference_block | plan_block |
+| R/S 设置 | reference_block | plan_block |
 |---|---|---|
-| R=0，P=0 | `(none)` | `(none)` |
-| R=1，P=0 | 同题完整 top-3 | `(none)` |
-| R=0，P=1 | `(none)` | 无检索 Planner 的原始输出 |
-| R=1，P=1 | 同题完整 top-3 | 有检索 Planner 的原始输出 |
+| R=0，S=0 | `(none)` | `(none)` |
+| R=1，S=0 | 同题完整 top-3 | `(none)` |
+| R=0，S=1 | `(none)` | 无检索 Planner 的原始输出 |
+| R=1，S=1 | 同题完整 top-3 | 有检索 Planner 的原始输出 |
 
 Reviewer 开关不改变这两项输入。没有隐藏的题目特定提示，也不将整个流程规范或 Skill 文件交给 Writer。
 
@@ -230,14 +230,14 @@ Return only the revised answer in 70 to 90 words.
 
 | 主要比较 | 固定背景 | 回答的问题 |
 |---|---|---|
-| P−D | 无RAG、无审阅 | 加入Plan→Write后，检测响应怎样变化？ |
-| RP−R | 有RAG、无审阅 | 提供同样资料时，规划流程的影响怎样？ |
-| PM−M | 无RAG、有审阅 | 两边都经过反馈修订，规划流程的影响是否保留？ |
-| RPM−RM | 有RAG、有审阅 | 检索和审阅都存在时，规划流程的影响怎样？ |
+| S−D | 无RAG、无审阅 | 加入Plan→Write后，检测响应怎样变化？ |
+| SR−R | 有RAG、无审阅 | 提供同样资料时，规划流程的影响怎样？ |
+| SM−M | 无RAG、有审阅 | 两边都经过反馈修订，规划流程的影响是否保留？ |
+| SRM−RM | 有RAG、有审阅 | 检索和审阅都存在时，规划流程的影响怎样？ |
 
 每个检测器分别报告四个背景的配对差与区间，不把检测分数下降当成成功标准。作为单一预设汇总，对每题先等权平均两个seed、四个背景下的规划差，再对题目平均。该等权平均对应本设计，不代表实际应用频率。
 
-令δ00=P−D，δ10=RP−R，δ01=PM−M，δ11=RPM−RM。辅助交互为：
+令δ00=S−D，δ10=SR−R，δ01=SM−M，δ11=SRM−RM。辅助交互为：
 
 - RAG是否改变规划差：无审阅δ10−δ00，有审阅δ11−δ01。
 - 审阅是否改变规划差：无RAGδ01−δ00，有RAGδ11−δ10。
@@ -310,13 +310,13 @@ RAG三段资料和旧R/RM文本来自既有保存记录；新增Planner、规划
 
 ### 9.3 Writer：同一问题、资料及这份提纲
 
-RP的输入是共同Writer system、问题、同一三段原文与上述提纲。与其配对的R使用同一system、同一资料，但提纲区块为`(none)`，且不调用Planner。
+SR的输入是共同Writer system、问题、同一三段原文与上述提纲。与其配对的R使用同一system、同一资料，但提纲区块为`(none)`，且不调用Planner。
 
 规划路径人工初稿示例：
 
 > The supplied passages do not name an individual drafter of South Carolina’s Ordinance of Secession. They describe the convention’s drafting and adoption of the ordinance, while identifying William Henry Gist as a signer. They also mention a committee that drafted a separate Declaration of Immediate Causes. That committee’s role in the declaration does not establish authorship of the ordinance. On the evidence provided here, the individual drafter cannot be identified confidently.
 
-该示例71词。RP保存初稿，RPM从完全相同初稿继续。没有新生成的无规划对照答案，不能据示例计算规划效果。
+该示例71词。SR保存初稿，SRM从完全相同初稿继续。没有新生成的无规划对照答案，不能据示例计算规划效果。
 
 ### 9.4 Reviewer、校验与Revision：人工接口分支
 
@@ -343,11 +343,11 @@ Reviewer输入问题、原资料、上述初稿和程序长度报告，不读提
 }
 ```
 
-旧RM为87词，删除了该推测。旧真实记录与新增人工规划示例必须分开，不把这条反馈接到RP初稿后充当规划路径结果，不拿旧批次R与人工RP做检测或质量比较。
+旧RM为87词，删除了该推测。旧真实记录与新增人工规划示例必须分开，不把这条反馈接到SR初稿后充当规划路径结果，不拿旧批次R与人工SR做检测或质量比较。
 
 ### 9.6 检测端
 
-输入仅为RP初稿或RPM修订稿，经统一视图预处理后交给五个检测器。输出应为实际检测分数和冻结阈值判定；本稿分数均留空，没有运行检测器。
+输入仅为SR初稿或SRM修订稿，经统一视图预处理后交给五个检测器。输出应为实际检测分数和冻结阈值判定；本稿分数均留空，没有运行检测器。
 
 ## 10. 程序与模型职责、后续实施前条件
 

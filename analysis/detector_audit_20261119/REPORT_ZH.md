@@ -30,7 +30,7 @@
 
 **RADAR** 取第 0 类 AI 概率，1,520 条有效视图与保存 logits 重算的最大误差为 1.24×10⁻⁷。校准人类、测试人类、测试 AI 的原始分数中位数分别为 0.9793、0.9676、0.9611。目标 FPR 5% 的冻结阈值为 0.999200642；用 0.5 时会标记 266/320 份 AI 和 86/100 份人答。直接写作 D 已是 0/40，八组官方方向 AUROC 约 0.42–0.47，规划和检索都不足以单独解释失败。[RADAR 作者发布件](https://huggingface.co/TrustSafeAI/RADAR-Vicuna-7B) · [正式分组结果](../../runs/test20_two_seeds/REPORT_ZH.md)
 
-**Desklib 和 SuperAnnotate** 在主视图都能把多数 AI 答案排到人答前。Desklib 是 DeBERTa-v3-large 微调、均值池化的分类器。SuperAnnotate 基于 RoBERTa-large，作者披露训练包含 Wikipedia、Reddit ELI5 问答、科研文体、14 种生成模型以及 RAID 训练子集。这提供了它能覆盖多种文体的合理解释，无法用当前数据量化某一训练域的贡献。两者的 80% 是八组合并值，例如 RPM 分别为 27/40 和 24/40。按 20 道题重抽 5,000 次、保留每题全部输出、固定原阈值，合并 TPR 的探索性 95% 区间分别为 71.6%–89.4% 和 74.1%–90.3%。两个区间都包含 80%。[Desklib 模型卡](https://huggingface.co/desklib/ai-text-detector-v1.01) · [SuperAnnotate 训练来源](https://huggingface.co/SuperAnnotate/ai-detector) · [按题复算区间](question_intervals.json)
+**Desklib 和 SuperAnnotate** 在主视图都能把多数 AI 答案排到人答前。Desklib 是 DeBERTa-v3-large 微调、均值池化的分类器。SuperAnnotate 基于 RoBERTa-large，作者披露训练包含 Wikipedia、Reddit ELI5 问答、科研文体、14 种生成模型以及 RAID 训练子集。这提供了它能覆盖多种文体的合理解释，无法用当前数据量化某一训练域的贡献。两者的 80% 是八组合并值，例如 SRM 分别为 27/40 和 24/40。按 20 道题重抽 5,000 次、保留每题全部输出、固定原阈值，合并 TPR 的探索性 95% 区间分别为 71.6%–89.4% 和 74.1%–90.3%。两个区间都包含 80%。[Desklib 模型卡](https://huggingface.co/desklib/ai-text-detector-v1.01) · [SuperAnnotate 训练来源](https://huggingface.co/SuperAnnotate/ai-detector) · [按题复算区间](question_intervals.json)
 
 ## 3. 数据抽查和同题敏感性实验
 
@@ -62,7 +62,7 @@ RADAR 的 AUROC 差约 +0.295，按题配对 95% bootstrap 区间为 +0.180 至 
 
 换人工参考后排序格局基本保留，具体检出数随人类高分尾部变动。主规则对 100 人答取第 96 小的分数，严格大于阈值才报警，无并列时校准集为 4/100，每份新增极端人答都有可能改变低误报阈值。100 人答足以检查粗略的 5% 工作点，无法精确评价 1% 或万分之一的误报率。[第二参照逐题分数](alternate_reference.json) · [校准实现](../../source/analysis.py)
 
-**检索还改变答案的措辞。** 对每篇答案计算其中连续五词片段在同题三段检索正文里出现的比例，再按条件平均。无检索 D/P/M/PM 为 1.0%–2.0%，有检索 R/RP/RM/RPM 为 3.9%–5.2%，同 20 题人答平均为 9.4%。这与参考写作共享事实和措辞相符，不能据此认定答案被泄漏，或把检测分数变化都归给复制。缺少同生成器跨域或同域跨生成器的匹配测量。[检索来源与复算](audit_v3.json)
+**检索还改变答案的措辞。** 对每篇答案计算其中连续五词片段在同题三段检索正文里出现的比例，再按条件平均。无检索 D/S/M/SM 为 1.0%–2.0%，有检索 R/SR/RM/SRM 为 3.9%–5.2%，同 20 题人答平均为 9.4%。这与参考写作共享事实和措辞相符，不能据此认定答案被泄漏，或把检测分数变化都归给复制。缺少同生成器跨域或同域跨生成器的匹配测量。[检索来源与复算](audit_v3.json)
 
 ## 4. 同一后端能否在公开数据上正常工作
 

@@ -1,5 +1,6 @@
 # v3 四格单模块扩至 40 题
 
+- [四格单组件消融表](deliverables/SINGLE_MODULE_EFFECTS_ZH.md)，六个检测器相对 D 的 AUROC、FNR 变化与区间
 - [Desklib 主报告](deliverables/REPORT_ZH.md)
 - [其余五检测器的四格区间及新题复现](deliverables/ADDITIONAL_DETECTORS_ZH.md)
 - [全量配对差值](results/paired_differences.tsv)与[原始指标、区间和生成检查](results/comparison.json)

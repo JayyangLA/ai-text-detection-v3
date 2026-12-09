@@ -104,7 +104,7 @@ import json
 def fmt(x):
     return '{:+.2f} [{:+.2f}, {:+.2f}]'.format(*(round(100*v,9) for v in [x['estimate'],*x['ci95']]))
 parts = ['# ASQA 共有 20 题的条件模块对照',
-         '每个模型每条件 20 题 × 2 seed。使用前至多 128 个 GPT-2 token、同一组 100 份测试人答、ASQA 冻结阈值和方向。S=P，SR=RP，SM=PM。差值单位为百分点，正数表示 R 带来的 AUROC 降幅或漏检率增幅更大。',
+         '每个模型每条件 20 题 × 2 seed。使用前至多 128 个 GPT-2 token、同一组 100 份测试人答、ASQA 冻结阈值和方向。差值单位为百分点，正数表示 R 带来的 AUROC 降幅或漏检率增幅更大。',
          '两模型、各条件、两 seed 及同题人答共同按题重抽，其余 80 份人答另外重抽，共 10,000 次。方括号为逐项 95% 百分位区间，未作多重比较校正。优势变化与跨模型差均在同一轮重抽内相减。']
 for j,(title,off,on) in enumerate([('开 M 前后 R 对 S','R 对 S','RM 对 SM'),('开 S 前后 R 对 M','R 对 M','SR 对 SM')]):
     parts.append('## '+title)

@@ -32,7 +32,7 @@ print(sorted(ids, key=rank)[:5])
 
 ## 预算
 
-八组为 D、R、M、RM、P、RP、PM、RPM。D/M、R/RM、P/PM、RP/RPM 各共享一份初稿，P/PM 与 RP/RPM 各共享一份提纲。每题有 14 次独立调用和 8 条条件输出。
+八组为 D、R、M、RM、S、SR、SM、SRM。D/M、R/RM、S/SM、SR/SRM 各共享一份初稿，S/SM 与 SR/SRM 各共享一份提纲。每题有 14 次独立调用和 8 条条件输出。
 
 | 角色 | 5 题调用 | 单次输出上限 | 输出 token 预留 |
 |---|---:|---:|---:|
@@ -55,7 +55,7 @@ print(sorted(ids, key=rank)[:5])
 
 ## 提纲进入初稿与修订后保留的核查
 
-五道题各检查两条链，合计 10 条。无检索链取 P 的提纲和初稿、PM 的修订稿；有检索链取 RP 的提纲和初稿、RPM 的修订稿。开始时从 outputs.json 按 task_id、seed、condition 配对，确认每对 plan_stage_key、draft_stage_key 一致。通过 stages/<plan_stage_key>.json 的 final_text 获取原始提纲，初稿取 Writer 的终态正文，修订稿取配对 Revision 的终态正文。Reviewer 和 Revision 都没有直接收到提纲。
+五道题各检查两条链，合计 10 条。无检索链取 S 的提纲和初稿、SM 的修订稿；有检索链取 SR 的提纲和初稿、SRM 的修订稿。开始时从 outputs.json 按 task_id、seed、condition 配对，确认每对 plan_stage_key、draft_stage_key 一致。通过 stages/<plan_stage_key>.json 的 final_text 获取原始提纲，初稿取 Writer 的终态正文，修订稿取配对 Revision 的终态正文。Reviewer 和 Revision 都没有直接收到提纲。
 
 1. 对每份合法提纲逐项读取 answer_points，保留数组下标、point 原文和 source。若同一项包含可分别成立的事实，先统一拆成最小可判断命题，再核对两版文本。例如同一项包含人物和年份，两者分别编号。缺失、格式错误、截断及空要点单独登记，列出受影响的链和阶段；阶段缺失不能记为要点丢失。
 2. 对每个命题分别阅读初稿和修订稿。标记“完整表达、部分表达、缺失、相矛盾”，两个版本各摘录最短支持句。对象、关系、时间和关键限定一致即可认定同义改写；仅出现同一实体不能判完整。部分表达要写出遗漏的限定。有时间歧义的题保留原文时间口径。

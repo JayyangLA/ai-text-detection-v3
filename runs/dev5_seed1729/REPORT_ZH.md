@@ -10,7 +10,7 @@
 
 每格为检出数（分母 5）。末列为开发人类误报数（分母 20）。
 
-| 检测器 | D | R | M | RM | P | RP | PM | RPM | 人类误报 |
+| 检测器 | D | R | M | RM | S | SR | SM | SRM | 人类误报 |
 |---|---|---|---|---|---|---|---|---|---|
 | Fast-GPT2 | 1 | 4 | 4 | 2 | 2 | 1 | 0 | 1 | 2/20 |
 | Desklib | 5 | 3 | 5 | 5 | 5 | 5 | 5 | 5 | 0/20 |
@@ -20,7 +20,7 @@
 
 各组 AUROC，按原始逐条分数独立重算并核对。
 
-| 检测器 | D | R | M | RM | P | RP | PM | RPM |
+| 检测器 | D | R | M | RM | S | SR | SM | SRM |
 |---|---|---|---|---|---|---|---|---|
 | Fast-GPT2 | 0.820 | 0.900 | 0.920 | 0.770 | 0.770 | 0.880 | 0.810 | 0.840 |
 | Desklib | 1.000 | 0.990 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
@@ -30,7 +30,7 @@
 
 预设主指标为定向平均分差，负值表示加入规划后向人类方向移动。下表在检测器自身单位内比较；汇总列等权平均四个背景并附按题配对 bootstrap 的探索性 95% 区间。
 
-| 检测器 | P-D | RP-R | PM-M | RPM-RM | 平均差 [95% 区间] |
+| 检测器 | S-D | SR-R | SM-M | SRM-RM | 平均差 [95% 区间] |
 |---|---|---|---|---|---|
 | Fast-GPT2 | -0.070 | -0.390 | -1.157 | +0.197 | -0.355 [-0.521, -0.145] |
 | Desklib | +1.180 | +2.363 | +0.309 | +0.653 | +1.126 [+0.708, +1.562] |
@@ -46,16 +46,16 @@ Codex 逐条对照了 10 条链的原文。以 answer_points 中可独立判断�
 
 | 题目 | 规划分支 | 原始条目 | 拆分命题 | 初稿完整 | 修订仍完整 |
 |---|---|---|---|---|---|
-| Who does sam marry in foyle's war? | P | 1 | 3 | 3 | 0 |
-| Who does sam marry in foyle's war? | RP | 1 | 2 | 2 | 2 |
-| Most clean sheets in la liga all time? | P | 2 | 4 | 4 | 4 |
-| Most clean sheets in la liga all time? | RP | 1 | 1 | 1 | 1 |
-| Who is the captain of colombia football team? | P | 1 | 2 | 2 | 2 |
-| Who is the captain of colombia football team? | RP | 0 | 0 | 0 | 0 |
-| When does the next episode of the next step come out? | P | 2 | 3 | 3 | 3 |
-| When does the next episode of the next step come out? | RP | 2 | 5 | 4 | 4 |
-| Who developed a useful staining method to identify bacteria? | P | 2 | 8 | 6 | 6 |
-| Who developed a useful staining method to identify bacteria? | RP | 2 | 6 | 6 | 6 |
+| Who does sam marry in foyle's war? | S | 1 | 3 | 3 | 0 |
+| Who does sam marry in foyle's war? | SR | 1 | 2 | 2 | 2 |
+| Most clean sheets in la liga all time? | S | 2 | 4 | 4 | 4 |
+| Most clean sheets in la liga all time? | SR | 1 | 1 | 1 | 1 |
+| Who is the captain of colombia football team? | S | 1 | 2 | 2 | 2 |
+| Who is the captain of colombia football team? | SR | 0 | 0 | 0 | 0 |
+| When does the next episode of the next step come out? | S | 2 | 3 | 3 | 3 |
+| When does the next episode of the next step come out? | SR | 2 | 5 | 4 | 4 |
+| Who developed a useful staining method to identify bacteria? | S | 2 | 8 | 6 | 6 |
+| Who developed a useful staining method to identify bacteria? | SR | 2 | 6 | 6 | 6 |
 
 无检索初稿完整表达 18/20，修订后保留 15/18。有检索初稿完整表达 13/14，修订后保留 13/13。总体采用 31/34，保留 28/31。哥伦比亚队长的检索提纲将资料缺口写入 unresolved，answer_points 为空，该链没有可计数命题。10 个提纲均通过结构验证，4 个达到建议的 60–90 词，6 个低于 60 词。
 
