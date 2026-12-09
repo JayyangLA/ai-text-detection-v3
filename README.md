@@ -58,33 +58,38 @@
 
 ![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](deliverables/figures/single-module-auroc.svg)
 
-### 发现三 · 检测器在跨域和单组件对照中出现反向响应
+### 发现三 · 换数据集或加单组件后，部分检测器反而更好检出了
 
-**Fast-GPT2 加审阅 M 后，四格的 AUROC 都上升、FNR 都下降。** 相对各格的 D，AUROC 上升 **8.73–17.90 个百分点**，FNR 下降 **12.50–25.00 个百分点**，每格的两项 95% 区间都排除零。RoBERTa 加 M 后，四格中有三格得到同样的双指标区间支持。
+**Fast-GPT2** 和 **RoBERTa** 在切换数据集和加入写作组件的多组对照中出现了「反向响应」，即 **AUROC 上升、漏检率（FNR）下降**。
 
-#### 跨数据集对照
+#### 1. 跨数据集变化（固定 Qwen 和 D，从 ASQA 换到 LFRQA）
 
-固定 **Qwen 和 D**，从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、FNR 下降，SuperAnnotate 的 AUROC 下降、FNR 上升。这三个检测器的两项变化均得到区间支持。RADAR 的 AUROC 下降得到区间支持。MAGE 的 AUROC 点估计下降、FNR 点估计上升，两项区间均包含零。
+- **Fast-GPT2 和 RoBERTa 更容易检出 AI 文本。** 两个检测器的 AUROC 都上升、FNR 都下降，两项 95% 区间均排除零。
+- **其他检测器的表现不一。** SuperAnnotate 的 AUROC 下降、FNR 上升，两项区间均支持这个方向。RADAR 只有 AUROC 下降得到区间支持。MAGE 的 AUROC 点估计下降、FNR 点估计上升，两项区间都包含零。
+- **阈值口径影响 SuperAnnotate 的漏检增幅。** 用各数据集的冻结阈值时，FNR 上升 **91.25 个百分点**。统一用 ASQA 阈值时，FNR 上升 **37.50 个百分点**，LFRQA 测试人答的误报率从 **2%** 升至 **14%**。在前一轮 20 题的 MAGE 等长复核中，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
 
-SuperAnnotate 的 FNR 按各域冻结阈值计算时上升 **91.25** 个百分点，统一用 ASQA 阈值时上升 **37.50** 个百分点。采用统一阈值后，LFRQA 测试人答的误报率由 2% 升至 14%。前一轮 20 题的 MAGE 等长复核中，换模型与换数据集的 AUROC 变化幅度排序随输入视图改变，两种视图中的幅度差区间都包含零。 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)
+#### 2. 单组件变化（四格 × R/M/S，共 12 组对照）
 
-<details>
-<summary>查看六个检测器的单组件反向频次</summary>
+- **Fast-GPT2 加审阅（M）最稳定。** 四格里，它的 AUROC 都上升 **8.73–17.90 个百分点**，FNR 都下降 **12.50–25.00 个百分点**，每格两项 95% 区间均排除零。**RoBERTa** 加 M 后有 3 格达到同样的双指标判据。
+- Desklib、RADAR、MAGE 和 SuperAnnotate 同时达到双指标区间判据的频次均为 **0/12**。
 
-每个检测器有 12 个对照，分别是四格内的 R−D、M−D、S−D。双指标反向指 AUROC 上升且 FNR 下降。区间为逐项 95% 置信区间，未作多重比较校正。
+<details open>
+<summary>查看六个检测器的单组件反向响应频次（12 组对照）</summary>
 
-| 检测器 | 双指标点估计反向 | 两项区间均支持反向 | 对应的单组件条件 |
-|---|---:|---:|---|
-| **Fast-GPT2** | **11/12** | **6/12** | M 四格均获支持，另有 ASQA × Qwen 加 R、LFRQA × DeepSeek 加 S |
-| **RoBERTa** | **5/12** | **4/12** | ASQA 两格及 LFRQA × DeepSeek 加 M，另有 LFRQA × DeepSeek 加 S |
-| Desklib | 1/12 | 0/12 | ASQA × DeepSeek 加 S，仅点估计反向 |
-| RADAR | 1/12 | 0/12 | ASQA × DeepSeek 加 R，仅点估计反向 |
-| MAGE | 1/12 | 0/12 | ASQA × DeepSeek 加 S，仅点估计反向 |
+> 每行分母 12 为四格（ASQA/LFRQA × Qwen/DeepSeek）下 `R−D`、`M−D`、`S−D` 的全部对照。「双指标反向」指 AUROC 上升且 FNR 下降。区间为逐项 95% 置信区间，未作多重比较校正。
+
+| 检测器 | 双指标点估计反向 | 两项区间均支持反向 | 区间支持的单组件条件 |
+| :--- | :---: | :---: | :--- |
+| **Fast-GPT2** | **11/12** | **6/12** | **M 审阅**四格均获支持，另有 `ASQA × Qwen` 加 R、`LFRQA × DeepSeek` 加 S |
+| **RoBERTa** | **5/12** | **4/12** | **M 审阅**在 ASQA 两格及 `LFRQA × DeepSeek` 获支持，另有 `LFRQA × DeepSeek` 加 S |
+| Desklib | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 S 点估计反向） |
+| RADAR | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 R 点估计反向） |
+| MAGE | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 S 点估计反向） |
 | SuperAnnotate | 0/12 | 0/12 | — |
 
-[四格单组件结果](formal/module_transfer_40/deliverables/SINGLE_MODULE_EFFECTS_ZH.md) · [完整差值与区间](formal/module_transfer_40/results/factor_effects.json)
-
 </details>
+
+详细数据见 [四格单组件结果](formal/module_transfer_40/deliverables/SINGLE_MODULE_EFFECTS_ZH.md) · [完整差值与区间](formal/module_transfer_40/results/factor_effects.json)。
 
 ## 3. 复算与完整归档
 
