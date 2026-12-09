@@ -108,5 +108,5 @@ python -B formal/module_transfer_40/source/compare_factors.py
 
 ## 4. 下一步探索（待讨论）
 
-- **Style 风格变量。** 能否尽量保持事实内容和篇幅一致，只改变写作风格，再看 AUROC 和 FNR 怎么变？
-- **LangChain RAG 链路。** 能否用 LangChain 重建 R 流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果？
+- **Style 风格变量。** 保持事实内容和篇幅一致，只改变写作风格，再看 AUROC 和 FNR 怎么变，目前想法是用skill来控制风格
+- **LangChain RAG 链路。** 用 LangChain 重建 R 流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果；或者是用langchain替代现在的bm25
