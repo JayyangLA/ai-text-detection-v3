@@ -16,7 +16,7 @@
 
 - **数据集** · ASQA、LFRQA
 - **生成器** · Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）、DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。
-- **工作流。** `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
+- **工作流** `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
 - **检测器** · Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR、MAGE。
 - **评价** · AUROC 衡量人答与 AI 答的区分能力，FNR 衡量冻结阈值下的漏检率。对每个检测器，同一数据集的两个模型和四种流程共用校准阈值。按题配对重抽 10,000 次，报告逐项 95% 置信区间，未作多重比较校正。
 
