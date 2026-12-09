@@ -4,17 +4,19 @@
 >
 > 1. **换生成器带来的 AUROC 下降最一致。** 固定数据集和工作流，从 Qwen3.6 Plus 换到 DeepSeek V4 Flash，48 个对照中有 **47 个 AUROC 点估计下降**。
 > 2. **单组件效果因检测器、生成器和数据集而异。** 加 M 后，同一个检测器在四格的 AUROC 变化方向一致。R 和 S 在不同组合中的表现分化更明显。
-> 3. **跨数据集后，有的检测器变强，有的变弱。** 在 Qwen 直接写作下，从 ASQA 换到 LFRQA，Fast-GPT2 和 RoBERTa 的区分能力提高，SuperAnnotate 的区分能力下降，漏检增幅也随阈值口径变化。
+> 3. **部分检测器对改动呈现反向响应。** 固定 Qwen 和直接写作，从 ASQA 换到 LFRQA 后，Fast-GPT2 和 RoBERTa 的 AUROC 上升、FNR 下降。单独加组件时，两项区间也同时支持这一方向的对照分别有 **6/12** 和 **4/12**，主要集中在审阅 M。
 
 <a name="实验设计"></a>
 
 ## 1. 实验设计
 
-将 **2 个数据集 × 2 个生成器**交叉成四格。每格每种工作流用 **40 道题 × 2 个 seed（1729、2718）**，共 80 份 AI 答案。每个数据集另有 100 份测试人答和 100 份独立的校准人答。主视图取每份答案前至多 **128 个 GPT-2 token**。
+本仓库从统一评测 harness 出发，分步改变生成器、写作工作流和数据集，观察这些改动如何影响 AI 文本检测。
+
+将 **2 个数据集 × 2 个生成器**交叉成四格。每格每种工作流用 **40 道题 × 2 个 seed（1729、2718）**，共 80 份 AI 答案。每个数据集另有 100 份测试人答和 100 份独立的校准人答。主视图取每份答案前至多 **128 个 GPT-2 token**，统一检测器看到的文本长度上限，减小答案总长度差异对比较的影响。
 
 - **数据集** · ASQA、LFRQA 技术域。
 - **生成器** · Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）、DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。
-- **工作流** · D 直接写作，R 检索后写作，M 审阅同题同 seed 的 D 初稿后改写，S 先规划再写。单组件效果均与同格 D 比较。
+- **工作流。** `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
 - **检测器** · Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR、MAGE。
 - **评价** · AUROC 衡量人答与 AI 答的区分能力，FNR 衡量冻结阈值下的漏检率。对每个检测器，同一数据集的两个模型和四种流程共用校准阈值。按题配对重抽 10,000 次，报告逐项 95% 置信区间，未作多重比较校正。
 
@@ -103,3 +105,8 @@ python -B formal/module_transfer_40/source/compare_factors.py
 - [完整分析与原图表](https://github.com/JayyangLA/ai-text-detection-v3/blob/a8ece61fb5fff20e8bf6d234180bbb9029508a0c/README.md) · [四格单组件完整表](formal/module_transfer_40/deliverables/SINGLE_MODULE_EFFECTS_ZH.md) · [点估计与区间](formal/module_transfer_40/results/factor_effects.json)
 - [换生成器的 FNR 图](deliverables/figures/generator-switch-fnr.svg) · [单组件的 FNR 四格图](deliverables/figures/single-module-fnr.svg)
 - [项目导航](WORKSPACE_PATHS.md) · [检测器配置](config.json) · [模型与语料说明](provenance/EXTERNAL_RESOURCES.md)
+
+## 4. 下一步探索（待讨论）
+
+- **Style 风格变量。** 能否尽量保持事实内容和篇幅一致，只改变写作风格，再看 AUROC 和 FNR 怎么变？
+- **LangChain RAG 链路。** 能否用 LangChain 重建 R 流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果？
