@@ -16,7 +16,7 @@
 
 将 **2 个数据集 × 2 个生成器**交叉成四格。每格每种工作流用 **40 道题 × 2 个 seed（1729、2718）**，共 80 份 AI 答案。每个数据集另有 100 份测试人答和 100 份独立的校准人答。主视图取每份答案前至多 **128 个 GPT-2 token**，统一检测器看到的文本长度上限，减小答案总长度差异对比较的影响。
 
-- **数据集** · ASQA、LFRQA 技术域。
+- **数据集** · ASQA、LFRQA
 - **生成器** · Qwen3.6 Plus（`qwen3.6-plus-2026-04-02`）、DeepSeek V4 Flash（`deepseek-v4-flash-0731`）。
 - **工作流。** `D` 直接写作（基线），`R` 检索增强后写作（RAG），`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代），`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
 - **检测器** · Desklib、Fast-GPT2、RoBERTa、SuperAnnotate、RADAR、MAGE。
