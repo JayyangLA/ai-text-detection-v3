@@ -34,7 +34,7 @@
 
 以 **Qwen 直接写作 D** 为基线时，全部 12 个「检测器 × 数据集」组合中，换生成器的 AUROC 降幅点估计均大于单独加任一写作组件（R、M 或 S），说明**生成器迭代对检测器的冲击最为稳固**。
 
-![固定数据集和工作流，从 Qwen 换到 DeepSeek 的 AUROC 降幅与逐项 95% 置信区间](deliverables/figures/generator-switch-auroc.svg)
+![固定数据集和工作流，从 Qwen 换到 DeepSeek 的 AUROC 降幅与逐项 95% 置信区间，标注点估计值](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/00b4dcd0ed516f646a6338d33f903cdee4bafb14/deliverables/figures/generator-switch-auroc.svg)
 
 <details>
 <summary>查看六个检测器的 AUROC 降幅数值表</summary>
@@ -76,7 +76,7 @@
   * **S 规划**：在 `LFRQA` 上，DeepSeek 加 S 相比 Qwen 加 S 多带来 **11.49 个百分点**（Desklib）和 **15.66 个百分点**（MAGE）的 AUROC 降幅（两项差值区间均排除零）。
   * **M 审阅**：六个检测器各自在四格中的 AUROC 方向完全一致——`Desklib`、`SuperAnnotate`、`RADAR`、`MAGE` 点估计全降，而 `Fast-GPT2` 和 `RoBERTa` 点估计全升。
 
-![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/333cfd6a8a24cb500bced22f64d2c7a1a2e6a90f/deliverables/figures/single-module-auroc.svg)
+![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度，标注点估计值](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/00b4dcd0ed516f646a6338d33f903cdee4bafb14/deliverables/figures/single-module-auroc.svg)
 
 > **图三读法。** 横轴是 `AUROC(D) − AUROC(加组件)`。和前两张图一样，正值表示 AUROC 下降，负值表示 AUROC 上升。下表的双指标反向响应要求 AUROC 上升且 FNR 下降。
 
