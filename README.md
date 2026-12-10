@@ -16,7 +16,7 @@
 
 将 **2 个数据集 × 2 个生成器** 交叉成四格。每格每种工作流用 **40 道题 × 2 个 seed（1729、2718）**，共 80 份 AI 答案；每个数据集另有 100 份测试人答和 100 份独立的校准人答。主视图取每份答案前至多 **128 个 GPT-2 token**，统一检测器输入的长度上限，减小答案总长度差异的影响。
 
-* **数据集**：`ASQA`、`LFRQA` 技术域。
+* **数据集**：`ASQA`、`LFRQA` 
 * **生成器**：`Qwen3.6 Plus`（`qwen3.6-plus-2026-04-02`）、`DeepSeek V4 Flash`（`deepseek-v4-flash-0731`）。
 * **工作流**：`D` 直接写作（基线）、`R` 检索增强后写作（RAG）、`M` 审阅同题同 seed 的 `D` 初稿后改写（Self-Refine 式审阅迭代）、`S` 先生成提纲再写作（Plan-and-Write）。单组件效果均与同格 `D` 比较。
 * **检测器**：`Desklib`、`Fast-GPT2`、`RoBERTa`、`SuperAnnotate`、`RADAR`、`MAGE`。
@@ -118,7 +118,7 @@ python -B formal/module_transfer_40/source/compare_factors.py
 
 数据集下载见 [ASQA](https://github.com/google-research/language/blob/master/language/asqa/README.md#download) · [LFRQA（RAG-QA Arena）](https://github.com/awslabs/rag-qa-arena)。
 
-## 4. 下一步探索（待讨论）
+## 4. 下一步
 
-- **Style 风格变量。** 能否尽量保持事实内容和篇幅一致，只改变写作风格，再看 AUROC 和 FNR 怎么变？可以用 skill 控制写作风格。
-- **LangChain RAG 链路。** 能否用 LangChain 重建 R 流程，先在同一批题、固定检索证据和生成设置下，对齐现有 R 的输入与输出，再比较检测结果？也可在相同设置下比较现有 BM25 与通过 LangChain 接入的其他检索器。
+- **Style 风格变量** 保持事实内容和长度一致，只改变写作风格，再看 AUROC 和 FNR 怎么变，目前想法是用 skill 控制写作风格
+- **LangChain RAG 链路** 用 LangChain 替换掉现有 BM25 的R流程，或者是将R的算法也当作一个变量，看看auroc和fnr的变化
