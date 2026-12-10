@@ -39,7 +39,7 @@
 <details>
 <summary>查看六个检测器的 AUROC 降幅数值表</summary>
 
-> 每格按 **ASQA / LFRQA** 排列，单位为百分点。正值表示 AUROC 下降，粗体表示 95% 区间支持下降。
+> 每格按 **ASQA / LFRQA** 排列，单位为百分点。正值表示换生成器后 AUROC 下降（负值表示 AUROC 反而上升），粗体表示 95% 区间支持下降。
 
 | 检测器 | D 直接写作 | R 检索 | M 审阅 | S 规划 |
 | :--- | :---: | :---: | :---: | :---: |
@@ -60,7 +60,7 @@
 
 * **部分检测器显著退化**：在 `Qwen3.6 Plus + D` 主基线上，`SuperAnnotate` 的 AUROC 下降、FNR 上升（两项 95% 区间均支持）；`RADAR` 的 AUROC 下降获区间支持，且其跨域 AUROC 降幅大于它在 ASQA 上换生成器的降幅；`MAGE` 点估计表现为 AUROC 下降、FNR 上升，但两项区间均包含零。
 * **两个检测器反向变强**：在 `Qwen3.6 Plus + D` 主基线上，`Fast-GPT2` 和 `RoBERTa` 在跨域后反而更容易检出（AUROC 上升、FNR 下降，两项 95% 区间均排除零）。
-* **DeepSeek 基底对照**：六个检测器在两套基底下的跨域 AUROC 点估计变化方向一致。按 Qwen / DeepSeek 顺序，`SuperAnnotate` 的 AUROC 分别下降 **13.54 / 24.38** 个百分点，`RADAR` 分别下降 **31.78 / 30.45** 个百分点。`Fast-GPT2` 的 AUROC 分别上升 **16.43 / 9.15** 个百分点，其中 DeepSeek 对照的逐项 95% 区间包含零。详见[完整对照结果](formal/module_transfer_40/results/factor_effects.json)。
+* **DeepSeek 基底对照**：切换到 `DeepSeek V4 Flash + D` 基底时，六个检测器从 `ASQA` 换到 `LFRQA` 的 AUROC 点估计变化方向均与主基线一致。按 `Qwen3.6 Plus + D` / `DeepSeek V4 Flash + D` 顺序，`SuperAnnotate` 的 AUROC 下降 **13.54 / 24.38** 个百分点，`RADAR` 下降 **31.78 / 30.45** 个百分点，`Fast-GPT2` 上升 **16.43 / 9.15** 个百分点。Fast-GPT2 在 DeepSeek 基底下的逐项 95% 区间包含零。图中橙色空心菱形与蓝色实心圆分别对应 DeepSeek 和 Qwen，详细数值见 [完整对照结果](https://github.com/JayyangLA/ai-text-detection-v3/blob/main/formal/module_transfer_40/results/factor_effects.json)。
 * **阈值口径放大漏检波动**：`SuperAnnotate` 若使用各数据集独立校准的冻结阈值，FNR 暴涨 **91.25 个百分点**；若统一沿用 ASQA 阈值，FNR 上升 **37.50 个百分点**，同时 LFRQA 测试人答的误报率从 **2%** 升至 **14%**。此外，前一轮 20 题的 MAGE 等长复核显示，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。参见 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)。
 
 ![固定直接写作 D，比较 Qwen3.6 Plus 与 DeepSeek V4 Flash 各自从 ASQA 换到 LFRQA 后的 AUROC 降幅与逐项 95% 置信区间，按 Qwen 降幅排序](deliverables/figures/cross-domain-auroc.svg)
@@ -78,7 +78,7 @@
 
 ![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度，标注点估计值](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/00b4dcd0ed516f646a6338d33f903cdee4bafb14/deliverables/figures/single-module-auroc.svg)
 
-> **图三读法。** 横轴是 `AUROC(D) − AUROC(加组件)`。和前两张图一样，正值表示 AUROC 下降，负值表示 AUROC 上升。下表的双指标反向响应要求 AUROC 上升且 FNR 下降。
+* **图三读法**：横轴是 `AUROC(D) − AUROC(加组件)`。正值（`> 0`）表示加组件后 **AUROC 下降**，负值（`< 0`）表示 **AUROC 上升**，与前两张图同向。灰色底纹标出 `Fast-GPT2` 和 `RoBERTa`，对应下文重点讨论的反向响应检测器。双指标反向响应要求 AUROC 上升且 FNR 下降。
 
 #### 单组件的反向响应统计（四格 × R/M/S，共 12 组对照）
 
