@@ -1,161 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 538" width="900" height="538" role="img" aria-labelledby="title description">
-<title id="title">Generator switch: Qwen3.6 Plus → DeepSeek V4 Flash</title>
-<desc id="description">Each estimate compares the two generators within the same dataset and workflow. Points show AUROC for Qwen minus AUROC for DeepSeek, with pointwise 95% paired bootstrap intervals.</desc>
-<style>
-text { font-family: Arial, sans-serif; fill: #16283b; }
-.heading { font-size: 25px; font-weight: 700; }
-.subtitle { font-size: 15px; }
-.legend, .axis { font-size: 14px; }
-.axis { font-weight: 600; }
-.marker-note, .detector, .tick { font-size: 13px; }
-.marker-note, .tick { fill: #445469; }
-.panel { font-size: 15px; font-weight: 700; }
-.grid { stroke: #dbe2ea; stroke-width: 1; }
-.zero { stroke: #536478; stroke-width: 1.15; }
-</style>
-<rect width="900" height="538" fill="#fff"/>
-<text x="24" y="37" class="heading" text-anchor="start">Generator switch · Qwen3.6 Plus → DeepSeek V4 Flash</text>
-<text x="24" y="64" class="subtitle" text-anchor="start">Each estimate holds the dataset and writing workflow fixed.</text>
-<text x="24" y="96" class="legend" text-anchor="start">Dataset held fixed</text>
-<circle cx="160" cy="91" r="4" fill="#146397"/><text x="172" y="96" class="legend" text-anchor="start">ASQA</text>
-<path d="M 242 86.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/><text x="254" y="96" class="legend" text-anchor="start">LFRQA</text>
-<text x="337" y="96" class="marker-note" text-anchor="start">Point estimate and pointwise 95% paired bootstrap interval</text>
-<text x="24" y="132" class="panel" text-anchor="start">D · Direct writing</text>
-<line x1="165.615" y1="144" x2="165.615" y2="269" class="grid"/>
-<text x="165.615" y="285" class="tick" text-anchor="middle">−10</text>
-<line x1="208.846" y1="144" x2="208.846" y2="269" class="zero"/>
-<text x="208.846" y="285" class="tick" text-anchor="middle">0</text>
-<line x1="252.077" y1="144" x2="252.077" y2="269" class="grid"/>
-<text x="252.077" y="285" class="tick" text-anchor="middle">10</text>
-<line x1="295.308" y1="144" x2="295.308" y2="269" class="grid"/>
-<text x="295.308" y="285" class="tick" text-anchor="middle">20</text>
-<line x1="338.538" y1="144" x2="338.538" y2="269" class="grid"/>
-<text x="338.538" y="285" class="tick" text-anchor="middle">30</text>
-<line x1="381.769" y1="144" x2="381.769" y2="269" class="grid"/>
-<text x="381.769" y="285" class="tick" text-anchor="middle">40</text>
-<line x1="425" y1="144" x2="425" y2="269" class="grid"/>
-<text x="425" y="285" class="tick" text-anchor="middle">50</text>
-<line x1="144" y1="269" x2="425" y2="269" class="grid"/>
-<text x="132" y="162" class="detector" text-anchor="end">Desklib</text>
-<g data-detector="desklib" data-dataset="ASQA" data-workflow="D" data-estimate="0.2131249999999999" data-ci95="0.147996875,0.2815062499999999"><title>Desklib, ASQA, D: 21.31 pp [14.80, 28.15]</title><path d="M 272.826 153 H 330.543 M 272.826 150.5 V 155.5 M 330.543 150.5 V 155.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="300.982" cy="153" r="4" fill="#146397"/></g>
-<g data-detector="desklib" data-dataset="LFRQA" data-workflow="D" data-estimate="0.280875" data-ci95="0.197,0.366"><title>Desklib, LFRQA, D: 28.09 pp [19.70, 36.60]</title><path d="M 294.011 163 H 367.071 M 294.011 160.5 V 165.5 M 367.071 160.5 V 165.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 330.271 158.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="181" class="detector" text-anchor="end">Fast-GPT2</text>
-<g data-detector="fast_gpt2" data-dataset="ASQA" data-workflow="D" data-estimate="0.12550000000000006" data-ci95="0.051875,0.20425312499999995"><title>Fast-GPT2, ASQA, D: 12.55 pp [5.19, 20.43]</title><path d="M 231.272 172 H 297.146 M 231.272 169.5 V 174.5 M 297.146 169.5 V 174.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="263.101" cy="172" r="4" fill="#146397"/></g>
-<g data-detector="fast_gpt2" data-dataset="LFRQA" data-workflow="D" data-estimate="0.19825000000000004" data-ci95="0.128996875,0.268875"><title>Fast-GPT2, LFRQA, D: 19.83 pp [12.90, 26.89]</title><path d="M 264.612 182 H 325.083 M 264.612 179.5 V 184.5 M 325.083 179.5 V 184.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 294.551 177.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="200" class="detector" text-anchor="end">RoBERTa</text>
-<g data-detector="roberta" data-dataset="ASQA" data-workflow="D" data-estimate="0.06825000000000003" data-ci95="-0.009625,0.146125"><title>RoBERTa, ASQA, D: 6.83 pp [-0.96, 14.61]</title><path d="M 204.685 191 H 272.017 M 204.685 188.5 V 193.5 M 272.017 188.5 V 193.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="238.351" cy="191" r="4" fill="#146397"/></g>
-<g data-detector="roberta" data-dataset="LFRQA" data-workflow="D" data-estimate="0.05212500000000009" data-ci95="0.009125,0.0995"><title>RoBERTa, LFRQA, D: 5.21 pp [0.91, 9.95]</title><path d="M 212.791 201 H 251.861 M 212.791 198.5 V 203.5 M 251.861 198.5 V 203.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 231.38 196.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="219" class="detector" text-anchor="end">SuperAnnotate</text>
-<g data-detector="superannotate" data-dataset="ASQA" data-workflow="D" data-estimate="0.09999999999999998" data-ci95="0.049,0.15725"><title>SuperAnnotate, ASQA, D: 10.00 pp [4.90, 15.72]</title><path d="M 230.029 210 H 276.827 M 230.029 207.5 V 212.5 M 276.827 207.5 V 212.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="252.077" cy="210" r="4" fill="#146397"/></g>
-<g data-detector="superannotate" data-dataset="LFRQA" data-workflow="D" data-estimate="0.2083750000000001" data-ci95="0.144996875,0.2765"><title>SuperAnnotate, LFRQA, D: 20.84 pp [14.50, 27.65]</title><path d="M 271.529 220 H 328.379 M 271.529 217.5 V 222.5 M 328.379 217.5 V 222.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 298.928 215.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="238" class="detector" text-anchor="end">RADAR</text>
-<g data-detector="radar" data-dataset="ASQA" data-workflow="D" data-estimate="0.09925" data-ci95="0.033496875,0.16925312499999998"><title>RADAR, ASQA, D: 9.93 pp [3.35, 16.93]</title><path d="M 223.327 229 H 282.016 M 223.327 226.5 V 231.5 M 282.016 226.5 V 231.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="251.753" cy="229" r="4" fill="#146397"/></g>
-<g data-detector="radar" data-dataset="LFRQA" data-workflow="D" data-estimate="0.086" data-ci95="0.047125,0.131625"><title>RADAR, LFRQA, D: 8.60 pp [4.71, 13.16]</title><path d="M 229.219 239 H 265.749 M 229.219 236.5 V 241.5 M 265.749 236.5 V 241.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 246.025 234.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="257" class="detector" text-anchor="end">MAGE</text>
-<g data-detector="mage" data-dataset="ASQA" data-workflow="D" data-estimate="0.22887500000000005" data-ci95="0.13525,0.32325"><title>MAGE, ASQA, D: 22.89 pp [13.53, 32.32]</title><path d="M 267.316 248 H 348.59 M 267.316 245.5 V 250.5 M 348.59 245.5 V 250.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="307.791" cy="248" r="4" fill="#146397"/></g>
-<g data-detector="mage" data-dataset="LFRQA" data-workflow="D" data-estimate="0.23068749999999993" data-ci95="0.1441875,0.3222515625"><title>MAGE, LFRQA, D: 23.07 pp [14.42, 32.23]</title><path d="M 271.18 258 H 348.158 M 271.18 255.5 V 260.5 M 348.158 255.5 V 260.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 308.574 253.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="472" y="132" class="panel" text-anchor="start">R · Retrieval</text>
-<line x1="613.615" y1="144" x2="613.615" y2="269" class="grid"/>
-<text x="613.615" y="285" class="tick" text-anchor="middle">−10</text>
-<line x1="656.846" y1="144" x2="656.846" y2="269" class="zero"/>
-<text x="656.846" y="285" class="tick" text-anchor="middle">0</text>
-<line x1="700.077" y1="144" x2="700.077" y2="269" class="grid"/>
-<text x="700.077" y="285" class="tick" text-anchor="middle">10</text>
-<line x1="743.308" y1="144" x2="743.308" y2="269" class="grid"/>
-<text x="743.308" y="285" class="tick" text-anchor="middle">20</text>
-<line x1="786.538" y1="144" x2="786.538" y2="269" class="grid"/>
-<text x="786.538" y="285" class="tick" text-anchor="middle">30</text>
-<line x1="829.769" y1="144" x2="829.769" y2="269" class="grid"/>
-<text x="829.769" y="285" class="tick" text-anchor="middle">40</text>
-<line x1="873" y1="144" x2="873" y2="269" class="grid"/>
-<text x="873" y="285" class="tick" text-anchor="middle">50</text>
-<line x1="592" y1="269" x2="873" y2="269" class="grid"/>
-<text x="580" y="162" class="detector" text-anchor="end">Desklib</text>
-<g data-detector="desklib" data-dataset="ASQA" data-workflow="R" data-estimate="0.20237499999999997" data-ci95="0.122871875,0.279875"><title>Desklib, ASQA, R: 20.24 pp [12.29, 27.99]</title><path d="M 709.965 153 H 777.838 M 709.965 150.5 V 155.5 M 777.838 150.5 V 155.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="744.334" cy="153" r="4" fill="#146397"/></g>
-<g data-detector="desklib" data-dataset="LFRQA" data-workflow="R" data-estimate="0.34187500000000004" data-ci95="0.26325,0.430375"><title>Desklib, LFRQA, R: 34.19 pp [26.32, 43.04]</title><path d="M 770.651 163 H 842.901 M 770.651 160.5 V 165.5 M 842.901 160.5 V 165.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 804.641 158.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="181" class="detector" text-anchor="end">Fast-GPT2</text>
-<g data-detector="fast_gpt2" data-dataset="ASQA" data-workflow="R" data-estimate="0.15774999999999995" data-ci95="0.06725,0.24925"><title>Fast-GPT2, ASQA, R: 15.77 pp [6.73, 24.93]</title><path d="M 685.919 172 H 764.599 M 685.919 169.5 V 174.5 M 764.599 169.5 V 174.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="725.043" cy="172" r="4" fill="#146397"/></g>
-<g data-detector="fast_gpt2" data-dataset="LFRQA" data-workflow="R" data-estimate="0.0737500000000001" data-ci95="-0.008375,0.15212812499999998"><title>Fast-GPT2, LFRQA, R: 7.38 pp [-0.84, 15.21]</title><path d="M 653.226 182 H 722.612 M 653.226 179.5 V 184.5 M 722.612 179.5 V 184.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 688.729 177.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="200" class="detector" text-anchor="end">RoBERTa</text>
-<g data-detector="roberta" data-dataset="ASQA" data-workflow="R" data-estimate="0.11862499999999998" data-ci95="0.0465,0.19250312499999997"><title>RoBERTa, ASQA, R: 11.86 pp [4.65, 19.25]</title><path d="M 676.948 191 H 740.067 M 676.948 188.5 V 193.5 M 740.067 188.5 V 193.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="708.129" cy="191" r="4" fill="#146397"/></g>
-<g data-detector="roberta" data-dataset="LFRQA" data-workflow="R" data-estimate="0.02662500000000001" data-ci95="-0.041875,0.085125"><title>RoBERTa, LFRQA, R: 2.66 pp [-4.19, 8.51]</title><path d="M 638.743 201 H 693.646 M 638.743 198.5 V 203.5 M 693.646 198.5 V 203.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 668.356 196.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="219" class="detector" text-anchor="end">SuperAnnotate</text>
-<g data-detector="superannotate" data-dataset="ASQA" data-workflow="R" data-estimate="0.09462499999999996" data-ci95="0.030875,0.15525"><title>SuperAnnotate, ASQA, R: 9.46 pp [3.09, 15.53]</title><path d="M 670.194 210 H 723.962 M 670.194 207.5 V 212.5 M 723.962 207.5 V 212.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="697.753" cy="210" r="4" fill="#146397"/></g>
-<g data-detector="superannotate" data-dataset="LFRQA" data-workflow="R" data-estimate="0.21450000000000002" data-ci95="0.14975,0.28412812499999995"><title>SuperAnnotate, LFRQA, R: 21.45 pp [14.97, 28.41]</title><path d="M 721.584 220 H 779.677 M 721.584 217.5 V 222.5 M 779.677 217.5 V 222.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 749.576 215.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="238" class="detector" text-anchor="end">RADAR</text>
-<g data-detector="radar" data-dataset="ASQA" data-workflow="R" data-estimate="0.0012500000000000289" data-ci95="-0.07,0.071625"><title>RADAR, ASQA, R: 0.13 pp [-7.00, 7.16]</title><path d="M 626.585 229 H 687.81 M 626.585 226.5 V 231.5 M 687.81 226.5 V 231.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="657.387" cy="229" r="4" fill="#146397"/></g>
-<g data-detector="radar" data-dataset="LFRQA" data-workflow="R" data-estimate="0.049125" data-ci95="0.018625,0.08737812499999995"><title>RADAR, LFRQA, R: 4.91 pp [1.86, 8.74]</title><path d="M 664.898 239 H 694.62 M 664.898 236.5 V 241.5 M 694.62 236.5 V 241.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 678.083 234.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="257" class="detector" text-anchor="end">MAGE</text>
-<g data-detector="mage" data-dataset="ASQA" data-workflow="R" data-estimate="0.11093749999999997" data-ci95="0.006060937500000001,0.2109375"><title>MAGE, ASQA, R: 11.09 pp [0.61, 21.09]</title><path d="M 659.466 248 H 748.036 M 659.466 245.5 V 250.5 M 748.036 245.5 V 250.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="704.805" cy="248" r="4" fill="#146397"/></g>
-<g data-detector="mage" data-dataset="LFRQA" data-workflow="R" data-estimate="0.32012500000000005" data-ci95="0.230934375,0.4112515625"><title>MAGE, LFRQA, R: 32.01 pp [23.09, 41.13]</title><path d="M 756.681 258 H 834.633 M 756.681 255.5 V 260.5 M 834.633 255.5 V 260.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 795.239 253.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="24" y="315" class="panel" text-anchor="start">M · Review</text>
-<line x1="165.615" y1="327" x2="165.615" y2="452" class="grid"/>
-<text x="165.615" y="468" class="tick" text-anchor="middle">−10</text>
-<line x1="208.846" y1="327" x2="208.846" y2="452" class="zero"/>
-<text x="208.846" y="468" class="tick" text-anchor="middle">0</text>
-<line x1="252.077" y1="327" x2="252.077" y2="452" class="grid"/>
-<text x="252.077" y="468" class="tick" text-anchor="middle">10</text>
-<line x1="295.308" y1="327" x2="295.308" y2="452" class="grid"/>
-<text x="295.308" y="468" class="tick" text-anchor="middle">20</text>
-<line x1="338.538" y1="327" x2="338.538" y2="452" class="grid"/>
-<text x="338.538" y="468" class="tick" text-anchor="middle">30</text>
-<line x1="381.769" y1="327" x2="381.769" y2="452" class="grid"/>
-<text x="381.769" y="468" class="tick" text-anchor="middle">40</text>
-<line x1="425" y1="327" x2="425" y2="452" class="grid"/>
-<text x="425" y="468" class="tick" text-anchor="middle">50</text>
-<line x1="144" y1="452" x2="425" y2="452" class="grid"/>
-<text x="132" y="345" class="detector" text-anchor="end">Desklib</text>
-<g data-detector="desklib" data-dataset="ASQA" data-workflow="M" data-estimate="0.2965" data-ci95="0.216625,0.37887812499999995"><title>Desklib, ASQA, M: 29.65 pp [21.66, 37.89]</title><path d="M 302.495 336 H 372.638 M 302.495 333.5 V 338.5 M 372.638 333.5 V 338.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="337.025" cy="336" r="4" fill="#146397"/></g>
-<g data-detector="desklib" data-dataset="LFRQA" data-workflow="M" data-estimate="0.36250000000000004" data-ci95="0.268375,0.4595"><title>Desklib, LFRQA, M: 36.25 pp [26.84, 45.95]</title><path d="M 324.867 346 H 407.492 M 324.867 343.5 V 348.5 M 407.492 343.5 V 348.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 365.558 341.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="364" class="detector" text-anchor="end">Fast-GPT2</text>
-<g data-detector="fast_gpt2" data-dataset="ASQA" data-workflow="M" data-estimate="0.08950000000000002" data-ci95="0.019121875000000003,0.1630062499999999"><title>Fast-GPT2, ASQA, M: 8.95 pp [1.91, 16.30]</title><path d="M 217.113 355 H 279.315 M 217.113 352.5 V 357.5 M 279.315 352.5 V 357.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="247.538" cy="355" r="4" fill="#146397"/></g>
-<g data-detector="fast_gpt2" data-dataset="LFRQA" data-workflow="M" data-estimate="0.11875000000000002" data-ci95="0.06887187500000001,0.17675312499999996"><title>Fast-GPT2, LFRQA, M: 11.88 pp [6.89, 17.68]</title><path d="M 238.62 365 H 285.258 M 238.62 362.5 V 367.5 M 285.258 362.5 V 367.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 260.183 360.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="383" class="detector" text-anchor="end">RoBERTa</text>
-<g data-detector="roberta" data-dataset="ASQA" data-workflow="M" data-estimate="0.052749999999999964" data-ci95="-0.004625,0.1155"><title>RoBERTa, ASQA, M: 5.27 pp [-0.46, 11.55]</title><path d="M 206.847 374 H 258.778 M 206.847 371.5 V 376.5 M 258.778 371.5 V 376.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="231.65" cy="374" r="4" fill="#146397"/></g>
-<g data-detector="roberta" data-dataset="LFRQA" data-workflow="M" data-estimate="0.019750000000000045" data-ci95="-0.022503124999999995,0.063125"><title>RoBERTa, LFRQA, M: 1.98 pp [-2.25, 6.31]</title><path d="M 199.118 384 H 236.136 M 199.118 381.5 V 386.5 M 236.136 381.5 V 386.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 217.384 379.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="402" class="detector" text-anchor="end">SuperAnnotate</text>
-<g data-detector="superannotate" data-dataset="ASQA" data-workflow="M" data-estimate="0.125" data-ci95="0.063875,0.192625"><title>SuperAnnotate, ASQA, M: 12.50 pp [6.39, 19.26]</title><path d="M 236.46 393 H 292.119 M 236.46 390.5 V 395.5 M 292.119 390.5 V 395.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="262.885" cy="393" r="4" fill="#146397"/></g>
-<g data-detector="superannotate" data-dataset="LFRQA" data-workflow="M" data-estimate="0.23199999999999998" data-ci95="0.169121875,0.29688437499999987"><title>SuperAnnotate, LFRQA, M: 23.20 pp [16.91, 29.69]</title><path d="M 281.959 403 H 337.192 M 281.959 400.5 V 405.5 M 337.192 400.5 V 405.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 309.142 398.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="421" class="detector" text-anchor="end">RADAR</text>
-<g data-detector="radar" data-dataset="ASQA" data-workflow="M" data-estimate="0.07474999999999998" data-ci95="0.01,0.14400312499999995"><title>RADAR, ASQA, M: 7.47 pp [1.00, 14.40]</title><path d="M 213.169 412 H 271.1 M 213.169 409.5 V 414.5 M 271.1 409.5 V 414.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="241.161" cy="412" r="4" fill="#146397"/></g>
-<g data-detector="radar" data-dataset="LFRQA" data-workflow="M" data-estimate="0.06337499999999999" data-ci95="0.031871875,0.10175312499999994"><title>RADAR, LFRQA, M: 6.34 pp [3.19, 10.18]</title><path d="M 222.625 422 H 252.835 M 222.625 419.5 V 424.5 M 252.835 419.5 V 424.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 236.244 417.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="132" y="440" class="detector" text-anchor="end">MAGE</text>
-<g data-detector="mage" data-dataset="ASQA" data-workflow="M" data-estimate="0.27674999999999994" data-ci95="0.176625,0.3751265625"><title>MAGE, ASQA, M: 27.67 pp [17.66, 37.51]</title><path d="M 285.202 431 H 371.016 M 285.202 428.5 V 433.5 M 371.016 428.5 V 433.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="328.487" cy="431" r="4" fill="#146397"/></g>
-<g data-detector="mage" data-dataset="LFRQA" data-workflow="M" data-estimate="0.33506250000000004" data-ci95="0.2412484375,0.4303140625"><title>MAGE, LFRQA, M: 33.51 pp [24.12, 43.03]</title><path d="M 313.14 441 H 394.874 M 313.14 438.5 V 443.5 M 394.874 438.5 V 443.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 353.696 436.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="472" y="315" class="panel" text-anchor="start">S · Planning</text>
-<line x1="613.615" y1="327" x2="613.615" y2="452" class="grid"/>
-<text x="613.615" y="468" class="tick" text-anchor="middle">−10</text>
-<line x1="656.846" y1="327" x2="656.846" y2="452" class="zero"/>
-<text x="656.846" y="468" class="tick" text-anchor="middle">0</text>
-<line x1="700.077" y1="327" x2="700.077" y2="452" class="grid"/>
-<text x="700.077" y="468" class="tick" text-anchor="middle">10</text>
-<line x1="743.308" y1="327" x2="743.308" y2="452" class="grid"/>
-<text x="743.308" y="468" class="tick" text-anchor="middle">20</text>
-<line x1="786.538" y1="327" x2="786.538" y2="452" class="grid"/>
-<text x="786.538" y="468" class="tick" text-anchor="middle">30</text>
-<line x1="829.769" y1="327" x2="829.769" y2="452" class="grid"/>
-<text x="829.769" y="468" class="tick" text-anchor="middle">40</text>
-<line x1="873" y1="327" x2="873" y2="452" class="grid"/>
-<text x="873" y="468" class="tick" text-anchor="middle">50</text>
-<line x1="592" y1="452" x2="873" y2="452" class="grid"/>
-<text x="580" y="345" class="detector" text-anchor="end">Desklib</text>
-<g data-detector="desklib" data-dataset="ASQA" data-workflow="S" data-estimate="0.16637499999999994" data-ci95="0.09875,0.2385"><title>Desklib, ASQA, S: 16.64 pp [9.88, 23.85]</title><path d="M 699.537 336 H 759.952 M 699.537 333.5 V 338.5 M 759.952 333.5 V 338.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="728.771" cy="336" r="4" fill="#146397"/></g>
-<g data-detector="desklib" data-dataset="LFRQA" data-workflow="S" data-estimate="0.39574999999999994" data-ci95="0.312621875,0.485625"><title>Desklib, LFRQA, S: 39.57 pp [31.26, 48.56]</title><path d="M 791.995 346 H 866.786 M 791.995 343.5 V 348.5 M 866.786 343.5 V 348.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 827.932 341.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="364" class="detector" text-anchor="end">Fast-GPT2</text>
-<g data-detector="fast_gpt2" data-dataset="ASQA" data-workflow="S" data-estimate="0.09187499999999993" data-ci95="0.004125,0.179"><title>Fast-GPT2, ASQA, S: 9.19 pp [0.41, 17.90]</title><path d="M 658.629 355 H 734.229 M 658.629 352.5 V 357.5 M 734.229 352.5 V 357.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="696.564" cy="355" r="4" fill="#146397"/></g>
-<g data-detector="fast_gpt2" data-dataset="LFRQA" data-workflow="S" data-estimate="0.07987499999999992" data-ci95="0.009875,0.153875"><title>Fast-GPT2, LFRQA, S: 7.99 pp [0.99, 15.39]</title><path d="M 661.115 365 H 723.368 M 661.115 362.5 V 367.5 M 723.368 362.5 V 367.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 691.377 360.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="383" class="detector" text-anchor="end">RoBERTa</text>
-<g data-detector="roberta" data-dataset="ASQA" data-workflow="S" data-estimate="-0.019874999999999976" data-ci95="-0.103625,0.056375"><title>RoBERTa, ASQA, S: -1.99 pp [-10.36, 5.64]</title><path d="M 612.048 374 H 681.217 M 612.048 371.5 V 376.5 M 681.217 371.5 V 376.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="648.254" cy="374" r="4" fill="#146397"/></g>
-<g data-detector="roberta" data-dataset="LFRQA" data-workflow="S" data-estimate="0.005249999999999977" data-ci95="-0.027753124999999997,0.040875"><title>RoBERTa, LFRQA, S: 0.52 pp [-2.78, 4.09]</title><path d="M 644.848 384 H 674.517 M 644.848 381.5 V 386.5 M 674.517 381.5 V 386.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 659.116 379.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="402" class="detector" text-anchor="end">SuperAnnotate</text>
-<g data-detector="superannotate" data-dataset="ASQA" data-workflow="S" data-estimate="0.05875000000000008" data-ci95="0.0205,0.104125"><title>SuperAnnotate, ASQA, S: 5.88 pp [2.05, 10.41]</title><path d="M 665.708 393 H 701.86 M 665.708 390.5 V 395.5 M 701.86 390.5 V 395.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="682.244" cy="393" r="4" fill="#146397"/></g>
-<g data-detector="superannotate" data-dataset="LFRQA" data-workflow="S" data-estimate="0.25887499999999997" data-ci95="0.19325,0.3288781249999999"><title>SuperAnnotate, LFRQA, S: 25.89 pp [19.32, 32.89]</title><path d="M 740.39 403 H 799.023 M 740.39 400.5 V 405.5 M 799.023 400.5 V 405.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 768.76 398.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="421" class="detector" text-anchor="end">RADAR</text>
-<g data-detector="radar" data-dataset="ASQA" data-workflow="S" data-estimate="0.01799999999999996" data-ci95="-0.049753125,0.08575312499999996"><title>RADAR, ASQA, S: 1.80 pp [-4.98, 8.58]</title><path d="M 635.337 412 H 693.918 M 635.337 409.5 V 414.5 M 693.918 409.5 V 414.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="664.628" cy="412" r="4" fill="#146397"/></g>
-<g data-detector="radar" data-dataset="LFRQA" data-workflow="S" data-estimate="0.05437499999999999" data-ci95="0.026746875000000003,0.08825"><title>RADAR, LFRQA, S: 5.44 pp [2.67, 8.82]</title><path d="M 668.409 422 H 694.997 M 668.409 419.5 V 424.5 M 694.997 419.5 V 424.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 680.353 417.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="580" y="440" class="detector" text-anchor="end">MAGE</text>
-<g data-detector="mage" data-dataset="ASQA" data-workflow="S" data-estimate="0.1432500000000001" data-ci95="0.042746875000000004,0.246375"><title>MAGE, ASQA, S: 14.33 pp [4.27, 24.64]</title><path d="M 675.326 431 H 763.356 M 675.326 428.5 V 433.5 M 763.356 428.5 V 433.5" stroke="#146397" stroke-width="1.45" fill="none"/><circle cx="718.774" cy="431" r="4" fill="#146397"/></g>
-<g data-detector="mage" data-dataset="LFRQA" data-workflow="S" data-estimate="0.38731249999999995" data-ci95="0.2953109375,0.48325624999999994"><title>MAGE, LFRQA, S: 38.73 pp [29.53, 48.33]</title><path d="M 784.511 441 H 865.762 M 784.511 438.5 V 443.5 M 865.762 438.5 V 443.5" stroke="#a84b17" stroke-width="1.45" fill="none"/><path d="M 824.284 436.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
-<text x="450" y="506" class="axis" text-anchor="middle">AUROC(Qwen) − AUROC(DeepSeek), percentage points</text>
-<text x="450" y="526" class="marker-note" text-anchor="middle">Positive values indicate lower AUROC after switching to DeepSeek.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="544" viewBox="0 0 900 544" role="img" aria-labelledby="title description">
+<title id="title">Generator switch · Qwen3.6 Plus → DeepSeek V4 Flash</title>
+<desc id="description">Generator comparisons at fixed dataset and workflow for six detectors.</desc>
+<style>text{font:14px Arial,sans-serif;fill:#16283b}.title{font-size:24px;font-weight:700}.panel,.axis{font-weight:700}.tick,.note{font-size:13px;fill:#445469}.grid{stroke:#dbe2ea}.zero{stroke:#536478;stroke-width:1.25}</style>
+<rect width="900" height="544" fill="#fff"/>
+<text x="25" y="36" class="title" text-anchor="start">Generator switch · Qwen3.6 Plus → DeepSeek V4 Flash</text>
+<text x="25" y="61" class="axis" text-anchor="start">Vertical axis · AUROC(Qwen) − AUROC(DeepSeek), percentage points</text>
+<text x="25" y="90" class="" text-anchor="start">Fixed dataset</text>
+<circle cx="135" cy="85" r="4.2" fill="#146397"/>
+<text x="147" y="90" class="" text-anchor="start">ASQA</text>
+<path d="M 217 80.5 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/>
+<text x="229" y="90" class="" text-anchor="start">LFRQA</text>
+<text x="310" y="90" class="note" text-anchor="start">Points and pointwise 95% paired bootstrap intervals</text>
+<text x="67" y="126" class="panel" text-anchor="start">Desklib</text>
+<line x1="67" y1="253.385" x2="297" y2="253.385" class="grid"/>
+<text x="59" y="257.385" class="tick" text-anchor="end">-10</text>
+<line x1="67" y1="234.154" x2="297" y2="234.154" class="zero"/>
+<text x="59" y="238.154" class="tick" text-anchor="end">0</text>
+<line x1="67" y1="214.923" x2="297" y2="214.923" class="grid"/>
+<text x="59" y="218.923" class="tick" text-anchor="end">10</text>
+<line x1="67" y1="195.692" x2="297" y2="195.692" class="grid"/>
+<text x="59" y="199.692" class="tick" text-anchor="end">20</text>
+<line x1="67" y1="176.462" x2="297" y2="176.462" class="grid"/>
+<text x="59" y="180.462" class="tick" text-anchor="end">30</text>
+<line x1="67" y1="157.231" x2="297" y2="157.231" class="grid"/>
+<text x="59" y="161.231" class="tick" text-anchor="end">40</text>
+<line x1="67" y1="138" x2="297" y2="138" class="grid"/>
+<text x="59" y="142" class="tick" text-anchor="end">50</text>
+<text x="98" y="280" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.2131249999999999" data-ci95="0.147996875,0.2815062499999999"><title>Desklib / ASQA / D: 21.31 pp [14.80, 28.15]</title><path d="M 91 205.693 L 91 180.018 M 88 205.693 L 94 205.693 M 88 180.018 L 94 180.018" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="91" cy="193.168" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.280875" data-ci95="0.197,0.366"><title>Desklib / LFRQA / D: 28.09 pp [19.70, 36.60]</title><path d="M 105 196.269 L 105 163.769 M 102 196.269 L 108 196.269 M 102 163.769 L 108 163.769" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 105 175.639 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="154" y="280" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.20237499999999997" data-ci95="0.122871875,0.279875"><title>Desklib / ASQA / R: 20.24 pp [12.29, 27.99]</title><path d="M 147 210.525 L 147 180.332 M 144 210.525 L 150 210.525 M 144 180.332 L 150 180.332" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="147" cy="195.236" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.34187500000000004" data-ci95="0.26325,0.430375"><title>Desklib / LFRQA / R: 34.19 pp [26.32, 43.04]</title><path d="M 161 183.529 L 161 151.389 M 158 183.529 L 164 183.529 M 158 151.389 L 164 151.389" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 161 163.909 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="210" y="280" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.2965" data-ci95="0.216625,0.37887812499999995"><title>Desklib / ASQA / M: 29.65 pp [21.66, 37.89]</title><path d="M 203 192.495 L 203 161.293 M 200 192.495 L 206 192.495 M 200 161.293 L 206 161.293" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="203" cy="177.135" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.36250000000000004" data-ci95="0.268375,0.4595"><title>Desklib / LFRQA / M: 36.25 pp [26.84, 45.95]</title><path d="M 217 182.543 L 217 145.788 M 214 182.543 L 220 182.543 M 214 145.788 L 220 145.788" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 217 159.942 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="266" y="280" class="tick" text-anchor="middle">S</text>
+<g data-estimate="0.16637499999999994" data-ci95="0.09875,0.2385"><title>Desklib / ASQA / S: 16.64 pp [9.88, 23.85]</title><path d="M 259 215.163 L 259 188.288 M 256 215.163 L 262 215.163 M 256 188.288 L 262 188.288" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="259" cy="202.159" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.39574999999999994" data-ci95="0.312621875,0.485625"><title>Desklib / LFRQA / S: 39.57 pp [31.26, 48.56]</title><path d="M 273 174.034 L 273 140.764 M 270 174.034 L 276 174.034 M 270 140.764 L 276 140.764" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 273 153.548 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="347" y="126" class="panel" text-anchor="start">Fast-GPT2</text>
+<line x1="347" y1="253.385" x2="577" y2="253.385" class="grid"/>
+<text x="339" y="257.385" class="tick" text-anchor="end">-10</text>
+<line x1="347" y1="234.154" x2="577" y2="234.154" class="zero"/>
+<text x="339" y="238.154" class="tick" text-anchor="end">0</text>
+<line x1="347" y1="214.923" x2="577" y2="214.923" class="grid"/>
+<text x="339" y="218.923" class="tick" text-anchor="end">10</text>
+<line x1="347" y1="195.692" x2="577" y2="195.692" class="grid"/>
+<text x="339" y="199.692" class="tick" text-anchor="end">20</text>
+<line x1="347" y1="176.462" x2="577" y2="176.462" class="grid"/>
+<text x="339" y="180.462" class="tick" text-anchor="end">30</text>
+<line x1="347" y1="157.231" x2="577" y2="157.231" class="grid"/>
+<text x="339" y="161.231" class="tick" text-anchor="end">40</text>
+<line x1="347" y1="138" x2="577" y2="138" class="grid"/>
+<text x="339" y="142" class="tick" text-anchor="end">50</text>
+<text x="378" y="280" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.12550000000000006" data-ci95="0.051875,0.20425312499999995"><title>Fast-GPT2 / ASQA / D: 12.55 pp [5.19, 20.43]</title><path d="M 371 224.178 L 371 194.874 M 368 224.178 L 374 224.178 M 368 194.874 L 374 194.874" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="371" cy="210.019" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.19825000000000004" data-ci95="0.128996875,0.268875"><title>Fast-GPT2 / LFRQA / D: 19.83 pp [12.90, 26.89]</title><path d="M 385 209.347 L 385 182.447 M 382 209.347 L 388 209.347 M 382 182.447 L 388 182.447" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 385 191.529 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="434" y="280" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.15774999999999995" data-ci95="0.06725,0.24925"><title>Fast-GPT2 / ASQA / R: 15.77 pp [6.73, 24.93]</title><path d="M 427 221.221 L 427 186.221 M 424 221.221 L 430 221.221 M 424 186.221 L 430 186.221" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="427" cy="203.817" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.0737500000000001" data-ci95="-0.008375,0.15212812499999998"><title>Fast-GPT2 / LFRQA / R: 7.38 pp [-0.84, 15.21]</title><path d="M 441 235.764 L 441 204.898 M 438 235.764 L 444 235.764 M 438 204.898 L 444 204.898" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 441 215.471 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="490" y="280" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.08950000000000002" data-ci95="0.019121875000000003,0.1630062499999999"><title>Fast-GPT2 / ASQA / M: 8.95 pp [1.91, 16.30]</title><path d="M 483 230.477 L 483 202.806 M 480 230.477 L 486 230.477 M 480 202.806 L 486 202.806" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="483" cy="216.942" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.11875000000000002" data-ci95="0.06887187500000001,0.17675312499999996"><title>Fast-GPT2 / LFRQA / M: 11.88 pp [6.89, 17.68]</title><path d="M 497 220.909 L 497 200.163 M 494 220.909 L 500 220.909 M 494 200.163 L 500 200.163" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 497 206.817 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="546" y="280" class="tick" text-anchor="middle">S</text>
+<g data-estimate="0.09187499999999993" data-ci95="0.004125,0.179"><title>Fast-GPT2 / ASQA / S: 9.19 pp [0.41, 17.90]</title><path d="M 539 233.361 L 539 199.731 M 536 233.361 L 542 233.361 M 536 199.731 L 542 199.731" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="539" cy="216.486" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.07987499999999992" data-ci95="0.009875,0.153875"><title>Fast-GPT2 / LFRQA / S: 7.99 pp [0.99, 15.39]</title><path d="M 553 232.255 L 553 204.563 M 550 232.255 L 556 232.255 M 550 204.563 L 556 204.563" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 553 214.293 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="627" y="126" class="panel" text-anchor="start">RoBERTa</text>
+<line x1="627" y1="253.385" x2="857" y2="253.385" class="grid"/>
+<text x="619" y="257.385" class="tick" text-anchor="end">-10</text>
+<line x1="627" y1="234.154" x2="857" y2="234.154" class="zero"/>
+<text x="619" y="238.154" class="tick" text-anchor="end">0</text>
+<line x1="627" y1="214.923" x2="857" y2="214.923" class="grid"/>
+<text x="619" y="218.923" class="tick" text-anchor="end">10</text>
+<line x1="627" y1="195.692" x2="857" y2="195.692" class="grid"/>
+<text x="619" y="199.692" class="tick" text-anchor="end">20</text>
+<line x1="627" y1="176.462" x2="857" y2="176.462" class="grid"/>
+<text x="619" y="180.462" class="tick" text-anchor="end">30</text>
+<line x1="627" y1="157.231" x2="857" y2="157.231" class="grid"/>
+<text x="619" y="161.231" class="tick" text-anchor="end">40</text>
+<line x1="627" y1="138" x2="857" y2="138" class="grid"/>
+<text x="619" y="142" class="tick" text-anchor="end">50</text>
+<text x="658" y="280" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.06825000000000003" data-ci95="-0.009625,0.146125"><title>RoBERTa / ASQA / D: 6.83 pp [-0.96, 14.61]</title><path d="M 651 236.005 L 651 206.053 M 648 236.005 L 654 236.005 M 648 206.053 L 654 206.053" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="651" cy="221.029" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.05212500000000009" data-ci95="0.009125,0.0995"><title>RoBERTa / LFRQA / D: 5.21 pp [0.91, 9.95]</title><path d="M 665 232.399 L 665 215.019 M 662 232.399 L 668 232.399 M 662 215.019 L 668 215.019" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 665 219.63 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="714" y="280" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.11862499999999998" data-ci95="0.0465,0.19250312499999997"><title>RoBERTa / ASQA / R: 11.86 pp [4.65, 19.25]</title><path d="M 707 225.212 L 707 197.134 M 704 225.212 L 710 225.212 M 704 197.134 L 710 197.134" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="707" cy="211.341" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.02662500000000001" data-ci95="-0.041875,0.085125"><title>RoBERTa / LFRQA / R: 2.66 pp [-4.19, 8.51]</title><path d="M 721 242.207 L 721 217.784 M 718 242.207 L 724 242.207 M 718 217.784 L 724 217.784" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 721 224.534 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="770" y="280" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.052749999999999964" data-ci95="-0.004625,0.1155"><title>RoBERTa / ASQA / M: 5.27 pp [-0.46, 11.55]</title><path d="M 763 235.043 L 763 211.942 M 760 235.043 L 766 235.043 M 760 211.942 L 766 211.942" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="763" cy="224.01" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.019750000000000045" data-ci95="-0.022503124999999995,0.063125"><title>RoBERTa / LFRQA / M: 1.98 pp [-2.25, 6.31]</title><path d="M 777 238.481 L 777 222.014 M 774 238.481 L 780 238.481 M 774 222.014 L 780 222.014" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 777 225.856 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="826" y="280" class="tick" text-anchor="middle">S</text>
+<g data-estimate="-0.019874999999999976" data-ci95="-0.103625,0.056375"><title>RoBERTa / ASQA / S: -1.99 pp [-10.36, 5.64]</title><path d="M 819 254.082 L 819 223.313 M 816 254.082 L 822 254.082 M 816 223.313 L 822 223.313" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="819" cy="237.976" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.005249999999999977" data-ci95="-0.027753124999999997,0.040875"><title>RoBERTa / LFRQA / S: 0.52 pp [-2.78, 4.09]</title><path d="M 833 239.491 L 833 226.293 M 830 239.491 L 836 239.491 M 830 226.293 L 836 226.293" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 833 228.644 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="67" y="309" class="panel" text-anchor="start">SuperAnnotate</text>
+<line x1="67" y1="436.385" x2="297" y2="436.385" class="grid"/>
+<text x="59" y="440.385" class="tick" text-anchor="end">-10</text>
+<line x1="67" y1="417.154" x2="297" y2="417.154" class="zero"/>
+<text x="59" y="421.154" class="tick" text-anchor="end">0</text>
+<line x1="67" y1="397.923" x2="297" y2="397.923" class="grid"/>
+<text x="59" y="401.923" class="tick" text-anchor="end">10</text>
+<line x1="67" y1="378.692" x2="297" y2="378.692" class="grid"/>
+<text x="59" y="382.692" class="tick" text-anchor="end">20</text>
+<line x1="67" y1="359.462" x2="297" y2="359.462" class="grid"/>
+<text x="59" y="363.462" class="tick" text-anchor="end">30</text>
+<line x1="67" y1="340.231" x2="297" y2="340.231" class="grid"/>
+<text x="59" y="344.231" class="tick" text-anchor="end">40</text>
+<line x1="67" y1="321" x2="297" y2="321" class="grid"/>
+<text x="59" y="325" class="tick" text-anchor="end">50</text>
+<text x="98" y="463" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.09999999999999998" data-ci95="0.049,0.15725"><title>SuperAnnotate / ASQA / D: 10.00 pp [4.90, 15.72]</title><path d="M 91 407.731 L 91 386.913 M 88 407.731 L 94 407.731 M 88 386.913 L 94 386.913" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="91" cy="397.923" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.2083750000000001" data-ci95="0.144996875,0.2765"><title>SuperAnnotate / LFRQA / D: 20.84 pp [14.50, 27.65]</title><path d="M 105 389.27 L 105 363.981 M 102 389.27 L 108 389.27 M 102 363.981 L 108 363.981" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 105 372.582 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="154" y="463" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.09462499999999996" data-ci95="0.030875,0.15525"><title>SuperAnnotate / ASQA / R: 9.46 pp [3.09, 15.53]</title><path d="M 147 411.216 L 147 387.298 M 144 411.216 L 150 411.216 M 144 387.298 L 150 387.298" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="147" cy="398.957" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.21450000000000002" data-ci95="0.14975,0.28412812499999995"><title>SuperAnnotate / LFRQA / R: 21.45 pp [14.97, 28.41]</title><path d="M 161 388.356 L 161 362.514 M 158 388.356 L 164 388.356 M 158 362.514 L 164 362.514" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 161 371.404 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="210" y="463" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.125" data-ci95="0.063875,0.192625"><title>SuperAnnotate / ASQA / M: 12.50 pp [6.39, 19.26]</title><path d="M 203 404.87 L 203 380.111 M 200 404.87 L 206 404.87 M 200 380.111 L 206 380.111" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="203" cy="393.115" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.23199999999999998" data-ci95="0.169121875,0.29688437499999987"><title>SuperAnnotate / LFRQA / M: 23.20 pp [16.91, 29.69]</title><path d="M 217 384.63 L 217 360.061 M 214 384.63 L 220 384.63 M 214 360.061 L 220 360.061" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 217 368.038 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="266" y="463" class="tick" text-anchor="middle">S</text>
+<g data-estimate="0.05875000000000008" data-ci95="0.0205,0.104125"><title>SuperAnnotate / ASQA / S: 5.88 pp [2.05, 10.41]</title><path d="M 259 413.212 L 259 397.13 M 256 413.212 L 262 413.212 M 256 397.13 L 262 397.13" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="259" cy="405.856" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.25887499999999997" data-ci95="0.19325,0.3288781249999999"><title>SuperAnnotate / LFRQA / S: 25.89 pp [19.32, 32.89]</title><path d="M 273 379.99 L 273 353.908 M 270 379.99 L 276 379.99 M 270 353.908 L 276 353.908" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 273 362.87 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="347" y="309" class="panel" text-anchor="start">RADAR</text>
+<line x1="347" y1="436.385" x2="577" y2="436.385" class="grid"/>
+<text x="339" y="440.385" class="tick" text-anchor="end">-10</text>
+<line x1="347" y1="417.154" x2="577" y2="417.154" class="zero"/>
+<text x="339" y="421.154" class="tick" text-anchor="end">0</text>
+<line x1="347" y1="397.923" x2="577" y2="397.923" class="grid"/>
+<text x="339" y="401.923" class="tick" text-anchor="end">10</text>
+<line x1="347" y1="378.692" x2="577" y2="378.692" class="grid"/>
+<text x="339" y="382.692" class="tick" text-anchor="end">20</text>
+<line x1="347" y1="359.462" x2="577" y2="359.462" class="grid"/>
+<text x="339" y="363.462" class="tick" text-anchor="end">30</text>
+<line x1="347" y1="340.231" x2="577" y2="340.231" class="grid"/>
+<text x="339" y="344.231" class="tick" text-anchor="end">40</text>
+<line x1="347" y1="321" x2="577" y2="321" class="grid"/>
+<text x="339" y="325" class="tick" text-anchor="end">50</text>
+<text x="378" y="463" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.09925" data-ci95="0.033496875,0.16925312499999998"><title>RADAR / ASQA / D: 9.93 pp [3.35, 16.93]</title><path d="M 371 410.712 L 371 384.605 M 368 410.712 L 374 410.712 M 368 384.605 L 374 384.605" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="371" cy="398.067" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.086" data-ci95="0.047125,0.131625"><title>RADAR / LFRQA / D: 8.60 pp [4.71, 13.16]</title><path d="M 385 408.091 L 385 391.841 M 382 408.091 L 388 408.091 M 382 391.841 L 388 391.841" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 385 396.115 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="434" y="463" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.0012500000000000289" data-ci95="-0.07,0.071625"><title>RADAR / ASQA / R: 0.13 pp [-7.00, 7.16]</title><path d="M 427 430.615 L 427 403.38 M 424 430.615 L 430 430.615 M 424 403.38 L 430 403.38" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="427" cy="416.913" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.049125" data-ci95="0.018625,0.08737812499999995"><title>RADAR / LFRQA / R: 4.91 pp [1.86, 8.74]</title><path d="M 441 413.572 L 441 400.35 M 438 413.572 L 444 413.572 M 438 400.35 L 444 400.35" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 441 403.207 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="490" y="463" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.07474999999999998" data-ci95="0.01,0.14400312499999995"><title>RADAR / ASQA / M: 7.47 pp [1.00, 14.40]</title><path d="M 483 415.231 L 483 389.461 M 480 415.231 L 486 415.231 M 480 389.461 L 486 389.461" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="483" cy="402.779" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.06337499999999999" data-ci95="0.031871875,0.10175312499999994"><title>RADAR / LFRQA / M: 6.34 pp [3.19, 10.18]</title><path d="M 497 411.025 L 497 397.586 M 494 411.025 L 500 411.025 M 494 397.586 L 500 397.586" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 497 400.466 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="546" y="463" class="tick" text-anchor="middle">S</text>
+<g data-estimate="0.01799999999999996" data-ci95="-0.049753125,0.08575312499999996"><title>RADAR / ASQA / S: 1.80 pp [-4.98, 8.58]</title><path d="M 539 426.722 L 539 400.663 M 536 426.722 L 542 426.722 M 536 400.663 L 542 400.663" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="539" cy="413.692" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.05437499999999999" data-ci95="0.026746875000000003,0.08825"><title>RADAR / LFRQA / S: 5.44 pp [2.67, 8.82]</title><path d="M 553 412.01 L 553 400.183 M 550 412.01 L 556 412.01 M 550 400.183 L 556 400.183" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 553 402.197 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="627" y="309" class="panel" text-anchor="start">MAGE</text>
+<line x1="627" y1="436.385" x2="857" y2="436.385" class="grid"/>
+<text x="619" y="440.385" class="tick" text-anchor="end">-10</text>
+<line x1="627" y1="417.154" x2="857" y2="417.154" class="zero"/>
+<text x="619" y="421.154" class="tick" text-anchor="end">0</text>
+<line x1="627" y1="397.923" x2="857" y2="397.923" class="grid"/>
+<text x="619" y="401.923" class="tick" text-anchor="end">10</text>
+<line x1="627" y1="378.692" x2="857" y2="378.692" class="grid"/>
+<text x="619" y="382.692" class="tick" text-anchor="end">20</text>
+<line x1="627" y1="359.462" x2="857" y2="359.462" class="grid"/>
+<text x="619" y="363.462" class="tick" text-anchor="end">30</text>
+<line x1="627" y1="340.231" x2="857" y2="340.231" class="grid"/>
+<text x="619" y="344.231" class="tick" text-anchor="end">40</text>
+<line x1="627" y1="321" x2="857" y2="321" class="grid"/>
+<text x="619" y="325" class="tick" text-anchor="end">50</text>
+<text x="658" y="463" class="tick" text-anchor="middle">D</text>
+<g data-estimate="0.22887500000000005" data-ci95="0.13525,0.32325"><title>MAGE / ASQA / D: 22.89 pp [13.53, 32.32]</title><path d="M 651 391.144 L 651 354.99 M 648 391.144 L 654 391.144 M 648 354.99 L 654 354.99" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="651" cy="373.139" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.23068749999999993" data-ci95="0.1441875,0.3222515625"><title>MAGE / LFRQA / D: 23.07 pp [14.42, 32.23]</title><path d="M 665 389.425 L 665 355.182 M 662 389.425 L 668 389.425 M 662 355.182 L 668 355.182" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 665 368.291 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="714" y="463" class="tick" text-anchor="middle">R</text>
+<g data-estimate="0.11093749999999997" data-ci95="0.006060937500000001,0.2109375"><title>MAGE / ASQA / R: 11.09 pp [0.61, 21.09]</title><path d="M 707 415.988 L 707 376.589 M 704 415.988 L 710 415.988 M 704 376.589 L 710 376.589" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="707" cy="395.82" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.32012500000000005" data-ci95="0.230934375,0.4112515625"><title>MAGE / LFRQA / R: 32.01 pp [23.09, 41.13]</title><path d="M 721 372.743 L 721 338.067 M 718 372.743 L 724 372.743 M 718 338.067 L 724 338.067" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 721 351.091 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="770" y="463" class="tick" text-anchor="middle">M</text>
+<g data-estimate="0.27674999999999994" data-ci95="0.176625,0.3751265625"><title>MAGE / ASQA / M: 27.67 pp [17.66, 37.51]</title><path d="M 763 383.188 L 763 345.014 M 760 383.188 L 766 383.188 M 760 345.014 L 766 345.014" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="763" cy="363.933" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.33506250000000004" data-ci95="0.2412484375,0.4303140625"><title>MAGE / LFRQA / M: 33.51 pp [24.12, 43.03]</title><path d="M 777 370.76 L 777 334.401 M 774 370.76 L 780 370.76 M 774 334.401 L 780 334.401" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 777 348.219 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="826" y="463" class="tick" text-anchor="middle">S</text>
+<g data-estimate="0.1432500000000001" data-ci95="0.042746875000000004,0.246375"><title>MAGE / ASQA / S: 14.33 pp [4.27, 24.64]</title><path d="M 819 408.933 L 819 369.774 M 816 408.933 L 822 408.933 M 816 369.774 L 822 369.774" fill="none" stroke="#146397" stroke-width="1.5"/><circle cx="819" cy="389.606" r="4.2" fill="#146397"/></g>
+<g data-estimate="0.38731249999999995" data-ci95="0.2953109375,0.48325624999999994"><title>MAGE / LFRQA / S: 38.73 pp [29.53, 48.33]</title><path d="M 833 360.363 L 833 324.22 M 830 360.363 L 836 360.363 M 830 324.22 L 836 324.22" fill="none" stroke="#a84b17" stroke-width="1.5"/><path d="M 833 338.171 l 4.5 4.5 -4.5 4.5 -4.5 -4.5 Z" fill="#a84b17"/></g>
+<text x="450" y="498" class="axis" text-anchor="middle">Fixed workflow · D direct writing, R retrieval, M review, S planning</text>
+<text x="450" y="522" class="note" text-anchor="middle">Above zero means lower AUROC after switching generators.</text>
 </svg>

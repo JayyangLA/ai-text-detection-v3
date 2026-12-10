@@ -62,6 +62,8 @@
 * **两个检测器反向变强**：`Fast-GPT2` 和 `RoBERTa` 在跨域后反而更容易检出（AUROC 上升、FNR 下降，两项 95% 区间均排除零）。
 * **阈值口径放大漏检波动**：`SuperAnnotate` 若使用各数据集独立校准的冻结阈值，FNR 暴涨 **91.25 个百分点**；若统一沿用 ASQA 阈值，FNR 上升 **37.50 个百分点**，同时 LFRQA 测试人答的误报率从 **2%** 升至 **14%**。此外，前一轮 20 题的 MAGE 等长复核显示，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。参见 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)。
 
+![固定 Qwen3.6 Plus 和直接写作 D，从 ASQA 换到 LFRQA 的 AUROC 降幅与逐项 95% 置信区间](deliverables/figures/cross-domain-auroc.svg)
+
 ---
 
 ### 发现三 · 最弱且高度分化：单组件工作流降检幅度有限，部分检测器呈反向响应
