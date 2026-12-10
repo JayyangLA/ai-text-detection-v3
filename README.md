@@ -1,12 +1,14 @@
-# AI Text Detection v3 · 文本检测变量控制实验
+# AI Text Detection v3 · 三类扰动变量对检测的影响对比
 
-> **核心结论 · 换生成器后的 AUROC 下降最一致**
+> **核心结论 · 换生成器最一致，跨域影响随检测器和阈值而异，单组件响应分化**
 >
 > 在统一评测 harness 下，用 **AUROC 降幅**衡量区分能力变化，用 **FNR** 观察冻结阈值下的漏检变化。
 >
-> 1. **换生成器（Qwen3.6 Plus → DeepSeek V4 Flash）。** 固定数据集和工作流时，**47/48** 个对照的 AUROC 点估计下降；以 Qwen 直接写作（D）为基线，全部 **12/12** 个「检测器 × 数据集」组合中，换生成器的 AUROC 降幅点估计均大于单加 R、M 或 S。
-> 2. **跨数据集迁移（ASQA → LFRQA）。** 固定 Qwen 和 D 时，SuperAnnotate 和 RADAR 的 AUROC 显著下降（其中 RADAR 跨域的 AUROC 降幅甚至大于它在 ASQA 上换生成器的降幅），且 SuperAnnotate 受阈值校准口径影响极大（各域冻结阈值下 FNR 上升 **91.25** 个百分点，沿用 ASQA 阈值时上升 **37.50** 个百分点）。
+> 1. **换生成器（Qwen3.6 Plus → DeepSeek V4 Flash）。** 固定数据集和工作流时，**47/48** 个对照的 AUROC 点估计下降。以 Qwen 直接写作（D）为基线，全部 **12/12** 个「检测器 × 数据集」组合中，换生成器的 AUROC 降幅点估计均大于单加 R、M 或 S。
+> 2. **跨数据集迁移（ASQA → LFRQA）。** 固定 Qwen 和 D 时，SuperAnnotate 和 RADAR 的 AUROC 下降均获区间支持。SuperAnnotate 使用各域分别校准的冻结阈值时，FNR 上升 **91.25** 个百分点，沿用 ASQA 阈值时上升 **37.50** 个百分点。
 > 3. **单组件工作流（R / M / S）。** 单组件对 AUROC 和漏检率的影响随检测器和实验组合而变。**Fast-GPT2**（6/12）与 **RoBERTa**（4/12）的部分对照中，两项 95% 区间同时支持 **AUROC 上升、FNR 下降**，主要集中于 M 审阅。
+>
+> **变量影响对比小结。** 换生成器造成的 AUROC 下降最一致。在 ASQA × Qwen × D 的共同基线上，RADAR 的跨域 AUROC 降幅为 **31.78** 个百分点，高于换生成器的 **9.93** 个百分点。同一跨域对照下，Fast-GPT2 和 RoBERTa 的 AUROC 上升、FNR 下降。单组件的影响方向则随检测器和实验组合而变。
 
 ---
 
