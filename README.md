@@ -60,7 +60,7 @@
 
 * **部分检测器显著退化**：在 `Qwen3.6 Plus + D` 主基线上，`SuperAnnotate` 的 AUROC 下降、FNR 上升（两项 95% 区间均支持）；`RADAR` 的 AUROC 下降获区间支持，且其跨域 AUROC 降幅大于它在 ASQA 上换生成器的降幅；`MAGE` 点估计表现为 AUROC 下降、FNR 上升，但两项区间均包含零。
 * **两个检测器反向变强**：在 `Qwen3.6 Plus + D` 主基线上，`Fast-GPT2` 和 `RoBERTa` 在跨域后反而更容易检出（AUROC 上升、FNR 下降，两项 95% 区间均排除零）。
-* **DeepSeek 基底对照**：切换到 `DeepSeek V4 Flash + D` 基底时，六个检测器从 `ASQA` 换到 `LFRQA` 的 AUROC 点估计变化方向均与主基线一致。图中的次级标记可与 `Qwen3.6 Plus + D` 主标记直接比较，详细数值见[完整对照结果](formal/module_transfer_40/results/factor_effects.json)。
+* **DeepSeek 基底对照**：六个检测器在两套基底下的跨域 AUROC 点估计变化方向一致。按 Qwen / DeepSeek 顺序，`SuperAnnotate` 的 AUROC 分别下降 **13.54 / 24.38** 个百分点，`RADAR` 分别下降 **31.78 / 30.45** 个百分点。`Fast-GPT2` 的 AUROC 分别上升 **16.43 / 9.15** 个百分点，其中 DeepSeek 对照的逐项 95% 区间包含零。详见[完整对照结果](formal/module_transfer_40/results/factor_effects.json)。
 * **阈值口径放大漏检波动**：`SuperAnnotate` 若使用各数据集独立校准的冻结阈值，FNR 暴涨 **91.25 个百分点**；若统一沿用 ASQA 阈值，FNR 上升 **37.50 个百分点**，同时 LFRQA 测试人答的误报率从 **2%** 升至 **14%**。此外，前一轮 20 题的 MAGE 等长复核显示，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。参见 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)。
 
 ![固定直接写作 D，比较 Qwen3.6 Plus 与 DeepSeek V4 Flash 各自从 ASQA 换到 LFRQA 后的 AUROC 降幅与逐项 95% 置信区间，按 Qwen 降幅排序](deliverables/figures/cross-domain-auroc.svg)
@@ -76,7 +76,9 @@
   * **S 规划**：在 `LFRQA` 上，DeepSeek 加 S 相比 Qwen 加 S 多带来 **11.49 个百分点**（Desklib）和 **15.66 个百分点**（MAGE）的 AUROC 降幅（两项差值区间均排除零）。
   * **M 审阅**：六个检测器各自在四格中的 AUROC 方向完全一致——`Desklib`、`SuperAnnotate`、`RADAR`、`MAGE` 点估计全降，而 `Fast-GPT2` 和 `RoBERTa` 点估计全升。
 
-![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](deliverables/figures/single-module-auroc.svg)
+![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/c50be8c1c00ceda9e4c96c69929cda71eccdff1d/deliverables/figures/single-module-auroc.svg)
+
+> **图三读法。** 横轴是 `AUROC(加组件) − AUROC(D)`，正值表示加组件后 AUROC 上升。发现一和发现二的图按 AUROC 降幅计，正值表示 AUROC 下降。下表的双指标反向响应要求 AUROC 上升且 FNR 下降。
 
 #### 单组件的反向响应统计（四格 × R/M/S，共 12 组对照）
 
@@ -88,14 +90,16 @@
 
 > 每行分母 12 为四格（ASQA/LFRQA × Qwen/DeepSeek）下 `R−D`、`M−D`、`S−D` 的全部对照。「双指标反向」指 AUROC 上升且 FNR 下降。区间为逐项 95% 置信区间，未作多重比较校正。
 
-| 检测器 | 双指标点估计反向 | 两项区间均支持反向 | 区间支持的单组件条件 |
+| 检测器 | 双指标点估计反向 | 两项区间均支持反向 | 两项区间均支持的组合 |
 | :--- | :---: | :---: | :--- |
 | **Fast-GPT2** | **11/12** | **6/12** | **M 审阅**四格均获支持，另有 `ASQA × Qwen` 加 R、`LFRQA × DeepSeek` 加 S |
 | **RoBERTa** | **5/12** | **4/12** | **M 审阅**在 ASQA 两格及 `LFRQA × DeepSeek` 获支持，另有 `LFRQA × DeepSeek` 加 S |
-| Desklib | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 S 点估计反向） |
-| RADAR | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 R 点估计反向） |
-| MAGE | 1/12 | 0/12 | —（仅 `ASQA × DeepSeek` 加 S 点估计反向） |
-| SuperAnnotate | 0/12 | 0/12 | — |
+| Desklib | 1/12 | 0/12 | 无 |
+| RADAR | 1/12 | 0/12 | 无 |
+| MAGE | 1/12 | 0/12 | 无 |
+| SuperAnnotate | 0/12 | 0/12 | 无 |
+
+`ASQA × DeepSeek` 下，Desklib 和 MAGE 加 S、RADAR 加 R 的双指标点估计反向。这三个组合均计入点估计列。
 
 </details>
 
