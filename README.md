@@ -76,9 +76,9 @@
   * **S 规划**：在 `LFRQA` 上，DeepSeek 加 S 相比 Qwen 加 S 多带来 **11.49 个百分点**（Desklib）和 **15.66 个百分点**（MAGE）的 AUROC 降幅（两项差值区间均排除零）。
   * **M 审阅**：六个检测器各自在四格中的 AUROC 方向完全一致——`Desklib`、`SuperAnnotate`、`RADAR`、`MAGE` 点估计全降，而 `Fast-GPT2` 和 `RoBERTa` 点估计全升。
 
-![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/c50be8c1c00ceda9e4c96c69929cda71eccdff1d/deliverables/figures/single-module-auroc.svg)
+![单独加入 R、M、S 的 AUROC 四格对照与逐项 95% 置信区间，四格横轴同尺度](https://raw.githubusercontent.com/JayyangLA/ai-text-detection-v3/333cfd6a8a24cb500bced22f64d2c7a1a2e6a90f/deliverables/figures/single-module-auroc.svg)
 
-> **图三读法。** 横轴是 `AUROC(加组件) − AUROC(D)`，正值表示加组件后 AUROC 上升。发现一和发现二的图按 AUROC 降幅计，正值表示 AUROC 下降。下表的双指标反向响应要求 AUROC 上升且 FNR 下降。
+> **图三读法。** 横轴是 `AUROC(D) − AUROC(加组件)`。和前两张图一样，正值表示 AUROC 下降，负值表示 AUROC 上升。下表的双指标反向响应要求 AUROC 上升且 FNR 下降。
 
 #### 单组件的反向响应统计（四格 × R/M/S，共 12 组对照）
 
