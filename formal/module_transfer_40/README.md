@@ -7,7 +7,7 @@
 - [冻结的新题清单](data/design.json)与 [LFRQA 新题检索证据](data/lfrqa_retrieval.json)
 - [640 份新终稿与阶段档案](results/generation/)及[新终稿本地检测分数](results/scores/)
 - [复用的原 20 题实验](../module_transfer/README.md)
-- [双生成器与六检测器变量对照](../../README.md#结果)及[全量区间](results/factor_effects.json)
+- [双生成器与六检测器变量对照](../../README.md#2-核心发现)及[全量区间](results/factor_effects.json)
 
 ## 核验和复算
 
