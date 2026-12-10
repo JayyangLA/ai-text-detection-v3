@@ -56,11 +56,12 @@
 
 ### 发现二 · 次强与条件干扰：跨数据集迁移引发部分检测器退化与阈值漂移
 
-固定 `Qwen3.6 Plus` 和直接写作 `D`，从 `ASQA` 换到 `LFRQA` 后，不同检测器出现明显分化，且阈值校准对漏检率影响显著：
+固定写作方式 `D`（直接写作），将数据集从 `ASQA` 迁移到 `LFRQA` 后，不同检测器在 `Qwen3.6 Plus` 与 `DeepSeek V4 Flash` 两个生成器基底下均呈现明显的响应分化，且阈值校准对漏检率影响显著：
 
-* **部分检测器显著退化**：`SuperAnnotate` 的 AUROC 下降、FNR 上升（两项 95% 区间均支持）；`RADAR` 的 AUROC 下降获区间支持，且其跨域 AUROC 降幅大于它在 ASQA 上换生成器的降幅；`MAGE` 点估计表现为 AUROC 下降、FNR 上升，但两项区间均包含零。
-* **两个检测器反向变强**：`Fast-GPT2` 和 `RoBERTa` 在跨域后反而更容易检出（AUROC 上升、FNR 下降，两项 95% 区间均排除零）。
-* **阈值口径放大漏检波动**：`SuperAnnotate` 若使用各数据集独立校准的冻结阈值，FNR 暴涨 **91.25 个百分点**；若统一沿用 ASQA 阈值，FNR 上升 **37.50 个百分点**，同时 LFRQA 测试人答的误报率从 **2%** 升至 **14%**。此外，前一轮 20 题的 MAGE 等长复核显示，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。参见 [跨域与等长复核](analysis/d_cross_domain/REPORT_ZH.md)。
+* **部分检测器显著退化**：在 `Qwen3.6 Plus + D` 主基线上，`SuperAnnotate` 的 AUROC 下降、FNR 上升（两项 95% 区间均支持）；`RADAR` 的 AUROC 下降获区间支持，且其跨域 AUROC 降幅大于它在 ASQA 上换生成器的降幅；`MAGE` 点估计表现为 AUROC 下降、FNR 上升，但两项区间均包含零。
+* **两个检测器反向变强**：在 `Qwen3.6 Plus + D` 主基线上，`Fast-GPT2` 和 `RoBERTa` 在跨域后反而更容易检出（AUROC 上升、FNR 下降，两项 95% 区间均排除零）。
+* **DeepSeek 基底对照**：切换到 `DeepSeek V4 Flash + D` 基底时，六个检测器从 `ASQA` 换到 `LFRQA` 的 AUROC 点估计变化方向均与主基线一致。两套基底下的跨域降幅可在[完整对照结果](formal/module_transfer_40/results/factor_effects.json)中比较。
+* **阈值口径放大漏检波动**：`SuperAnnotate` 若使用各数据集独立校准的冻结阈值，FNR 暴涨 **91.25 个百分点**；若统一沿用 ASQA 阈值，FNR 上升 **37.50 个百分点**，同时 LFRQA 测试人答的误报率从 **2%** 升至 **14%**。此外，前一轮 20 题的 MAGE 等长复核显示，换模型与换数据集的 AUROC 降幅排序随输入视图改变，两种视图下的幅度差区间均包含零。参见 [跨域与等长复核](https://github.com/JayyangLA/ai-text-detection-v3/blob/main/analysis/d_cross_domain/REPORT_ZH.md)。
 
 ![固定 Qwen3.6 Plus 和直接写作 D，从 ASQA 换到 LFRQA 的 AUROC 降幅与逐项 95% 置信区间](deliverables/figures/cross-domain-auroc.svg)
 
